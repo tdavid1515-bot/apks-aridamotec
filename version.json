@@ -1,9 +1,9 @@
 {
   "success": true,
-  "latestVersionCode": 36,
-  "latestVersionName": "1.5.1",
-  "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_1.5.1.apk",
-  "changelog": "• Mejoras visuales en la pantalla y tarjetas de aplicaciones.\n• Mayor rapidez y fluidez al navegar con tu control remoto.\n• Nuevas aplicaciones y contenidos disponibles en el catálogo.\n• Optimizaciones generales de estabilidad y funcionamiento.",
+  "latestVersionCode": 37,
+  "latestVersionName": "1.5.2",
+  "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_1.5.2.apk",
+  "changelog": "• Salida rápida de la tienda presionando dos veces Atrás en el control remoto.\n• Menú lateral flotante y traslúcido: navega por categorías sin mover las fichas.\n• Compatibilidad mejorada y soporte automático para instalaciones de Google Play Protect.\n• Optimizaciones generales de estabilidad, velocidad y rendimiento.",
   "minSupportedVersionCode": 1,
   "mandatory": false,
   "updatedAt": "2026-11-24T13:10:20Z"
