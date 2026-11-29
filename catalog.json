@@ -518,25 +518,23 @@
       "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/luma-tv.apk"
     },
     {
-      "id": "755470039",
-      "cleanName": "MoviePlus armeabi v7a",
-      "fileName": "MoviePlus.armeabi-v7a.apk",
-      "browsyCode": "7887",
-      "shortUrl": "https://browsy.app/7887",
-      "browsyShortUrl": "https://browsy.app/7887",
-      "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/MoviePlus.armeabi-v7a.apk",
-      "directDownloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/MoviePlus.armeabi-v7a.apk",
-      "editKey": "Bjcns8kDDU79",
-      "manageUrl": "https://browsy.app/manage?code=7887&key=Bjcns8kDDU79",
+      "id": "806806939",
+      "cleanName": "MoviePlus17 5all FCZX",
+      "fileName": "MoviePlus17.5all_FCZX.apk",
+      "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/movieplus17_5all_fczx.png",
+      "browsyCode": "3767",
+      "shortUrl": "https://browsy.app/3767",
+      "browsyShortUrl": "https://browsy.app/3767",
+      "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/MoviePlus17.5all_FCZX.apk",
+      "directDownloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/MoviePlus17.5all_FCZX.apk",
+      "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/MoviePlus17.5all_FCZX.apk",
+      "size": 266717844,
+      "sizeFormatted": "254.4 MB",
       "status": "active",
-      "createdAt": "2026-11-16T15:59:52Z",
+      "createdAt": "2026-11-29T02:33:37Z",
       "aiDescription": "Centro de cine y series bajo demanda con estrenos taquilleros, sagas completas y títulos en 4K.",
       "category": "🎬 Películas y Series",
-      "author": "Oficial",
-      "size": 117270649,
-      "sizeFormatted": "111.8 MB",
-      "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/movieplus_armeabi_v7a.png",
-      "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/MoviePlus.armeabi-v7a.apk"
+      "author": "Oficial"
     },
     {
       "id": "753516469",
@@ -973,6 +971,25 @@
       "author": "Xuper Dev"
     },
     {
+      "id": "806812632",
+      "cleanName": "XuperFCZ 5 2 0",
+      "fileName": "XuperFCZ-5.2.0.apk",
+      "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/xuperfcz_5_2_0.png",
+      "browsyCode": "8547",
+      "shortUrl": "https://browsy.app/8547",
+      "browsyShortUrl": "https://browsy.app/8547",
+      "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/XuperFCZ-5.2.0.apk",
+      "directDownloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/XuperFCZ-5.2.0.apk",
+      "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/XuperFCZ-5.2.0.apk",
+      "size": 33418695,
+      "sizeFormatted": "31.9 MB",
+      "status": "active",
+      "createdAt": "2026-11-29T02:35:58Z",
+      "aiDescription": "Televisión en directo y entretenimiento con amplia selección de canales nacionales e internacionales y servidor dedicado.",
+      "category": "📺 TV en Vivo",
+      "author": "Xuper Dev"
+    },
+    {
       "id": "800770828",
       "cleanName": "XuperHydraTL Flow",
       "fileName": "XuperHydraTL-Flow.apk",
@@ -1010,25 +1027,6 @@
       "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/XuperTv-NF-v4.35.1-ModByNF.apk",
       "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/xupertv_nf_v4_35_1_modbynf.png",
       "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/XuperTv-NF-v4.35.1-ModByNF.apk"
-    },
-    {
-      "id": "780496111",
-      "cleanName": "Xuper Focuz 5 2 0",
-      "fileName": "Xuper_Focuz_5.2.0.apk",
-      "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/xuper_focuz_5_2_0.png",
-      "browsyCode": "8418",
-      "shortUrl": "https://browsy.app/8418",
-      "browsyShortUrl": "https://browsy.app/8418",
-      "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Xuper_Focuz_5.2.0.apk",
-      "directDownloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Xuper_Focuz_5.2.0.apk",
-      "size": 33295815,
-      "sizeFormatted": "31.8 MB",
-      "status": "active",
-      "createdAt": "2026-11-22T21:19:56Z",
-      "aiDescription": "Xuper Focuz v5.2.0 es una plataforma avanzada de televisión y streaming optimizada para pantallas grandes, con interfaz ultra ágil, categorización dinámica de canales en vivo y servidor de alto rendimiento.",
-      "category": "📺 TV en Vivo",
-      "author": "Xuper Focuz Dev",
-      "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Xuper_Focuz_5.2.0.apk"
     }
   ]
 }

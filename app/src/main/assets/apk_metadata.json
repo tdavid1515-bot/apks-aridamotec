@@ -373,5 +373,19 @@
     "versionName": "1.0.0",
     "versionCode": "1",
     "iconAsset": "icons/elotv_1_0_0.png"
+  },
+  "MoviePlus17.5all_FCZX.apk": {
+    "cleanName": "MoviePlus17 5all FCZX",
+    "packageName": "com.fczx.movp",
+    "versionName": "17.5",
+    "versionCode": "90363",
+    "iconAsset": "icons/movieplus17_5all_fczx.png"
+  },
+  "XuperFCZ-5.2.0.apk": {
+    "cleanName": "XuperFCZ 5 2 0",
+    "packageName": "com.fczx.xuper",
+    "versionName": "5.2.0",
+    "versionCode": "50200",
+    "iconAsset": "icons/xuperfcz_5_2_0.png"
   }
 }
