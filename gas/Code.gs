@@ -2610,6 +2610,37 @@ function sendRemoteCommand(password, mac, commandObj) {
 
   const sheet = getOrCreateMacSheet();
 
+  // Soporte para envío masivo a toda la flota de dispositivos activos ("ALL")
+  if (cleanMac === 'ALL') {
+    let count = 0;
+    if (sheet.getLastRow() > 1) {
+      const values = sheet.getDataRange().getValues();
+      for (let i = 1; i < values.length; i++) {
+        const rowStatus = String(values[i][3] || '').trim().toUpperCase();
+        if (rowStatus === 'ACTIVO' || rowStatus === 'ACTIVE') {
+          let queue = [];
+          const existingRaw = values[i][10];
+          if (existingRaw && String(existingRaw).trim().length > 0) {
+            try {
+              const parsed = JSON.parse(existingRaw);
+              if (Array.isArray(parsed)) queue = parsed;
+              else if (parsed && typeof parsed === 'object') queue = [parsed];
+            } catch (eEx) {}
+          }
+          if (Array.isArray(commandObj)) {
+            queue = queue.concat(commandObj);
+          } else {
+            queue.push(commandObj);
+          }
+          const finalStr = queue.length === 1 ? JSON.stringify(queue[0]) : JSON.stringify(queue);
+          sheet.getRange(i + 1, 11).setValue(finalStr);
+          count++;
+        }
+      }
+    }
+    return { success: true, message: 'Orden remota masiva encolada para ' + count + ' dispositivos activos', mac: 'ALL', count: count, command: commandObj };
+  }
+
   if (sheet.getLastRow() > 1) {
     const values = sheet.getDataRange().getValues();
     for (let i = 1; i < values.length; i++) {

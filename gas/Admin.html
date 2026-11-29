@@ -2484,6 +2484,153 @@
         gap: 6px !important;
       }
     }
+
+    /* Estilos del Modal de Campañas Masivas (Mobile-First y Touch Friendly) */
+    .campaign-modal-card {
+      max-width: 680px;
+      width: 95%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: #0b1120;
+      border: 1px solid rgba(251, 146, 60, 0.4);
+      border-radius: 18px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      padding: 0;
+      overflow: hidden;
+    }
+    .campaign-modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(251, 146, 60, 0.05);
+    }
+    .campaign-modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+    .campaign-modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+      background: #090e1a;
+    }
+    .campaign-op-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .campaign-op-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-height: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .campaign-op-card.active {
+      border-color: #fb923c;
+      background: rgba(251, 146, 60, 0.15);
+      box-shadow: 0 0 12px rgba(251, 146, 60, 0.25);
+    }
+    .campaign-list-box {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .campaign-list-header {
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .campaign-list-items {
+      max-height: 190px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .campaign-item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      min-height: 44px;
+      transition: all 0.15s ease;
+    }
+    .campaign-item-row:hover, .campaign-item-row:active {
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .campaign-item-row.selected {
+      background: rgba(251, 146, 60, 0.12);
+      border-color: rgba(251, 146, 60, 0.35);
+    }
+    .campaign-item-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #fb923c;
+      flex-shrink: 0;
+    }
+    @media (max-width: 600px) {
+      .campaign-op-cards {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .campaign-modal-card {
+        width: 98%;
+        max-height: 96vh;
+        border-radius: 14px;
+      }
+      .campaign-modal-header, .campaign-modal-body, .campaign-modal-footer {
+        padding: 12px 14px;
+      }
+      .campaign-list-items {
+        max-height: 160px;
+      }
+      .campaign-apk-filename {
+        display: none !important;
+      }
+      .campaign-modal-footer {
+        flex-direction: column-reverse;
+      }
+      .campaign-modal-footer button {
+        width: 100%;
+        padding: 12px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2732,6 +2879,9 @@
           <button class="btn-dev-action" onclick="loadDevices(true)">
             🔄 Actualizar Lista
           </button>
+          <button class="btn-dev-action" onclick="openMassCampaignModal()" style="background:linear-gradient(135deg, rgba(234,88,12,0.25), rgba(234,88,12,0.08)); color:#fb923c; border:1px solid rgba(251,146,60,0.4);" title="Programar o ejecutar desinstalaciones e instalaciones masivas en toda la flota">
+            🚀 Campaña Masiva
+          </button>
         </div>
       </div>
 
@@ -2795,6 +2945,122 @@
       <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
         <button onclick="closeDeviceModal()" style="padding:8px 14px; border-radius:8px; background:rgba(255,255,255,0.1); color:#fff; border:none; cursor:pointer; font-size:12px;">Cancelar</button>
         <button id="btnSaveDevice" onclick="submitSaveDevice()" style="padding:8px 18px; border-radius:8px; background:var(--accent-cyan); color:#0b0f19; font-weight:bold; border:none; cursor:pointer; font-size:12px;">💾 Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL CAMPAÑAS / MIGRACIONES MASIVAS (MULTI-SELECCIÓN Y MOBILE-FIRST) ================= -->
+  <div id="massCampaignModal" class="modal-overlay" style="display:none;">
+    <div class="modal-card campaign-modal-card">
+      <!-- Header -->
+      <div class="campaign-modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:22px;">🚀</span>
+          <div>
+            <h3 style="font-size:16px; font-weight:800; color:#fb923c; margin:0;">Migración y Campañas Masivas</h3>
+            <span style="font-size:11px; color:#94a3b8;">Desinstala e instala aplicaciones en la flota automáticamente</span>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeMassCampaignModal()" style="position:static; margin:0; background:rgba(255,255,255,0.08); border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px; border:none; cursor:pointer;">✕</button>
+      </div>
+
+      <!-- Body -->
+      <div class="campaign-modal-body">
+        <!-- 1. Alcance / Destinatarios -->
+        <div>
+          <label style="font-size:11.5px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:5px;">🌐 ALCANCE / DESTINO DE LA CAMPAÑA:</label>
+          <select id="campaignTargetSelect" onchange="updateCampaignSummary()" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#0c1220; color:#fff; font-size:13px; min-height:44px;">
+            <option value="ALL">🌐 Toda la Flota (Todos los dispositivos ACTIVOS)</option>
+          </select>
+        </div>
+
+        <!-- 2. Tipo de Operación (Cards táctiles) -->
+        <div>
+          <label style="font-size:11.5px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:6px;">⚡ TIPO DE OPERACIÓN:</label>
+          <div class="campaign-op-cards">
+            <div id="opCardMigrate" class="campaign-op-card active" onclick="setCampaignOpType('migrate')">
+              <span style="font-size:18px;">🔄</span>
+              <span style="font-size:12px; font-weight:bold; color:#fff; margin-top:2px;">Migración</span>
+              <span style="font-size:10px; color:#94a3b8;">Reemplazar A por B</span>
+            </div>
+            <div id="opCardInstall" class="campaign-op-card" onclick="setCampaignOpType('install')">
+              <span style="font-size:18px;">📥</span>
+              <span style="font-size:12px; font-weight:bold; color:#fff; margin-top:2px;">Solo Instalar</span>
+              <span style="font-size:10px; color:#94a3b8;">Nuevas APKs</span>
+            </div>
+            <div id="opCardUninstall" class="campaign-op-card" onclick="setCampaignOpType('uninstall')">
+              <span style="font-size:18px;">🗑️</span>
+              <span style="font-size:12px; font-weight:bold; color:#fff; margin-top:2px;">Solo Desinstalar</span>
+              <span style="font-size:10px; color:#94a3b8;">Remover apps</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Lista de Aplicaciones a Desinstalar (Detectadas en la Flota) -->
+        <div id="campaignUninstallSection">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:5px;">
+            <label style="font-size:11.5px; color:#f87171; font-weight:bold;">🗑️ APPS A DESINSTALAR DE LOS TV BOXES:</label>
+            <span id="campaignUninstallBadge" style="font-size:11px; color:#cbd5e1; font-weight:bold;">0 seleccionadas</span>
+          </div>
+          
+          <div class="campaign-list-box">
+            <!-- Barra de control / búsqueda -->
+            <div class="campaign-list-header">
+              <input type="text" id="campaignSearchUninstallInput" placeholder="🔍 Filtrar apps de la flota..." oninput="filterCampaignUninstallList()" style="flex:1; min-width:140px; padding:6px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.1); background:#0c1220; color:#fff; font-size:12px;">
+              <div style="display:flex; gap:6px;">
+                <button type="button" onclick="selectAllCampaignUninstall(true)" style="padding:5px 8px; border-radius:6px; background:rgba(255,255,255,0.08); color:#e2e8f0; border:none; font-size:11px; cursor:pointer;">✓ Todo</button>
+                <button type="button" onclick="selectAllCampaignUninstall(false)" style="padding:5px 8px; border-radius:6px; background:rgba(255,255,255,0.08); color:#94a3b8; border:none; font-size:11px; cursor:pointer;">✕ Ninguno</button>
+              </div>
+            </div>
+            <!-- Lista de items con scroll -->
+            <div id="campaignUninstallItemsContainer" class="campaign-list-items">
+              <!-- Renderizado dinámico -->
+            </div>
+            <!-- Input para agregar paquete manual adicional -->
+            <div class="campaign-custom-row" style="padding:8px 10px; border-top:1px solid rgba(255,255,255,0.06); background:rgba(0,0,0,0.2); display:flex; gap:8px; align-items:center;">
+              <input type="text" id="campaignCustomPackageInput" placeholder="Paquete manual (ej. com.app)..." style="flex:1; padding:8px 10px; border-radius:8px; border:1px solid rgba(248,113,113,0.3); background:#0c1220; color:#fca5a5; font-size:12px; font-family:monospace; min-height:40px; box-sizing:border-box;">
+              <button type="button" onclick="addCustomUninstallPackage()" style="padding:8px 14px; border-radius:8px; background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid rgba(239,68,68,0.4); font-size:12px; font-weight:bold; cursor:pointer; white-space:nowrap; min-height:40px; box-sizing:border-box;">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Lista de Aplicaciones del Catálogo a Instalar -->
+        <div id="campaignInstallSection">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:5px;">
+            <label style="font-size:11.5px; color:#4ade80; font-weight:bold;">📥 APKS DE LA TIENDA A INSTALAR:</label>
+            <span id="campaignInstallBadge" style="font-size:11px; color:#cbd5e1; font-weight:bold;">0 seleccionadas</span>
+          </div>
+
+          <div class="campaign-list-box">
+            <!-- Barra de control / búsqueda -->
+            <div class="campaign-list-header">
+              <input type="text" id="campaignSearchInstallInput" placeholder="🔍 Filtrar catálogo oficial..." oninput="filterCampaignInstallList()" style="flex:1; min-width:140px; padding:6px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.1); background:#0c1220; color:#fff; font-size:12px;">
+              <div style="display:flex; gap:6px;">
+                <button type="button" onclick="selectAllCampaignInstall(true)" style="padding:5px 8px; border-radius:6px; background:rgba(255,255,255,0.08); color:#e2e8f0; border:none; font-size:11px; cursor:pointer;">✓ Todo</button>
+                <button type="button" onclick="selectAllCampaignInstall(false)" style="padding:5px 8px; border-radius:6px; background:rgba(255,255,255,0.08); color:#94a3b8; border:none; font-size:11px; cursor:pointer;">✕ Ninguno</button>
+              </div>
+            </div>
+            <!-- Lista de items con scroll -->
+            <div id="campaignInstallItemsContainer" class="campaign-list-items">
+              <!-- Renderizado dinámico -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumen Dinámico -->
+        <div id="campaignSummaryBox" style="background:rgba(251,146,60,0.08); border:1px solid rgba(251,146,60,0.25); border-radius:10px; padding:10px 14px; font-size:12px; color:#fed7aa; display:flex; align-items:center; gap:8px;">
+          <span>💡</span>
+          <span id="campaignSummaryText">Selecciona las aplicaciones a desinstalar o instalar para previsualizar la orden.</span>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="campaign-modal-footer">
+        <button onclick="closeMassCampaignModal()" style="padding:10px 18px; border-radius:10px; background:rgba(255,255,255,0.08); color:#fff; border:none; cursor:pointer; font-size:13px; min-height:44px;">Cancelar</button>
+        <button id="btnSubmitCampaign" onclick="submitMassCampaign()" style="padding:10px 22px; border-radius:10px; background:linear-gradient(135deg, #f97316, #ea580c); color:#fff; font-weight:800; border:none; cursor:pointer; font-size:13px; display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; box-shadow:0 4px 15px rgba(234,88,12,0.35);">
+          <span>🚀</span>
+          <span id="btnSubmitCampaignText">Ejecutar Campaña Masiva</span>
+        </button>
       </div>
     </div>
   </div>
@@ -6533,6 +6799,341 @@
       document.getElementById('deviceModal').style.display = 'none';
     }
 
+    function getActiveCatalogList() {
+      if (typeof apksData !== 'undefined' && apksData && Array.isArray(apksData.active) && apksData.active.length > 0) {
+        return apksData.active;
+      }
+      if (typeof guestCatalogData !== 'undefined' && Array.isArray(guestCatalogData) && guestCatalogData.length > 0) {
+        return guestCatalogData;
+      }
+      return [];
+    }
+
+    let campaignOpType = 'migrate';
+    let selectedCampaignUninstalls = new Set();
+    let selectedCampaignInstalls = new Set();
+    let fleetInstalledAppsList = [];
+
+    function getFleetInstalledApps() {
+      const map = new Map();
+      const devs = (typeof devicesData !== 'undefined' && Array.isArray(devicesData)) ? devicesData : (Array.isArray(deviceList) ? deviceList : []);
+      devs.forEach(d => {
+        if (!d.installedApps) return;
+        try {
+          const arr = typeof d.installedApps === 'string' ? JSON.parse(d.installedApps) : d.installedApps;
+          if (Array.isArray(arr)) {
+            arr.forEach(a => {
+              const pkg = a.pkg || a.packageName || a.package;
+              if (!pkg || pkg === 'com.aridamotec.tvstore') return;
+              if (!map.has(pkg)) {
+                map.set(pkg, {
+                  pkg: pkg,
+                  name: a.app || a.appName || a.name || pkg,
+                  count: 1
+                });
+              } else {
+                map.get(pkg).count++;
+              }
+            });
+          }
+        } catch (e) {}
+      });
+      return Array.from(map.values()).sort((a, b) => b.count - a.count);
+    }
+
+    function openMassCampaignModal() {
+      const modal = document.getElementById('massCampaignModal');
+      if (!modal) return;
+
+      const targetSel = document.getElementById('campaignTargetSelect');
+      targetSel.innerHTML = '<option value="ALL">🌐 Toda la Flota (Todos los dispositivos ACTIVOS)</option>';
+      const devs = (typeof devicesData !== 'undefined' && Array.isArray(devicesData)) ? devicesData : (Array.isArray(deviceList) ? deviceList : []);
+      devs.filter(d => (d.status || '').toUpperCase() === 'ACTIVO').forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d.mac;
+        opt.textContent = `📱 ${d.client || 'Sin Cliente'} (${d.mac}) - ${d.model || 'TV Box'}`;
+        targetSel.appendChild(opt);
+      });
+
+      selectedCampaignUninstalls.clear();
+      selectedCampaignInstalls.clear();
+      document.getElementById('campaignSearchUninstallInput').value = '';
+      document.getElementById('campaignSearchInstallInput').value = '';
+      document.getElementById('campaignCustomPackageInput').value = '';
+
+      fleetInstalledAppsList = getFleetInstalledApps();
+
+      renderCampaignUninstallList();
+      renderCampaignInstallList();
+      setCampaignOpType('migrate');
+
+      modal.style.display = 'flex';
+    }
+
+    function closeMassCampaignModal() {
+      const modal = document.getElementById('massCampaignModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function setCampaignOpType(type) {
+      campaignOpType = type;
+      const cMig = document.getElementById('opCardMigrate');
+      const cIns = document.getElementById('opCardInstall');
+      const cUni = document.getElementById('opCardUninstall');
+      if (cMig) cMig.classList.toggle('active', type === 'migrate');
+      if (cIns) cIns.classList.toggle('active', type === 'install');
+      if (cUni) cUni.classList.toggle('active', type === 'uninstall');
+
+      const uSec = document.getElementById('campaignUninstallSection');
+      const iSec = document.getElementById('campaignInstallSection');
+      if (uSec) uSec.style.display = (type === 'migrate' || type === 'uninstall') ? 'block' : 'none';
+      if (iSec) iSec.style.display = (type === 'migrate' || type === 'install') ? 'block' : 'none';
+
+      updateCampaignSummary();
+    }
+
+    function renderCampaignUninstallList() {
+      const container = document.getElementById('campaignUninstallItemsContainer');
+      if (!container) return;
+      const filter = (document.getElementById('campaignSearchUninstallInput').value || '').toLowerCase().trim();
+
+      const items = fleetInstalledAppsList.filter(item => {
+        if (!filter) return true;
+        return (item.name || '').toLowerCase().includes(filter) || (item.pkg || '').toLowerCase().includes(filter);
+      });
+
+      if (items.length === 0) {
+        container.innerHTML = '<div style="padding:14px; text-align:center; color:#64748b; font-size:12px;">No se encontraron apps coincidentes en la flota.</div>';
+        updateCampaignUninstallBadge();
+        return;
+      }
+
+      let html = '';
+      items.forEach(item => {
+        const isChecked = selectedCampaignUninstalls.has(item.pkg);
+        const escapedPkg = item.pkg.replace(/'/g, "\\'");
+        html += `
+          <div class="campaign-item-row ${isChecked ? 'selected' : ''}" onclick="toggleCampaignUninstall('${escapedPkg}')">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onclick="event.stopPropagation(); toggleCampaignUninstall('${escapedPkg}')">
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:12.5px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.name)}</div>
+              <div style="font-size:10.5px; color:#94a3b8; font-family:monospace; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.pkg)}</div>
+            </div>
+            <span style="font-size:10px; padding:2px 7px; border-radius:10px; background:rgba(239,68,68,0.15); color:#fca5a5; font-weight:700; border:1px solid rgba(239,68,68,0.3); white-space:nowrap;">
+              ${item.count} ${item.count === 1 ? 'TV' : 'TVs'}
+            </span>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+      updateCampaignUninstallBadge();
+    }
+
+    function toggleCampaignUninstall(pkg) {
+      if (selectedCampaignUninstalls.has(pkg)) {
+        selectedCampaignUninstalls.delete(pkg);
+      } else {
+        selectedCampaignUninstalls.add(pkg);
+      }
+      renderCampaignUninstallList();
+      updateCampaignSummary();
+    }
+
+    function selectAllCampaignUninstall(check) {
+      const filter = (document.getElementById('campaignSearchUninstallInput').value || '').toLowerCase().trim();
+      fleetInstalledAppsList.forEach(item => {
+        if (!filter || (item.name || '').toLowerCase().includes(filter) || (item.pkg || '').toLowerCase().includes(filter)) {
+          if (check) selectedCampaignUninstalls.add(item.pkg);
+          else selectedCampaignUninstalls.delete(item.pkg);
+        }
+      });
+      renderCampaignUninstallList();
+      updateCampaignSummary();
+    }
+
+    function addCustomUninstallPackage() {
+      const inp = document.getElementById('campaignCustomPackageInput');
+      const pkg = (inp.value || '').trim();
+      if (!pkg) return;
+      if (!fleetInstalledAppsList.some(x => x.pkg === pkg)) {
+        fleetInstalledAppsList.unshift({
+          pkg: pkg,
+          name: pkg,
+          count: 1
+        });
+      }
+      selectedCampaignUninstalls.add(pkg);
+      inp.value = '';
+      renderCampaignUninstallList();
+      updateCampaignSummary();
+    }
+
+    function updateCampaignUninstallBadge() {
+      const badge = document.getElementById('campaignUninstallBadge');
+      if (badge) badge.textContent = `${selectedCampaignUninstalls.size} seleccionada${selectedCampaignUninstalls.size === 1 ? '' : 's'}`;
+    }
+
+    function filterCampaignUninstallList() {
+      renderCampaignUninstallList();
+    }
+
+    function renderCampaignInstallList() {
+      const container = document.getElementById('campaignInstallItemsContainer');
+      if (!container) return;
+      const filter = (document.getElementById('campaignSearchInstallInput').value || '').toLowerCase().trim();
+      const cat = getActiveCatalogList();
+
+      const items = cat.filter(item => {
+        if ((item.status || '').toLowerCase() === 'disabled') return false;
+        if (!filter) return true;
+        return (item.cleanName || '').toLowerCase().includes(filter) ||
+               (item.fileName || '').toLowerCase().includes(filter) ||
+               (item.category || '').toLowerCase().includes(filter);
+      });
+
+      if (items.length === 0) {
+        container.innerHTML = '<div style="padding:14px; text-align:center; color:#64748b; font-size:12px;">No se encontraron APKs disponibles en el catálogo.</div>';
+        updateCampaignInstallBadge();
+        return;
+      }
+
+      let html = '';
+      items.forEach(item => {
+        const isChecked = selectedCampaignInstalls.has(item.fileName);
+        const escapedFn = (item.fileName || '').replace(/'/g, "\\'");
+        html += `
+          <div class="campaign-item-row ${isChecked ? 'selected' : ''}" onclick="toggleCampaignInstall('${escapedFn}')">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onclick="event.stopPropagation(); toggleCampaignInstall('${escapedFn}')">
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:12.5px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.cleanName || item.fileName)}</div>
+              <div style="font-size:10.5px; color:#4ade80; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.category || 'General')} • ${escapeHtml(item.sizeFormatted || '')}</div>
+            </div>
+            <span class="campaign-apk-filename" style="font-size:10.5px; color:#64748b; font-family:monospace; max-width:120px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              ${escapeHtml(item.fileName)}
+            </span>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+      updateCampaignInstallBadge();
+    }
+
+    function toggleCampaignInstall(fileName) {
+      if (selectedCampaignInstalls.has(fileName)) {
+        selectedCampaignInstalls.delete(fileName);
+      } else {
+        selectedCampaignInstalls.add(fileName);
+      }
+      renderCampaignInstallList();
+      updateCampaignSummary();
+    }
+
+    function selectAllCampaignInstall(check) {
+      const filter = (document.getElementById('campaignSearchInstallInput').value || '').toLowerCase().trim();
+      const cat = getActiveCatalogList();
+      cat.filter(item => (item.status || '').toLowerCase() !== 'disabled').forEach(item => {
+        if (!filter || (item.cleanName || '').toLowerCase().includes(filter) || (item.fileName || '').toLowerCase().includes(filter)) {
+          if (check) selectedCampaignInstalls.add(item.fileName);
+          else selectedCampaignInstalls.delete(item.fileName);
+        }
+      });
+      renderCampaignInstallList();
+      updateCampaignSummary();
+    }
+
+    function filterCampaignInstallList() {
+      renderCampaignInstallList();
+    }
+
+    function updateCampaignInstallBadge() {
+      const badge = document.getElementById('campaignInstallBadge');
+      if (badge) badge.textContent = `${selectedCampaignInstalls.size} seleccionada${selectedCampaignInstalls.size === 1 ? '' : 's'}`;
+    }
+
+    function updateCampaignSummary() {
+      const summaryText = document.getElementById('campaignSummaryText');
+      const target = document.getElementById('campaignTargetSelect').value;
+      const targetLabel = target === 'ALL' ? 'toda la flota activa' : `el dispositivo ${target}`;
+
+      const uCount = selectedCampaignUninstalls.size;
+      const iCount = selectedCampaignInstalls.size;
+
+      let msg = '';
+      if (campaignOpType === 'migrate') {
+        msg = `Se desinstalarán <strong>${uCount}</strong> app(s) y se instalarán <strong>${iCount}</strong> APK(s) en <strong>${targetLabel}</strong>.`;
+      } else if (campaignOpType === 'install') {
+        msg = `Se instalarán <strong>${iCount}</strong> APK(s) en <strong>${targetLabel}</strong>.`;
+      } else if (campaignOpType === 'uninstall') {
+        msg = `Se desinstalarán <strong>${uCount}</strong> app(s) en <strong>${targetLabel}</strong>.`;
+      }
+      if (summaryText) summaryText.innerHTML = msg;
+    }
+
+    function submitMassCampaign() {
+      const target = document.getElementById('campaignTargetSelect').value;
+      const targetLabel = target === 'ALL' ? 'TODA LA FLOTA DE DISPOSITIVOS ACTIVOS' : `el dispositivo ${target}`;
+
+      const uPkgs = Array.from(selectedCampaignUninstalls);
+      const iFiles = Array.from(selectedCampaignInstalls);
+      const cat = getActiveCatalogList();
+
+      if ((campaignOpType === 'migrate' || campaignOpType === 'uninstall') && uPkgs.length === 0) {
+        showToast('⚠️ Selecciona al menos una aplicación para desinstalar.', 'error');
+        return;
+      }
+      if ((campaignOpType === 'migrate' || campaignOpType === 'install') && iFiles.length === 0) {
+        showToast('⚠️ Selecciona al menos una APK de la tienda para instalar.', 'error');
+        return;
+      }
+
+      const batchCommands = [];
+
+      // 1. Desinstalaciones primero
+      if (campaignOpType === 'migrate' || campaignOpType === 'uninstall') {
+        uPkgs.forEach(pkg => {
+          batchCommands.push({
+            action: 'uninstall',
+            packageName: pkg,
+            fileName: ''
+          });
+        });
+      }
+
+      // 2. Instalaciones después
+      if (campaignOpType === 'migrate' || campaignOpType === 'install') {
+        iFiles.forEach(fn => {
+          const match = cat.find(a => a.fileName === fn);
+          if (match) {
+            batchCommands.push({
+              action: 'install',
+              fileName: match.fileName,
+              packageName: match.packageName || '',
+              downloadUrl: match.downloadUrl || match.directUrl || ''
+            });
+          }
+        });
+      }
+
+      if (batchCommands.length === 0) {
+        showToast('⚠️ No hay operaciones válidas para ejecutar.', 'error');
+        return;
+      }
+
+      const confirmMsg = `¿Confirmas el lanzamiento de ${batchCommands.length} operaciones masivas para ${targetLabel}?`;
+      if (!confirm(confirmMsg)) {
+        return;
+      }
+
+      const btn = document.getElementById('btnSubmitCampaign');
+      if (btn) { btn.disabled = true; btn.textContent = 'Encolando...'; }
+
+      dispatchRemoteCommand(target, batchCommands[0].action, batchCommands[0].fileName, batchCommands[0].packageName, batchCommands[0].downloadUrl, batchCommands);
+
+      showToast(`🚀 Campaña de ${batchCommands.length} operaciones encolada para ${target === 'ALL' ? 'toda la flota' : target}.`, 'success');
+      closeMassCampaignModal();
+      if (btn) { btn.disabled = false; btn.innerHTML = '<span>🚀</span> <span id="btnSubmitCampaignText">Ejecutar Campaña Masiva</span>'; }
+    }
+
     // Prevención de cierre accidental al seleccionar, arrastrar o soltar texto dentro de campos de entrada
     function attachSafeModalBackdrop(modalId, closeFn) {
       const el = document.getElementById(modalId);
@@ -6551,6 +7152,7 @@
 
     function initSafeModals() {
       attachSafeModalBackdrop('deviceModal', closeDeviceModal);
+      if (typeof closeMassCampaignModal === 'function') attachSafeModalBackdrop('massCampaignModal', closeMassCampaignModal);
       if (typeof closeDeviceAppsModal === 'function') attachSafeModalBackdrop('deviceAppsModal', closeDeviceAppsModal);
       if (typeof closeConfirmModal === 'function') attachSafeModalBackdrop('actionConfirmModal', closeConfirmModal);
       if (typeof closeQrModal === 'function') attachSafeModalBackdrop('qrModal', closeQrModal);
