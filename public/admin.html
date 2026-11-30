@@ -4438,7 +4438,7 @@
 
     let latestTvAppInfo = {
       version: '1.5.1',
-      downloadUrl: 'https://aridamotec-cdn.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_1.5.2.apk'
+      downloadUrl: 'https://aridamotec-cdn.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_1.5.3.apk'
     };
 
     function refreshLatestTvAppInfo() {
@@ -4471,7 +4471,7 @@
         .catch(() => {})
         .finally(() => {
           if (btn) btn.disabled = false;
-          const url = latestTvAppInfo.downloadUrl || 'https://aridamotec-cdn.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_1.5.2.apk';
+          const url = latestTvAppInfo.downloadUrl || 'https://aridamotec-cdn.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_1.5.3.apk';
           showToast('⬇️ Descargando ARIDAMOTEC TV v' + latestTvAppInfo.version + '...');
           const a = document.createElement('a');
           a.href = url;
