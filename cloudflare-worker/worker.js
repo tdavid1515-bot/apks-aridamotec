@@ -140,10 +140,20 @@ export default {
       for (const cand of uniqueCandidates) {
         const iconUrl = `https://raw.githubusercontent.com/${CONFIG.GITHUB_OWNER}/${CONFIG.GITHUB_REPO}/${CONFIG.DEFAULT_BRANCH}/icons/${encodeURIComponent(cand)}`;
         try {
-          const iconRes = await fetch(iconUrl, {
-            headers: { 'User-Agent': 'Aridamotec-CDN-Client/1.0', 'Accept': '*/*' },
-            cf: { cacheEverything: true, cacheTtl: 2592000 }
+          let iconRes = await fetch(iconUrl, {
+            headers: { 'User-Agent': 'Aridamotec-CDN-Client/1.1', 'Accept': '*/*' },
+            cf: {
+              cacheEverything: true,
+              cacheTtlByStatus: { '200-299': 2592000, '404': 0, '500-599': 0 }
+            }
           });
+          if (!iconRes.ok) {
+            // Reintento fresco sin caché por si el icono fue recién subido a GitHub
+            iconRes = await fetch(`${iconUrl}?t=${Date.now()}`, {
+              headers: { 'User-Agent': 'Aridamotec-CDN-Client/1.1', 'Accept': '*/*' },
+              cf: { cacheTtl: 0, cacheEverything: false }
+            });
+          }
           if (iconRes.ok) {
             const cleanH = new Headers();
             cleanH.set('Content-Type', iconRes.headers.get('content-type') || 'image/png');
