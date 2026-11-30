@@ -401,5 +401,12 @@
     "versionName": "17.5",
     "versionCode": "90363",
     "iconAsset": "icons/movie_plus_17_5_ap.png"
+  },
+  "EloTv_1.1.0.apk": {
+    "cleanName": "EloTv 1 1 0",
+    "packageName": "com.aridamotec.dramastv",
+    "versionName": "1.1.0",
+    "versionCode": "2",
+    "iconAsset": "icons/elotv_1_1_0.png"
   }
 }
