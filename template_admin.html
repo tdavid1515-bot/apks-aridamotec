@@ -2969,9 +2969,26 @@
         <!-- 1. Alcance / Destinatarios -->
         <div>
           <label style="font-size:11.5px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:5px;">🌐 ALCANCE / DESTINO DE LA CAMPAÑA:</label>
-          <select id="campaignTargetSelect" onchange="updateCampaignSummary()" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#0c1220; color:#fff; font-size:13px; min-height:44px;">
+          <select id="campaignTargetSelect" onchange="onCampaignTargetChange()" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#0c1220; color:#fff; font-size:13px; min-height:44px;">
             <option value="ALL">🌐 Toda la Flota (Todos los dispositivos ACTIVOS)</option>
+            <option value="CUSTOM">🎯 Selección Manual de Equipos (Elegir del listado)</option>
           </select>
+        </div>
+
+        <!-- 1.1 Selector Múltiple de Equipos de la Flota -->
+        <div id="campaignCustomDevicesContainer" style="display:none; margin-top:8px; border:1px solid rgba(255,255,255,0.12); border-radius:10px; background:#080e1a; padding:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:11.5px; font-weight:bold; color:#38bdf8;">📱 SELECCIONAR EQUIPOS DE LA FLOTA:</span>
+            <span id="campaignDevicesBadge" style="font-size:11px; color:#cbd5e1; font-weight:bold; background:rgba(56,189,248,0.15); padding:2px 8px; border-radius:12px; border:1px solid rgba(56,189,248,0.3);">0 seleccionados</span>
+          </div>
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <input type="text" id="campaignSearchDeviceInput" placeholder="🔍 Filtrar por cliente, modelo o MAC..." oninput="filterCampaignDevicesList()" style="flex:1; min-width:140px; padding:7px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.15); background:#040711; color:#fff; font-size:12px;">
+            <button type="button" onclick="selectAllCampaignDevices(true)" style="padding:6px 10px; font-size:11px; background:rgba(0,229,255,0.15); color:#00e5ff; border:1px solid rgba(0,229,255,0.3); border-radius:6px; cursor:pointer; font-weight:600;">Todos</button>
+            <button type="button" onclick="selectAllCampaignDevices(false)" style="padding:6px 10px; font-size:11px; background:rgba(255,255,255,0.06); color:#94a3b8; border:1px solid rgba(255,255,255,0.1); border-radius:6px; cursor:pointer;">Ninguno</button>
+          </div>
+          <div id="campaignDevicesListContainer" style="max-height:180px; overflow-y:auto; display:flex; flex-direction:column; gap:4px; padding-right:4px;">
+            <!-- Renderizado dinámico de equipos con checkboxes -->
+          </div>
         </div>
 
         <!-- 2. Tipo de Operación (Cards táctiles) -->
@@ -6876,12 +6893,103 @@
       return Array.from(map.values()).sort((a, b) => b.count - a.count);
     }
 
+    let selectedCampaignDevices = new Set();
+
+    function onCampaignTargetChange() {
+      const target = document.getElementById('campaignTargetSelect').value;
+      const customContainer = document.getElementById('campaignCustomDevicesContainer');
+      if (customContainer) {
+        customContainer.style.display = (target === 'CUSTOM') ? 'block' : 'none';
+      }
+      if (target === 'CUSTOM') {
+        renderCampaignDevicesList();
+      }
+      updateCampaignSummary();
+    }
+
+    function renderCampaignDevicesList() {
+      const container = document.getElementById('campaignDevicesListContainer');
+      if (!container) return;
+      const filter = (document.getElementById('campaignSearchDeviceInput').value || '').toLowerCase().trim();
+      const devs = (typeof devicesData !== 'undefined' && Array.isArray(devicesData)) ? devicesData : (Array.isArray(deviceList) ? deviceList : []);
+      const activeDevs = devs.filter(d => (d.status || '').toUpperCase() === 'ACTIVO');
+
+      const filtered = activeDevs.filter(d => {
+        if (!filter) return true;
+        const c = (d.client || '').toLowerCase();
+        const m = (d.mac || '').toLowerCase();
+        const mod = (d.model || '').toLowerCase();
+        return c.includes(filter) || m.includes(filter) || mod.includes(filter);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="padding:10px; text-align:center; color:#94a3b8; font-size:11px;">No se encontraron equipos activos coincidentes.</div>';
+        updateCampaignDevicesBadge();
+        return;
+      }
+
+      let html = '';
+      filtered.forEach(d => {
+        const isChecked = selectedCampaignDevices.has(d.mac);
+        html += `
+          <label style="display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; cursor:pointer; font-size:12px; background:${isChecked ? 'rgba(56,189,248,0.12)' : 'rgba(255,255,255,0.02)'}; border:1px solid ${isChecked ? 'rgba(56,189,248,0.3)' : 'rgba(255,255,255,0.06)'}; margin-bottom:3px;">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCampaignDevice('${d.mac}', this.checked)" style="width:16px; height:16px; accent-color:#00e5ff; cursor:pointer;">
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:700; color:#fff; display:flex; justify-content:space-between; align-items:center;">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(d.client || 'Sin Cliente')}</span>
+                <span style="font-size:10px; color:#38bdf8; font-weight:normal; margin-left:6px;">${escapeHtml(d.model || 'TV Box')}</span>
+              </div>
+              <div style="font-size:10.5px; color:#94a3b8; font-family:monospace;">${d.mac}</div>
+            </div>
+          </label>
+        `;
+      });
+      container.innerHTML = html;
+      updateCampaignDevicesBadge();
+    }
+
+    function toggleCampaignDevice(mac, checked) {
+      if (checked) {
+        selectedCampaignDevices.add(mac);
+      } else {
+        selectedCampaignDevices.delete(mac);
+      }
+      renderCampaignDevicesList();
+      updateCampaignSummary();
+    }
+
+    function selectAllCampaignDevices(check) {
+      const filter = (document.getElementById('campaignSearchDeviceInput').value || '').toLowerCase().trim();
+      const devs = (typeof devicesData !== 'undefined' && Array.isArray(devicesData)) ? devicesData : (Array.isArray(deviceList) ? deviceList : []);
+      const activeDevs = devs.filter(d => (d.status || '').toUpperCase() === 'ACTIVO');
+      activeDevs.forEach(d => {
+        if (!filter || (d.client || '').toLowerCase().includes(filter) || (d.mac || '').toLowerCase().includes(filter) || (d.model || '').toLowerCase().includes(filter)) {
+          if (check) selectedCampaignDevices.add(d.mac);
+          else selectedCampaignDevices.delete(d.mac);
+        }
+      });
+      renderCampaignDevicesList();
+      updateCampaignSummary();
+    }
+
+    function filterCampaignDevicesList() {
+      renderCampaignDevicesList();
+    }
+
+    function updateCampaignDevicesBadge() {
+      const badge = document.getElementById('campaignDevicesBadge');
+      if (badge) badge.textContent = `${selectedCampaignDevices.size} seleccionado${selectedCampaignDevices.size === 1 ? '' : 's'}`;
+    }
+
     function openMassCampaignModal() {
       const modal = document.getElementById('massCampaignModal');
       if (!modal) return;
 
       const targetSel = document.getElementById('campaignTargetSelect');
-      targetSel.innerHTML = '<option value="ALL">🌐 Toda la Flota (Todos los dispositivos ACTIVOS)</option>';
+      targetSel.innerHTML = `
+        <option value="ALL">🌐 Toda la Flota (Todos los dispositivos ACTIVOS)</option>
+        <option value="CUSTOM">🎯 Selección Manual de Equipos (Elegir del listado)</option>
+      `;
       const devs = (typeof devicesData !== 'undefined' && Array.isArray(devicesData)) ? devicesData : (Array.isArray(deviceList) ? deviceList : []);
       devs.filter(d => (d.status || '').toUpperCase() === 'ACTIVO').forEach(d => {
         const opt = document.createElement('option');
@@ -6889,6 +6997,13 @@
         opt.textContent = `📱 ${d.client || 'Sin Cliente'} (${d.mac}) - ${d.model || 'TV Box'}`;
         targetSel.appendChild(opt);
       });
+
+      selectedCampaignDevices.clear();
+      const customDevContainer = document.getElementById('campaignCustomDevicesContainer');
+      if (customDevContainer) customDevContainer.style.display = 'none';
+      const devSearchIn = document.getElementById('campaignSearchDeviceInput');
+      if (devSearchIn) devSearchIn.value = '';
+      renderCampaignDevicesList();
 
       selectedCampaignUninstalls.clear();
       selectedCampaignInstalls.clear();
@@ -7088,7 +7203,14 @@
     function updateCampaignSummary() {
       const summaryText = document.getElementById('campaignSummaryText');
       const target = document.getElementById('campaignTargetSelect').value;
-      const targetLabel = target === 'ALL' ? 'toda la flota activa' : `el dispositivo ${target}`;
+      let targetLabel = '';
+      if (target === 'ALL') {
+        targetLabel = 'toda la flota activa';
+      } else if (target === 'CUSTOM') {
+        targetLabel = `${selectedCampaignDevices.size} equipo(s) seleccionado(s) de la flota`;
+      } else {
+        targetLabel = `el dispositivo ${target}`;
+      }
 
       const uCount = selectedCampaignUninstalls.size;
       const iCount = selectedCampaignInstalls.size;
@@ -7106,7 +7228,19 @@
 
     function submitMassCampaign() {
       const target = document.getElementById('campaignTargetSelect').value;
-      const targetLabel = target === 'ALL' ? 'TODA LA FLOTA DE DISPOSITIVOS ACTIVOS' : `el dispositivo ${target}`;
+      if (target === 'CUSTOM' && selectedCampaignDevices.size === 0) {
+        showToast('⚠️ Debes seleccionar al menos un equipo del listado para continuar.', 'error');
+        return;
+      }
+
+      let targetLabel = '';
+      if (target === 'ALL') {
+        targetLabel = 'TODA LA FLOTA DE DISPOSITIVOS ACTIVOS';
+      } else if (target === 'CUSTOM') {
+        targetLabel = `${selectedCampaignDevices.size} EQUIPOS SELECCIONADOS DE LA FLOTA`;
+      } else {
+        targetLabel = `el dispositivo ${target}`;
+      }
 
       const uPkgs = Array.from(selectedCampaignUninstalls);
       const iFiles = Array.from(selectedCampaignInstalls);
@@ -7162,9 +7296,16 @@
       const btn = document.getElementById('btnSubmitCampaign');
       if (btn) { btn.disabled = true; btn.textContent = 'Encolando...'; }
 
-      dispatchRemoteCommand(target, batchCommands[0].action, batchCommands[0].fileName, batchCommands[0].packageName, batchCommands[0].downloadUrl, batchCommands);
+      if (target === 'CUSTOM') {
+        selectedCampaignDevices.forEach(mac => {
+          dispatchRemoteCommand(mac, batchCommands[0].action, batchCommands[0].fileName, batchCommands[0].packageName, batchCommands[0].downloadUrl, batchCommands);
+        });
+        showToast(`🚀 Campaña de ${batchCommands.length} operaciones despachada a ${selectedCampaignDevices.size} equipos seleccionados.`, 'success');
+      } else {
+        dispatchRemoteCommand(target, batchCommands[0].action, batchCommands[0].fileName, batchCommands[0].packageName, batchCommands[0].downloadUrl, batchCommands);
+        showToast(`🚀 Campaña de ${batchCommands.length} operaciones encolada para ${target === 'ALL' ? 'toda la flota' : target}.`, 'success');
+      }
 
-      showToast(`🚀 Campaña de ${batchCommands.length} operaciones encolada para ${target === 'ALL' ? 'toda la flota' : target}.`, 'success');
       closeMassCampaignModal();
       if (btn) { btn.disabled = false; btn.innerHTML = '<span>🚀</span> <span id="btnSubmitCampaignText">Ejecutar Campaña Masiva</span>'; }
     }
