@@ -4199,6 +4199,8 @@
         const hasCode = codeStr !== '';
         const cleanName = String(it.cleanName || '');
         const fileName = String(it.fileName || '');
+        const apkId = String(it.id || it.driveFileId || it.fileName || '');
+        const domSafeId = apkId.replace(/[^a-zA-Z0-9_-]/g, '_');
         const isDisabled = String(it.status || '').toLowerCase() === 'disabled';
         const isSelected = selectedCatalogApks.has(fileName.toLowerCase());
         const shortUrl = String(it.browsyShortUrl || (hasCode ? ('https:' + '/' + '/browsy.app/' + codeStr) : ''));
@@ -4217,7 +4219,7 @@
               </div>
               <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
                 <span class="badge-status ${isDisabled ? 'badge-maint' : 'badge-act'}">${isDisabled ? '🔒 Mantenimiento' : 'Activo'}</span>
-                <select class="admin-cat-select" onchange="changeApkCategory('${escapeJs(it.driveFileId)}', this.value, event, '${escapeJs(it.fileName)}')" title="Reasignar categoría">
+                <select class="admin-cat-select" onchange="changeApkCategory('${domSafeId}', this.value, event, '${escapeJs(fileName)}', '${escapeJs(apkId)}')" title="Reasignar categoría">
                   <option value="📺 TV en Vivo" ${(it.category === '📺 TV en Vivo') ? 'selected' : ''}>📺 TV en Vivo</option>
                   <option value="⚽ Deportes" ${(it.category === '⚽ Deportes') ? 'selected' : ''}>⚽ Deportes</option>
                   <option value="🎬 Películas y Series" ${(it.category === '🎬 Películas y Series') ? 'selected' : ''}>🎬 Películas y Series</option>
@@ -4244,21 +4246,21 @@
               ${hasCode ? `
                 <button class="btn-card-copy" onclick="copyCode('${codeStr}')">📋 Copiar</button>
               ` : `
-                <button class="btn-card-gen" onclick="generateCode('${it.driveFileId}')">⚡ Generar</button>
+                <button class="btn-card-gen" onclick="generateCode('${domSafeId}', '${escapeJs(fileName)}')">⚡ Generar</button>
               `}
             </div>
 
             <div class="admin-desc-box">
               <div class="admin-desc-header">
                 <span class="admin-desc-label">📝 ¿Para qué sirve? (Clientes):</span>
-                <button type="button" class="btn-ai-mini" onclick="regenAdminAiDesc('${it.driveFileId}', '${escapeJs(cleanName)}', event)" title="Sugerir descripción con Inteligencia Artificial">
+                <button type="button" class="btn-ai-mini" onclick="regenAdminAiDesc('${domSafeId}', '${escapeJs(cleanName)}', event, '${escapeJs(fileName)}', '${escapeJs(apkId)}')" title="Sugerir descripción con Inteligencia Artificial">
                   ✨ IA
                 </button>
               </div>
-              <textarea id="desc_${it.driveFileId}" class="admin-desc-textarea" rows="2" placeholder="Escribe la descripción de la app para los clientes...">${escapeHtml(it.aiDescription || '')}</textarea>
+              <textarea id="desc_${domSafeId}" class="admin-desc-textarea" rows="2" placeholder="Escribe la descripción de la app para los clientes...">${escapeHtml(it.aiDescription || '')}</textarea>
               <div class="admin-desc-actions">
-                <span id="desc_status_${it.driveFileId}" class="admin-desc-status"></span>
-                <button type="button" id="desc_btn_${it.driveFileId}" class="btn-save-desc" onclick="saveApkDesc('${it.driveFileId}')">
+                <span id="desc_status_${domSafeId}" class="admin-desc-status"></span>
+                <button type="button" id="desc_btn_${domSafeId}" class="btn-save-desc" onclick="saveApkDesc('${domSafeId}', '${escapeJs(fileName)}', '${escapeJs(apkId)}')">
                   💾 Guardar
                 </button>
               </div>
@@ -4325,23 +4327,43 @@
       document.getElementById('qrModal').style.display = 'none';
     }
 
-    function saveApkDesc(fileId) {
-      const textarea = document.getElementById('desc_' + fileId);
-      const statusEl = document.getElementById('desc_status_' + fileId);
-      const btn = document.getElementById('desc_btn_' + fileId);
+    function saveApkDesc(domSafeId, directFileName, directFileId) {
+      const textarea = document.getElementById('desc_' + domSafeId);
+      const statusEl = document.getElementById('desc_status_' + domSafeId);
+      const btn = document.getElementById('desc_btn_' + domSafeId);
       if (!textarea) return;
       const newDesc = textarea.value.trim();
 
       const allItems = [...(apksData.active || []), ...(apksData.deleted || [])];
-      const targetItem = allItems.find(x => String(x.driveFileId) === String(fileId) || String(x.id) === String(fileId) || String(x.fileName) === String(fileId));
-      const fileName = targetItem ? targetItem.fileName : '';
+      const targetItem = allItems.find(x => 
+        (directFileName && String(x.fileName).toLowerCase() === directFileName.toLowerCase()) ||
+        (directFileId && (String(x.id) === String(directFileId) || String(x.driveFileId) === String(directFileId))) ||
+        (domSafeId && (String(x.id) === String(domSafeId) || String(x.fileName).replace(/[^a-zA-Z0-9_-]/g, '_') === domSafeId))
+      );
+      const fileName = directFileName || (targetItem ? targetItem.fileName : '');
+      const fileId = directFileId || (targetItem ? (targetItem.id || targetItem.driveFileId) : domSafeId);
 
-      localSavedDescriptions[fileId] = newDesc;
-      if (fileName) localSavedDescriptions[fileName.toLowerCase()] = newDesc;
+      // Persistir de inmediato localmente en memoria y localStorage
+      if (domSafeId) localSavedDescriptions[domSafeId] = newDesc;
+      if (fileId) localSavedDescriptions[fileId] = newDesc;
+      if (fileName) {
+        localSavedDescriptions[fileName] = newDesc;
+        localSavedDescriptions[fileName.toLowerCase()] = newDesc;
+      }
       if (targetItem) targetItem.aiDescription = newDesc;
       try {
         safeStorage.setItem('arida_saved_descriptions', JSON.stringify(localSavedDescriptions));
       } catch (e) {}
+
+      if (!savedPwd) {
+        showToast('⚠️ Advertencia: No has iniciado sesión con clave admin. Se guardó localmente.', true);
+        if (statusEl) {
+          statusEl.textContent = '✓ Guardado local (sin clave)';
+          statusEl.style.color = '#f59e0b';
+          setTimeout(() => { if (statusEl) statusEl.textContent = ''; }, 3500);
+        }
+        return;
+      }
 
       if (statusEl) {
         statusEl.textContent = 'Guardando...';
@@ -4357,13 +4379,14 @@
             statusEl.style.color = '#34d399';
             setTimeout(() => { if (statusEl && statusEl.textContent === '✓ Guardado') statusEl.textContent = ''; }, 3500);
           }
-          showToast('¡Descripción actualizada en tiempo real!');
+          showToast('¡Descripción guardada y sincronizada correctamente!');
           if (targetItem) targetItem.aiDescription = newDesc;
         } else {
           if (statusEl) {
-            statusEl.textContent = 'Error: ' + (res ? res.error : 'Fallo al guardar');
-            statusEl.style.color = '#ef4444';
+            statusEl.textContent = 'Aviso: ' + (res ? (res.error || res.message) : 'Fallo servidor');
+            statusEl.style.color = '#f59e0b';
           }
+          showToast('Aviso: Guardada localmente (' + (res ? res.error : 'Servidor tardó') + ')', true);
         }
       };
 
@@ -4373,8 +4396,8 @@
           const h = gas.withSuccessHandler(onDescComplete).withFailureHandler(err => {
             if (btn) btn.disabled = false;
             if (statusEl) {
-              statusEl.textContent = 'Error de conexión';
-              statusEl.style.color = '#ef4444';
+              statusEl.textContent = 'Guardada localmente';
+              statusEl.style.color = '#f59e0b';
             }
           });
           if (typeof h.updateApkDescription === 'function') {
@@ -4390,8 +4413,8 @@
         .catch(err => {
           if (btn) btn.disabled = false;
           if (statusEl) {
-            statusEl.textContent = 'Error de red';
-            statusEl.style.color = '#ef4444';
+            statusEl.textContent = 'Guardada localmente';
+            statusEl.style.color = '#f59e0b';
           }
         });
     }
@@ -4548,10 +4571,10 @@
       });
     }
 
-    function regenAdminAiDesc(fileId, cleanName, event) {
+    function regenAdminAiDesc(domSafeId, cleanName, event, directFileName, directFileId) {
       if (event && event.preventDefault) event.preventDefault();
-      const textarea = document.getElementById('desc_' + fileId);
-      const statusEl = document.getElementById('desc_status_' + fileId);
+      const textarea = document.getElementById('desc_' + domSafeId);
+      const statusEl = document.getElementById('desc_status_' + domSafeId);
       if (!textarea) return;
 
       if (statusEl) {
@@ -4559,10 +4582,7 @@
         statusEl.style.color = '#c084fc';
       }
 
-      const gas = getGas();
-      if (!gas) return;
-
-      gas.withSuccessHandler(res => {
+      const applyAiDesc = (res) => {
         if (res && res.success && res.description) {
           textarea.value = res.description;
           if (statusEl) {
@@ -4575,14 +4595,29 @@
             statusEl.style.color = '#ef4444';
           }
         }
-      })
-      .withFailureHandler(err => {
-        if (statusEl) {
-          statusEl.textContent = 'Error de IA';
-          statusEl.style.color = '#ef4444';
-        }
-      })
-      .generateApkDescription(savedPwd, cleanName);
+      };
+
+      const gas = getGas();
+      if (gas && typeof gas.withSuccessHandler === 'function') {
+        try {
+          gas.withSuccessHandler(applyAiDesc)
+             .withFailureHandler(() => {
+               if (statusEl) { statusEl.textContent = 'Error de IA'; statusEl.style.color = '#ef4444'; }
+             })
+             .generateApkDescription(savedPwd, cleanName);
+          return;
+        } catch (e) {}
+      }
+
+      fetch(GAS_URL + '?action=describe&pwd=' + encodeURIComponent(savedPwd) + '&name=' + encodeURIComponent(cleanName))
+        .then(r => r.json())
+        .then(applyAiDesc)
+        .catch(() => {
+          if (statusEl) {
+            statusEl.textContent = 'Error de IA';
+            statusEl.style.color = '#ef4444';
+          }
+        });
     }
 
     async function triggerSync(silent = false) {
@@ -5637,7 +5672,7 @@
         .then(r => r.json())
         .then(cData => {
           if (cData && Array.isArray(cData.catalog)) {
-            apksData.active = cData.catalog;
+            apksData.active = cData.catalog.map(normalizeApkItem);
             filterCatalogApps();
             const mCat = document.getElementById('mobAppsCatalogCount');
             if (mCat) mCat.textContent = (apksData.active || []).length;
@@ -6589,7 +6624,7 @@
                 .then(r => r.json())
                 .then(cData => {
                   if (cData && Array.isArray(cData.catalog)) {
-                    apksData.active = cData.catalog;
+                    apksData.active = cData.catalog.map(normalizeApkItem);
                     filterCatalogApps();
                   }
                 })
