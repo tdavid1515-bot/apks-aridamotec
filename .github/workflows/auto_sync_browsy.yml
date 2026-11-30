@@ -38,7 +38,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          pip install Pillow || true
+          python -m pip install Pillow || pip install Pillow || true
           node sync_catalog.js
           python extract_icons.py || true
 

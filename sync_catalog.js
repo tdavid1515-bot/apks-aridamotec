@@ -447,6 +447,14 @@ async function runSync() {
     console.error('Error sincronizando version.json:', eVer.message);
   }
 
+  // Garantizar extracción y disponibilidad de iconos para todas las APKs
+  try {
+    console.log('🎨 Verificando y asegurando iconos con motor resiliente...');
+    execSync('python extract_icons.py', { stdio: 'inherit', cwd: __dirname });
+  } catch (errIcons) {
+    console.warn('Aviso ejecutando extract_icons.py:', errIcons.message);
+  }
+
   // Reconstruir páginas HTML (index.html y admin.html) con la versión recién sincronizada
   try {
     console.log('🔨 Recompilando páginas web con versión actualizada...');

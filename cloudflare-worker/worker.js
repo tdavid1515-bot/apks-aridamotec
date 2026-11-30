@@ -166,6 +166,18 @@ export default {
           }
         } catch (e) {}
       }
+
+      // Fallback de ultra-resiliencia en el Edge (Garantía Cero 404)
+      const svg = generateEdgeSvgIcon(iconName);
+      return new Response(svg, {
+        status: 200,
+        headers: {
+          'Content-Type': 'image/svg+xml; charset=utf-8',
+          'Server': CONFIG.SERVER_HEADER,
+          'Access-Control-Allow-Origin': '*',
+          'Cache-Control': 'public, max-age=60'
+        }
+      });
     }
 
     // 404 para cualquier otra ruta
@@ -699,4 +711,37 @@ async function handleServeHtml(request, filename) {
   } catch (e) {
     return new Response('Error interno al servir página: ' + e.message, { status: 500 });
   }
+}
+
+/**
+ * Generador ultra-resiliente de iconos vectoriales SVG en el Edge
+ * Garantiza que jamás un dispositivo o cliente reciba un HTTP 404 para un icono
+ */
+function generateEdgeSvgIcon(iconName) {
+  const clean = (iconName || 'App').replace(/\.(png|webp|svg|jpg)$/i, '').replace(/[-_.]+/g, ' ').trim();
+  const words = clean.split(/\s+/).filter(Boolean);
+  const initials = (words.slice(0, 3).map(w => w[0].toUpperCase()).join('')) || 'APK';
+  const title = clean.length > 18 ? clean.substring(0, 18) + '...' : clean;
+  
+  let hash = 0;
+  for (let i = 0; i < clean.length; i++) hash = clean.charCodeAt(i) + ((hash << 5) - hash);
+  const hues = [210, 340, 260, 150, 35, 180, 280, 20];
+  const hue = hues[Math.abs(hash) % hues.length];
+  
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+    <defs>
+      <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="hsl(${hue}, 85%, 35%)" />
+        <stop offset="100%" stop-color="hsl(${hue}, 95%, 15%)" />
+      </linearGradient>
+      <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.4"/>
+      </filter>
+    </defs>
+    <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+    <rect x="8" y="8" width="496" height="496" rx="88" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="4"/>
+    <circle cx="256" cy="210" r="115" fill="rgba(255,255,255,0.06)"/>
+    <text x="256" y="255" font-family="system-ui, -apple-system, Roboto, sans-serif" font-weight="900" font-size="115" fill="#FFFFFF" text-anchor="middle" filter="url(#shadow)" letter-spacing="2">${initials}</text>
+    <text x="256" y="420" font-family="system-ui, -apple-system, Roboto, sans-serif" font-weight="700" font-size="28" fill="rgba(255,255,255,0.85)" text-anchor="middle" text-transform="capitalize">${title}</text>
+  </svg>`;
 }
