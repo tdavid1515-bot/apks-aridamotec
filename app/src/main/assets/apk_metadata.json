@@ -387,5 +387,19 @@
     "versionName": "5.2.0",
     "versionCode": "50200",
     "iconAsset": "icons/xuperfcz_5_2_0.png"
+  },
+  "Hot.Movies_4.0.VIP.apk": {
+    "cleanName": "Hot Movies 4 0 VIP",
+    "packageName": "fun.playme.wobljr",
+    "versionName": "4.0",
+    "versionCode": "40",
+    "iconAsset": "icons/hot_movies_4_0_vip.png"
+  },
+  "Movie.Plus_17.5.AP.apk": {
+    "cleanName": "Movie Plus 17 5 AP",
+    "packageName": "com.movieplus",
+    "versionName": "17.5",
+    "versionCode": "90363",
+    "iconAsset": "icons/movie_plus_17_5_ap.png"
   }
 }
