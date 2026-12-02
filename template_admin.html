@@ -3192,8 +3192,10 @@
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
             <button type="button" onclick="sendQuickSupportAction('open_settings', 'wifi')" style="padding:4px 9px; border-radius:7px; background:rgba(56,189,248,0.14); color:#38bdf8; border:1px solid rgba(56,189,248,0.3); font-size:11px; font-weight:700; cursor:pointer;" title="Abrir ajustes de Wi-Fi en el TV Box">📶 Wi-Fi</button>
             <button type="button" onclick="sendQuickSupportAction('open_settings', 'unknown_sources')" style="padding:4px 9px; border-radius:7px; background:rgba(245,158,11,0.14); color:#fbbf24; border:1px solid rgba(245,158,11,0.3); font-size:11px; font-weight:700; cursor:pointer;" title="Abrir permiso de fuentes desconocidas en el TV Box">🔓 Permisos</button>
+            <button type="button" onclick="sendQuickSupportAction('open_settings', 'accessibility')" style="padding:4px 9px; border-radius:7px; background:rgba(99,102,241,0.16); color:#a5b4fc; border:1px solid rgba(99,102,241,0.35); font-size:11px; font-weight:700; cursor:pointer;" title="Abrir permiso de Accesibilidad en el TV Box">♿ Accesibilidad</button>
+            <button type="button" onclick="sendQuickSupportAction('open_settings', 'dev_options')" style="padding:4px 9px; border-radius:7px; background:rgba(236,72,153,0.14); color:#f472b6; border:1px solid rgba(236,72,153,0.32); font-size:11px; font-weight:700; cursor:pointer;" title="Abrir Opciones de Desarrollador (o Información del dispositivo) en el TV Box">🛠️ Desarrollador</button>
             <button type="button" onclick="sendQuickSupportAction('clear_cache', '')" style="padding:4px 9px; border-radius:7px; background:rgba(16,185,129,0.14); color:#34d399; border:1px solid rgba(16,185,129,0.3); font-size:11px; font-weight:700; cursor:pointer;" title="Limpiar APKs temporales en el TV Box">🧹 Caché</button>
-            <button type="button" onclick="sendSupportMessagePrompt()" style="padding:4px 9px; border-radius:7px; background:rgba(168,85,247,0.16); color:#c084fc; border:1px solid rgba(168,85,247,0.35); font-size:11px; font-weight:700; cursor:pointer;" title="Mostrar mensaje guía en la pantalla del cliente">💬 Aviso TV</button>
+            <button type="button" onclick="sendSupportMessagePrompt()" style="padding:4px 9px; border-radius:7px; background:rgba(168,85,247,0.16); color:#c084fc; border:1px solid rgba(168,85,247,0.35); font-size:11px; font-weight:700; cursor:pointer;" title="Catálogo de mensajes guía preconfigurados para enviar al TV Box">💬 Aviso TV</button>
             <button type="button" onclick="sendQuickSupportAction('refresh_catalog', '')" style="padding:4px 9px; border-radius:7px; background:rgba(255,255,255,0.07); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); font-size:11px; font-weight:700; cursor:pointer;" title="Forzar actualización del catálogo en el TV Box">🔄 Catálogo</button>
           </div>
         </div>
@@ -3307,6 +3309,49 @@
   </div>
 
   
+  <!-- ================= MODAL CATÁLOGO DE MENSAJES GUÍA PARA TV ================= -->
+  <div id="supportMsgModal" class="modal-overlay" style="display:none; z-index:10500 !important; padding:12px;" onclick="if(event.target===this) closeSupportMsgModal()">
+    <div class="modal-card" style="max-width:720px; width:100%; max-height:90dvh; display:flex; flex-direction:column; padding:16px; text-align:left; background:#0b1120; border:1px solid rgba(168,85,247,0.45); border-radius:16px; box-shadow:0 24px 60px rgba(0,0,0,0.85);">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:10px; margin-bottom:10px;">
+        <div>
+          <h2 style="font-size:16px; font-weight:800; color:#fff; margin:0; display:flex; align-items:center; gap:8px;">
+            <span>💬</span>
+            <span>Catálogo de Avisos para Pantalla TV</span>
+          </h2>
+          <p id="supportMsgModalSubtitle" style="font-size:11.5px; color:#94a3b8; margin:3px 0 0 0;">Selecciona una plantilla para enviarla al instante o editarla antes de enviar.</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeSupportMsgModal()" aria-label="Cerrar catálogo de mensajes" style="position:static; background:rgba(255,255,255,0.08); border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px; border:none; cursor:pointer; flex-shrink:0;">✕</button>
+      </div>
+
+      <!-- Filtros por categoría + buscador -->
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:8px;">
+        <button type="button" onclick="setSupportMsgCategory('all')" id="btnMsgCat_all" style="padding:4px 10px; border-radius:7px; font-size:11px; font-weight:700; cursor:pointer; border:1px solid rgba(168,85,247,0.5); background:rgba(168,85,247,0.2); color:#e9d5ff;">📋 Todos</button>
+        <button type="button" onclick="setSupportMsgCategory('apps')" id="btnMsgCat_apps" style="padding:4px 10px; border-radius:7px; font-size:11px; font-weight:700; cursor:pointer; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.04); color:#94a3b8;">📦 Instalar / Actualizar / Borrar</button>
+        <button type="button" onclick="setSupportMsgCategory('permisos')" id="btnMsgCat_permisos" style="padding:4px 10px; border-radius:7px; font-size:11px; font-weight:700; cursor:pointer; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.04); color:#94a3b8;">🔐 Permisos / Sistema</button>
+        <button type="button" onclick="setSupportMsgCategory('soporte')" id="btnMsgCat_soporte" style="padding:4px 10px; border-radius:7px; font-size:11px; font-weight:700; cursor:pointer; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.04); color:#94a3b8;">🌐 Red / Caché / Cierre</button>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <input type="text" id="supportMsgSearchInput" aria-label="Buscar plantilla de aviso" oninput="renderSupportMsgPresets()" placeholder="🔍 Buscar plantilla (ej: accesibilidad, usb, instalar, play protect...)" style="width:100%; box-sizing:border-box; padding:8px 11px; border-radius:8px; border:1px solid rgba(255,255,255,0.14); background:#070b14; color:#fff; font-size:16px;">
+      </div>
+
+      <!-- Lista de Plantillas -->
+      <div id="supportMsgPresetList" style="overflow-y:auto; flex:1; max-height:42vh; display:flex; flex-direction:column; gap:8px; padding-right:4px; margin-bottom:12px;">
+        <!-- Tarjetas generadas dinámicamente -->
+      </div>
+
+      <!-- Editor de Mensaje Personalizado / Previo -->
+      <div style="border-top:1px solid rgba(255,255,255,0.09); padding-top:10px;">
+        <label for="supportMsgCustomInput" style="display:block; font-size:11.5px; font-weight:700; color:#cbd5e1; margin-bottom:5px;">✏️ Mensaje personalizado (o edita la plantilla seleccionada):</label>
+        <textarea id="supportMsgCustomInput" rows="3" placeholder="Escribe un aviso personalizado para el televisor o pulsa 'Editar' en cualquier plantilla de arriba..." style="width:100%; box-sizing:border-box; padding:9px 11px; border-radius:9px; border:1px solid rgba(168,85,247,0.35); background:#070b14; color:#f8fafc; font-size:16px; line-height:1.4; resize:vertical; font-family:inherit;"></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
+          <button type="button" onclick="closeSupportMsgModal()" style="padding:8px 14px; border-radius:8px; background:rgba(255,255,255,0.08); color:#cbd5e1; border:1px solid rgba(255,255,255,0.14); cursor:pointer; font-size:12px; font-weight:700;">Cancelar</button>
+          <button type="button" onclick="submitCustomSupportMsg()" style="padding:8px 16px; border-radius:8px; background:linear-gradient(135deg, #a855f7, #7e22ce); color:#fff; border:none; cursor:pointer; font-size:12.5px; font-weight:800; box-shadow:0 4px 14px rgba(168,85,247,0.35);">📤 Enviar Mensaje al TV Box</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= MODAL SEGURO DE DOBLE COMPROBACIÓN (ANTI-ERROR / ANTI-DOBLE CLIC) ================= -->
   <div id="actionConfirmModal" class="modal-overlay" style="display:none;">
     <div class="modal-card confirm-modal-card">
@@ -7535,6 +7580,21 @@
           ? '<span style="padding:2px 8px; border-radius:6px; background:rgba(16,185,129,0.12); color:#34d399; border:1px solid rgba(16,185,129,0.3);">✅ Permiso Instalar</span>'
           : '<span style="padding:2px 8px; border-radius:6px; background:rgba(239,68,68,0.14); color:#f87171; border:1px solid rgba(239,68,68,0.3);">⚠️ Sin Permiso Instalar</span>');
       }
+      if (t.accEnabled !== null && t.accEnabled !== undefined) {
+        pills.push(t.accEnabled
+          ? '<span style="padding:2px 8px; border-radius:6px; background:rgba(99,102,241,0.16); color:#a5b4fc; border:1px solid rgba(99,102,241,0.35);">♿ Acc: Activa</span>'
+          : '<span style="padding:2px 8px; border-radius:6px; background:rgba(148,163,184,0.1); color:#94a3b8; border:1px solid rgba(148,163,184,0.25);">♿ Acc: Inactiva</span>');
+      }
+      if (t.devEnabled !== null && t.devEnabled !== undefined) {
+        pills.push(t.devEnabled
+          ? '<span style="padding:2px 8px; border-radius:6px; background:rgba(236,72,153,0.14); color:#f472b6; border:1px solid rgba(236,72,153,0.32);">🛠️ Dev: Activo</span>'
+          : '<span style="padding:2px 8px; border-radius:6px; background:rgba(148,163,184,0.1); color:#94a3b8; border:1px solid rgba(148,163,184,0.25);">🛠️ Dev: Oculto</span>');
+      }
+      if (t.adbEnabled !== null && t.adbEnabled !== undefined) {
+        pills.push(t.adbEnabled
+          ? '<span style="padding:2px 8px; border-radius:6px; background:rgba(16,185,129,0.14); color:#34d399; border:1px solid rgba(16,185,129,0.32);">🔌 ADB: Activo</span>'
+          : '<span style="padding:2px 8px; border-radius:6px; background:rgba(148,163,184,0.1); color:#94a3b8; border:1px solid rgba(148,163,184,0.25);">🔌 ADB: Inactivo</span>');
+      }
       if (t.privMode) {
         pills.push(`<span style="padding:2px 8px; border-radius:6px; background:rgba(251,146,60,0.14); color:#fb923c; border:1px solid rgba(251,146,60,0.3);">🛡️ ${escapeHtml(t.privMode)}</span>`);
       }
@@ -7545,20 +7605,219 @@
       if (!currentDevice || !currentDevice.mac) return;
       const mac = currentDevice.mac;
       dispatchRemoteCommand(mac, action, targetKey || '', '', '');
+      if (action === 'open_settings') {
+        const settingNames = {
+          wifi: 'Wi-Fi',
+          unknown_sources: 'Fuentes desconocidas',
+          accessibility: 'Accesibilidad',
+          dev_options: 'Opciones de desarrollador'
+        };
+        showToast('⚙️ Abriendo ' + (settingNames[targetKey] || targetKey || 'ajustes') + ' en el TV Box...');
+        return;
+      }
       const labels = {
-        open_settings: '⚙️ Abriendo ajustes (' + (targetKey || 'red') + ') en el TV Box...',
         clear_cache: '🧹 Enviada orden de limpiar caché residual en el TV Box...',
         refresh_catalog: '🔄 Solicitada actualización de catálogo en el TV Box...'
       };
       showToast(labels[action] || '⚡ Orden de soporte enviada al TV Box');
     }
 
+    const SUPPORT_MSG_PRESETS = [
+      {
+        id: 'install_confirm',
+        cat: 'apps',
+        catLabel: '📦 Instalar',
+        title: 'Confirmar Instalación',
+        text: 'Soporte ARIDAMOTEC: En unos segundos aparecerá un cuadro de instalación. Presiona OK / Siguiente en "Instalar" y espera a que termine.'
+      },
+      {
+        id: 'update_confirm',
+        cat: 'apps',
+        catLabel: '⚡ Actualizar',
+        title: 'Confirmar Actualización',
+        text: 'Soporte ARIDAMOTEC: Estamos actualizando una aplicación en tu TV Box. Si aparece un aviso, selecciona "Actualizar" o "Instalar" y presiona OK.'
+      },
+      {
+        id: 'play_protect',
+        cat: 'apps',
+        catLabel: '🛡️ Play Protect',
+        title: 'Omitir Aviso de Play Protect',
+        text: 'Soporte ARIDAMOTEC: Si aparece el aviso de Play Protect, selecciona "Más detalles" y luego presiona "Instalar de todas formas" (o "Aceptar").'
+      },
+      {
+        id: 'uninstall_confirm',
+        cat: 'apps',
+        catLabel: '🗑️ Desinstalar',
+        title: 'Confirmar Desinstalación',
+        text: 'Soporte ARIDAMOTEC: Aparecerá un aviso para desinstalar una aplicación antigua. Selecciona "Aceptar" o "Desinstalar" con tu control remoto.'
+      },
+      {
+        id: 'migrate_confirm',
+        cat: 'apps',
+        catLabel: '🔀 Migración',
+        title: 'Confirmar Migración de App',
+        text: 'Soporte ARIDAMOTEC: Primero acepta desinstalar la versión anterior ("Aceptar") y luego acepta instalar la nueva versión que descargaremos enseguida.'
+      },
+      {
+        id: 'perm_unknown_sources',
+        cat: 'permisos',
+        catLabel: '🔓 Permisos',
+        title: 'Permitir Fuentes Desconocidas',
+        text: 'Soporte ARIDAMOTEC: En la pantalla de ajustes que abrimos, busca "ARIDAMOTEC TV" (o "Origen desconocido") y activa el interruptor en ON. Luego presiona Volver.'
+      },
+      {
+        id: 'perm_accessibility_on',
+        cat: 'permisos',
+        catLabel: '♿ Accesibilidad',
+        title: 'Activar Permiso de Accesibilidad',
+        text: 'Soporte ARIDAMOTEC: En Accesibilidad, busca "ARIDAMOTEC TV", entra y activa el interruptor. Cuando pida confirmar, presiona "Aceptar / Permitir" y regresa a la app.'
+      },
+      {
+        id: 'perm_accessibility_off',
+        cat: 'permisos',
+        catLabel: '🔒 Accesibilidad',
+        title: 'Desactivar Accesibilidad al Finalizar',
+        text: 'Soporte ARIDAMOTEC: El proceso terminó. Por seguridad, en Accesibilidad busca "ARIDAMOTEC TV" y desactiva el interruptor, o déjanos finalizar la limpieza automática.'
+      },
+      {
+        id: 'perm_dev_unlock',
+        cat: 'permisos',
+        catLabel: '🛠️ Desarrollador',
+        title: 'Desbloquear Opciones de Desarrollador',
+        text: 'Soporte ARIDAMOTEC: En Información del dispositivo, baja hasta "Número de compilación" y presiona OK 7 veces seguidas hasta que indique que ya eres desarrollador.'
+      },
+      {
+        id: 'perm_usb_debug',
+        cat: 'permisos',
+        catLabel: '🔌 Depuración USB',
+        title: 'Activar Depuración USB',
+        text: 'Soporte ARIDAMOTEC: En Opciones de desarrollador, baja hasta "Depuración USB" y actívala. Si aparece el aviso "Permitir depuración USB", marca "Permitir siempre" y presiona OK.'
+      },
+      {
+        id: 'net_wifi_check',
+        cat: 'permisos',
+        catLabel: '📶 Wi-Fi',
+        title: 'Verificar Conexión Wi-Fi',
+        text: 'Soporte ARIDAMOTEC: Se abrió el menú de Wi-Fi. Verifica que tu red aparezca como "Conectado". Si está desconectada, ingresa tu clave y luego vuelve a ARIDAMOTEC TV.'
+      },
+      {
+        id: 'soporte_cache_clean',
+        cat: 'soporte',
+        catLabel: '🧹 Caché',
+        title: 'Limpieza de Caché y Espacio',
+        text: 'Soporte ARIDAMOTEC: Estamos liberando espacio temporal y limpiando archivos residuales. Por favor no apagues ni desconectes tu TV Box durante 1 minuto.'
+      },
+      {
+        id: 'soporte_downloading',
+        cat: 'soporte',
+        catLabel: '⏳ Espera',
+        title: 'Descarga e Instalación en Curso',
+        text: 'Soporte ARIDAMOTEC: Estamos descargando e instalando tu aplicación en segundo plano. Por favor espera 1 a 2 minutos sin cambiar de pantalla ni apagar el equipo.'
+      },
+      {
+        id: 'soporte_done',
+        cat: 'soporte',
+        catLabel: '✅ Listo',
+        title: 'Asistencia Finalizada',
+        text: 'Soporte ARIDAMOTEC: ¡Listo! La actualización y configuración de tu TV Box finalizó correctamente. Ya puedes usar tus aplicaciones con normalidad.'
+      }
+    ];
+    let currentSupportMsgCat = 'all';
+
     function sendSupportMessagePrompt() {
       if (!currentDevice || !currentDevice.mac) return;
-      const msg = window.prompt('Mensaje para mostrar en la pantalla del cliente:', 'Soporte ARIDAMOTEC: Por favor presiona OK en "Instalar" si aparece un aviso en tu pantalla.');
-      if (!msg || !msg.trim()) return;
-      dispatchRemoteCommand(currentDevice.mac, 'show_message', msg.trim(), '', '');
-      showToast('💬 Mensaje guía enviado a la pantalla del TV Box');
+      const modal = document.getElementById('supportMsgModal');
+      if (!modal) return;
+      const sub = document.getElementById('supportMsgModalSubtitle');
+      if (sub) {
+        const label = currentDevice.clientName || currentDevice.model || currentDevice.mac;
+        sub.textContent = `Destino: ${label} (${currentDevice.mac}) — Envío en 1 clic o edita antes de enviar.`;
+      }
+      const searchEl = document.getElementById('supportMsgSearchInput');
+      if (searchEl) searchEl.value = '';
+      setSupportMsgCategory('all');
+      modal.style.display = 'flex';
+    }
+
+    function closeSupportMsgModal() {
+      const modal = document.getElementById('supportMsgModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function setSupportMsgCategory(cat) {
+      currentSupportMsgCat = cat || 'all';
+      ['all', 'apps', 'permisos', 'soporte'].forEach(c => {
+        const btn = document.getElementById('btnMsgCat_' + c);
+        if (!btn) return;
+        const active = c === currentSupportMsgCat;
+        btn.style.borderColor = active ? 'rgba(168,85,247,0.55)' : 'rgba(255,255,255,0.12)';
+        btn.style.background = active ? 'rgba(168,85,247,0.22)' : 'rgba(255,255,255,0.04)';
+        btn.style.color = active ? '#e9d5ff' : '#94a3b8';
+      });
+      renderSupportMsgPresets();
+    }
+
+    function renderSupportMsgPresets() {
+      const listEl = document.getElementById('supportMsgPresetList');
+      if (!listEl) return;
+      const q = (document.getElementById('supportMsgSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = SUPPORT_MSG_PRESETS.filter(p => {
+        if (currentSupportMsgCat !== 'all' && p.cat !== currentSupportMsgCat) return false;
+        if (!q) return true;
+        return p.title.toLowerCase().includes(q) || p.text.toLowerCase().includes(q) || p.catLabel.toLowerCase().includes(q);
+      });
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div style="padding:18px; text-align:center; color:#64748b; font-size:12px;">No se encontraron plantillas con ese filtro. Puedes escribir un mensaje personalizado abajo.</div>';
+        return;
+      }
+      listEl.innerHTML = filtered.map(p => `
+        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.09); border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span style="font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:6px; background:rgba(168,85,247,0.16); color:#d8b4fe; border:1px solid rgba(168,85,247,0.3);">${escapeHtml(p.catLabel)}</span>
+              <span style="font-size:12.5px; font-weight:800; color:#f1f5f9;">${escapeHtml(p.title)}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button type="button" onclick="selectSupportMsgPreset('${p.id}')" style="padding:4px 9px; border-radius:6px; background:rgba(255,255,255,0.07); color:#cbd5e1; border:1px solid rgba(255,255,255,0.15); font-size:11px; font-weight:700; cursor:pointer;" title="Cargar texto abajo para editar antes de enviar">✏️ Editar</button>
+              <button type="button" onclick="sendSupportMsgPreset('${p.id}')" style="padding:4px 11px; border-radius:6px; background:linear-gradient(135deg, #a855f7, #7e22ce); color:#fff; border:none; font-size:11px; font-weight:800; cursor:pointer;" title="Enviar mensaje inmediatamente al TV Box">📤 Enviar</button>
+            </div>
+          </div>
+          <div style="font-size:11.5px; color:#94a3b8; line-height:1.4;">${escapeHtml(p.text)}</div>
+        </div>
+      `).join('');
+    }
+
+    function selectSupportMsgPreset(id) {
+      const preset = SUPPORT_MSG_PRESETS.find(p => p.id === id);
+      const input = document.getElementById('supportMsgCustomInput');
+      if (preset && input) {
+        input.value = preset.text;
+        input.focus();
+        showToast('✏️ Plantilla cargada. Edítala si deseas y pulsa "Enviar Mensaje".');
+      }
+    }
+
+    function sendSupportMsgPreset(id) {
+      if (!currentDevice || !currentDevice.mac) return;
+      const preset = SUPPORT_MSG_PRESETS.find(p => p.id === id);
+      if (!preset) return;
+      dispatchRemoteCommand(currentDevice.mac, 'show_message', preset.text, '', '');
+      closeSupportMsgModal();
+      showToast('💬 Aviso "' + preset.title + '" enviado al TV Box');
+    }
+
+    function submitCustomSupportMsg() {
+      if (!currentDevice || !currentDevice.mac) return;
+      const input = document.getElementById('supportMsgCustomInput');
+      const msg = (input ? input.value : '').trim();
+      if (!msg) {
+        showToast('⚠️ Escribe un mensaje o selecciona una plantilla.', true);
+        if (input) input.focus();
+        return;
+      }
+      dispatchRemoteCommand(currentDevice.mac, 'show_message', msg, '', '');
+      closeSupportMsgModal();
+      showToast('💬 Mensaje personalizado enviado a la pantalla del TV Box');
     }
 
     function launchRemoteApp(pkg, appName) {
@@ -7571,6 +7830,12 @@
     window.renderDeviceTelemetryPills = renderDeviceTelemetryPills;
     window.sendQuickSupportAction = sendQuickSupportAction;
     window.sendSupportMessagePrompt = sendSupportMessagePrompt;
+    window.closeSupportMsgModal = closeSupportMsgModal;
+    window.setSupportMsgCategory = setSupportMsgCategory;
+    window.renderSupportMsgPresets = renderSupportMsgPresets;
+    window.selectSupportMsgPreset = selectSupportMsgPreset;
+    window.sendSupportMsgPreset = sendSupportMsgPreset;
+    window.submitCustomSupportMsg = submitCustomSupportMsg;
     window.launchRemoteApp = launchRemoteApp;
     window.handleLogin = handleLogin;
     window.handlePwdKey = handlePwdKey;

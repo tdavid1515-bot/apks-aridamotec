@@ -789,6 +789,8 @@ function doGet(e) {
         appVer: e.parameter.app_ver || '',
         installPerm: e.parameter.install_perm !== undefined ? String(e.parameter.install_perm) === 'true' : null,
         accEnabled: e.parameter.acc_enabled !== undefined ? String(e.parameter.acc_enabled) === 'true' : null,
+        devEnabled: e.parameter.dev_enabled !== undefined ? String(e.parameter.dev_enabled) === 'true' : null,
+        adbEnabled: e.parameter.adb_enabled !== undefined ? String(e.parameter.adb_enabled) === 'true' : null,
         privMode: e.parameter.priv_mode || ''
       };
       res = checkDeviceMac(e.parameter.mac, e.parameter.model, e.parameter.storage_free || e.parameter.storage_free_mb, e.parameter.storage_total || e.parameter.storage_total_mb, telemetryObj);
@@ -2530,6 +2532,8 @@ function checkDeviceMac(mac, model, storageFree, storageTotal, telemetryObj) {
               appVer: telemetryObj.appVer || prevTel.appVer || '',
               installPerm: telemetryObj.installPerm !== null ? telemetryObj.installPerm : prevTel.installPerm,
               accEnabled: telemetryObj.accEnabled !== null ? telemetryObj.accEnabled : prevTel.accEnabled,
+              devEnabled: telemetryObj.devEnabled !== null ? telemetryObj.devEnabled : prevTel.devEnabled,
+              adbEnabled: telemetryObj.adbEnabled !== null ? telemetryObj.adbEnabled : prevTel.adbEnabled,
               privMode: telemetryObj.privMode || prevTel.privMode || '',
               updatedAt: nowStr
             };

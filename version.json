@@ -1,10 +1,10 @@
 {
   "success": true,
-  "latestVersionCode": 39,
-  "latestVersionName": "1.5.4",
-  "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_1.5.4.apk",
+  "latestVersionCode": 40,
+  "latestVersionName": "1.5.5",
+  "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_1.5.5.apk",
   "changelog": "• Mejoras generales en rendimiento, estabilidad y fluidez.\n• Optimizaciones en la navegabilidad y nitidez visual.\n• Nuevas funciones de asistencia remota integradas.",
   "minSupportedVersionCode": 1,
   "mandatory": false,
-  "updatedAt": "2026-11-24T13:10:20Z"
+  "updatedAt": "2026-12-02T01:57:00Z"
 }
