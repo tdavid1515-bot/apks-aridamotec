@@ -518,6 +518,10 @@ async function handleSanitizedCatalog(request, currentUrl) {
         const iconName = lower.replace(/\.(apk|xapk)$/i, '').replace(/[^a-z0-9_]/g, '_') + '.png';
         cleanItem.iconUrl = `${hostBase}/icons/${iconName}`;
       }
+      if (cleanItem.iconUrl && !String(cleanItem.iconUrl).includes('?')) {
+        cleanItem.iconUrl = `${cleanItem.iconUrl}?v=3`;
+        if (cleanItem.icon) cleanItem.icon = cleanItem.iconUrl;
+      }
 
       catalogMap.set(lower, cleanItem);
     }
