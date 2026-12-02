@@ -52,10 +52,102 @@ def find_aapt():
     return None
 
 AAPT_EXE = find_aapt()
+AAPT2_EXE = None
 if AAPT_EXE:
     print(f"🔧 AAPT Tool detectado: {AAPT_EXE}")
+    cand2 = os.path.join(os.path.dirname(AAPT_EXE), "aapt2.exe" if os.name == 'nt' else "aapt2")
+    if os.path.exists(cand2):
+        AAPT2_EXE = cand2
+    else:
+        AAPT2_EXE = shutil.which("aapt2.exe" if os.name == 'nt' else "aapt2")
 else:
     print("⚠️ AAPT Tool no encontrado en el sistema. Se usará el motor nativo de inspección Zip.")
+
+def parse_hex_color(hex_str):
+    h = hex_str.strip().lstrip('#')
+    if len(h) == 8:
+        a, r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), int(h[6:8], 16)
+        return (r, g, b, a)
+    if len(h) == 6:
+        r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+        return (r, g, b, 255)
+    return (11, 17, 32, 255)
+
+def compose_adaptive_icon_via_aapt2(apk_path, xml_paths, zf, namelist):
+    """Compone un Adaptive Icon XML aunque sus capas estén ofuscadas sin extensión (AndResGuard/MT_Bin)."""
+    if not AAPT2_EXE:
+        return None
+    xml_list = [p for p in xml_paths if p and p.endswith('.xml') and p in namelist]
+    if not xml_list:
+        return None
+    try:
+        res_dump = subprocess.run([AAPT2_EXE, "dump", "resources", apk_path], capture_output=True, text=True, encoding="utf-8", errors="ignore").stdout
+    except Exception:
+        return None
+
+    for xml_p in xml_list:
+        try:
+            tree = subprocess.run([AAPT2_EXE, "dump", "xmltree", apk_path, "--file", xml_p], capture_output=True, text=True, encoding="utf-8", errors="ignore").stdout
+            if "adaptive-icon" not in tree:
+                continue
+            bg_m = re.search(r"E:\s*background[\s\S]*?drawable[^=]*=@(0x[0-9a-fA-F]+)", tree)
+            fg_m = re.search(r"E:\s*foreground[\s\S]*?drawable[^=]*=@(0x[0-9a-fA-F]+)", tree)
+            if not fg_m:
+                continue
+
+            def resolve_res_entries(res_id):
+                blk_m = re.search(rf"resource\s+{re.escape(res_id)}\s+[^\r\n]+([\s\S]*?)(?=\n\s*resource\s+0x|\Z)", res_dump, re.I)
+                if not blk_m:
+                    return None, []
+                blk = blk_m.group(1)
+                col_m = re.search(r"\(\)\s*(#[0-9a-fA-F]{6,8})", blk)
+                files = re.findall(r"\(file\)\s+([^\s\r\n]+)", blk)
+                return (col_m.group(1) if col_m else None), files
+
+            bg_col, bg_files = resolve_res_entries(bg_m.group(1)) if bg_m else (None, [])
+            _fg_col, fg_files = resolve_res_entries(fg_m.group(1))
+
+            # Elegir la capa foreground de mayor resolución (soportando archivos sin extensión)
+            best_fg_im = None
+            best_fg_area = 0
+            for fp in fg_files:
+                if fp in namelist and not fp.lower().endswith('.xml'):
+                    try:
+                        im = Image.open(io.BytesIO(zf.read(fp))).convert('RGBA')
+                        if im.width * im.height > best_fg_area:
+                            best_fg_area = im.width * im.height
+                            best_fg_im = im
+                    except Exception:
+                        pass
+            if not best_fg_im:
+                continue
+
+            # Construir fondo (imagen o color sólido)
+            canvas = Image.new('RGBA', (512, 512), parse_hex_color(bg_col) if bg_col else (11, 17, 32, 255))
+            best_bg_im = None
+            best_bg_area = 0
+            for bp in bg_files:
+                if bp in namelist and not bp.lower().endswith('.xml'):
+                    try:
+                        im = Image.open(io.BytesIO(zf.read(bp))).convert('RGBA')
+                        if im.width * im.height > best_bg_area:
+                            best_bg_area = im.width * im.height
+                            best_bg_im = im
+                    except Exception:
+                        pass
+            if best_bg_im:
+                canvas = best_bg_im.resize((512, 512), Image.Resampling.LANCZOS)
+
+            # Recortar margen estándar de Adaptive Icon (72/108 -> ~14% por lado) para que el logo llene bien
+            margin = int(best_fg_im.width * 0.12)
+            if best_fg_im.width > 64 and margin > 0:
+                best_fg_im = best_fg_im.crop((margin, margin, best_fg_im.width - margin, best_fg_im.height - margin))
+            fg_resized = best_fg_im.resize((512, 512), Image.Resampling.LANCZOS)
+            canvas.alpha_composite(fg_resized)
+            return canvas
+        except Exception:
+            pass
+    return None
 
 def sanitize_name(filename):
     clean = re.sub(r'\.(apk|xapk)$', '', filename, flags=re.I)
@@ -227,6 +319,19 @@ def extract_icon_from_apk(apk_path, target_png_path, clean_name="", category="")
                 valid_icons.append((1000 + bw, b))
             except Exception:
                 pass
+
+    # ESTRATEGIA 2B: Composición de Adaptive Icon XML vía aapt2 (soporta recursos ofuscados sin extensión como res/M5)
+    adaptive_img = compose_adaptive_icon_via_aapt2(apk_path, icon_paths + tv_banners, zf, namelist)
+    if adaptive_img is not None:
+        try:
+            adaptive_img.save(target_png_path, format='PNG', optimize=True)
+            for d in OUTPUT_DIRS:
+                copy_path = os.path.join(d, os.path.basename(target_png_path))
+                if copy_path != target_png_path:
+                    shutil.copyfile(target_png_path, copy_path)
+            return True, pkg_name, ver_name, ver_code, "adaptive-icon:aapt2"
+        except Exception as e:
+            print(f"   Aviso guardando adaptive icon: {e}")
 
     # Revisar rutas encontradas por AAPT puntuando por dimensión real en píxeles (evita elegir iconos miniatura 48x48)
     for ip in icon_paths:
