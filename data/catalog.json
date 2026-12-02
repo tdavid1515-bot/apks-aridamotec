@@ -1,7 +1,7 @@
 {
   "success": true,
-  "count": 56,
-  "total": 56,
+  "count": 58,
+  "total": 58,
   "catalog": [
     {
       "id": "759604072",
@@ -43,6 +43,25 @@
       "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/ANIMXL.apk",
       "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/animxl.png",
       "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/ANIMXL.apk"
+    },
+    {
+      "id": "824495482",
+      "cleanName": "ASTRA36",
+      "fileName": "ASTRA36.apk",
+      "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/astra36.png",
+      "browsyCode": "7247",
+      "shortUrl": "https://browsy.app/7247",
+      "browsyShortUrl": "https://browsy.app/7247",
+      "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/ASTRA36.apk",
+      "directDownloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/ASTRA36.apk",
+      "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/ASTRA36.apk",
+      "size": 9175020,
+      "sizeFormatted": "8.7 MB",
+      "status": "active",
+      "createdAt": "2026-12-02T22:59:49Z",
+      "aiDescription": "ASTRA36 por Oficial: Aplicación prémium de tv en vivo optimizada para Android TV con navegación ágil mediante control remoto y reproducción fluida.",
+      "category": "📺 TV en Vivo",
+      "author": "Oficial"
     },
     {
       "id": "753501528",
@@ -573,6 +592,25 @@
       "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/luma-tv.apk",
       "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/luma_tv.png",
       "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/luma-tv.apk"
+    },
+    {
+      "id": "824493383",
+      "cleanName": "Magma V3",
+      "fileName": "Magma_V3.apk",
+      "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/magma_v3.png",
+      "browsyCode": "9993",
+      "shortUrl": "https://browsy.app/9993",
+      "browsyShortUrl": "https://browsy.app/9993",
+      "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Magma_V3.apk",
+      "directDownloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Magma_V3.apk",
+      "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Magma_V3.apk",
+      "size": 43315117,
+      "sizeFormatted": "41.3 MB",
+      "status": "active",
+      "createdAt": "2026-12-02T22:59:04Z",
+      "aiDescription": "Magma V3 por Oficial: Aplicación prémium de tv en vivo optimizada para Android TV con navegación ágil mediante control remoto y reproducción fluida.",
+      "category": "📺 TV en Vivo",
+      "author": "Oficial"
     },
     {
       "id": "810411519",

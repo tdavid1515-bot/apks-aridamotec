@@ -443,5 +443,19 @@
     "versionName": "1.2.1",
     "versionCode": "4",
     "iconAsset": "icons/elotv_1_2_1.png"
+  },
+  "ASTRA36.apk": {
+    "cleanName": "ASTRA36",
+    "packageName": "rapid.player.astra",
+    "versionName": "1.0.35",
+    "versionCode": "35",
+    "iconAsset": "icons/astra36.png"
+  },
+  "Magma_V3.apk": {
+    "cleanName": "Magma V3",
+    "packageName": "com.magmaplayer",
+    "versionName": "1.0.9",
+    "versionCode": "10",
+    "iconAsset": "icons/magma_v3.png"
   }
 }
