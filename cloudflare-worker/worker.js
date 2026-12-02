@@ -183,7 +183,7 @@ export default {
             headers: { 'User-Agent': 'Aridamotec-CDN-Client/1.1', 'Accept': '*/*' },
             cf: {
               cacheEverything: true,
-              cacheTtlByStatus: { '200-299': 2592000, '404': 0, '500-599': 0 }
+              cacheTtlByStatus: { '200-299': 300, '404': 0, '500-599': 0 }
             }
           });
           if (!iconRes.ok) {
@@ -200,7 +200,7 @@ export default {
             if (cl) cleanH.set('Content-Length', cl);
             cleanH.set('Server', CONFIG.SERVER_HEADER);
             cleanH.set('Access-Control-Allow-Origin', '*');
-            cleanH.set('Cache-Control', 'public, max-age=2592000, immutable');
+            cleanH.set('Cache-Control', 'public, max-age=300');
             return new Response(iconRes.body, { status: 200, headers: cleanH });
           }
         } catch (e) {}
