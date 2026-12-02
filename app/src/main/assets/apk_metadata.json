@@ -415,5 +415,19 @@
     "versionName": "1.2.0",
     "versionCode": "3",
     "iconAsset": "icons/elotv_1_2_0.png"
+  },
+  "Downloader_By_Smartago_2.26.10.03_APKPure.apk": {
+    "cleanName": "Downloader By Smartago 2 26 10 03 APKPure",
+    "packageName": "com.downloader.tv.installer.xapk",
+    "versionName": "2.26.10.03",
+    "versionCode": "53",
+    "iconAsset": "icons/downloader_by_smartago_2_26_10_03_apkpure.png"
+  },
+  "Xuper.Tv.NF_4.35.2-Temporal.apk": {
+    "cleanName": "Xuper Tv NF 4 35 2 Temporal",
+    "packageName": "com.android.mgstxNF",
+    "versionName": "4.35.2",
+    "versionCode": "43502",
+    "iconAsset": "icons/xuper_tv_nf_4_35_2_temporal.png"
   }
 }

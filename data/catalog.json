@@ -1,7 +1,7 @@
 {
   "success": true,
-  "count": 53,
-  "total": 53,
+  "count": 55,
+  "total": 55,
   "catalog": [
     {
       "id": "759604072",
@@ -293,6 +293,25 @@
       "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Downloader.by.AFTVnews_1.5.0-ForGoogleAndroidDevices_APKPure.apk",
       "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/downloader_by_aftvnews_1_5_0_forgoogleandroiddevices_apkpure.png",
       "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Downloader.by.AFTVnews_1.5.0-ForGoogleAndroidDevices_APKPure.apk"
+    },
+    {
+      "id": "820230218",
+      "cleanName": "Downloader By Smartago 2 26 10 03 APKPure",
+      "fileName": "Downloader_By_Smartago_2.26.10.03_APKPure.apk",
+      "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/downloader_by_smartago_2_26_10_03_apkpure.png",
+      "browsyCode": "8291",
+      "shortUrl": "https://browsy.app/8291",
+      "browsyShortUrl": "https://browsy.app/8291",
+      "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Downloader_By_Smartago_2.26.10.03_APKPure.apk",
+      "directDownloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Downloader_By_Smartago_2.26.10.03_APKPure.apk",
+      "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Downloader_By_Smartago_2.26.10.03_APKPure.apk",
+      "size": 13032021,
+      "sizeFormatted": "12.4 MB",
+      "status": "active",
+      "createdAt": "2026-12-02T02:18:33Z",
+      "aiDescription": "Navegador web y gestor de descargas para buscar, descargar e instalar archivos APK directamente en tu televisor.",
+      "category": "🛠️ Utilitarios",
+      "author": "AFTVnews.com"
     },
     {
       "id": "815089973",
@@ -1007,6 +1026,25 @@
       "author": "ModByNF",
       "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/xuper_tv_nf_4_99_20_modbynf.png",
       "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Xuper-Tv-NF-4.99.20-ModByNF.apk"
+    },
+    {
+      "id": "820230463",
+      "cleanName": "Xuper Tv NF 4 35 2 Temporal",
+      "fileName": "Xuper.Tv.NF_4.35.2-Temporal.apk",
+      "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/xuper_tv_nf_4_35_2_temporal.png",
+      "browsyCode": "8713",
+      "shortUrl": "https://browsy.app/8713",
+      "browsyShortUrl": "https://browsy.app/8713",
+      "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Xuper.Tv.NF_4.35.2-Temporal.apk",
+      "directDownloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Xuper.Tv.NF_4.35.2-Temporal.apk",
+      "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Xuper.Tv.NF_4.35.2-Temporal.apk",
+      "size": 54216149,
+      "sizeFormatted": "51.7 MB",
+      "status": "active",
+      "createdAt": "2026-12-02T02:18:40Z",
+      "aiDescription": "Televisión en directo y entretenimiento con amplia selección de canales nacionales e internacionales y servidor dedicado.",
+      "category": "📺 TV en Vivo",
+      "author": "Xuper Dev"
     },
     {
       "id": "800816146",
