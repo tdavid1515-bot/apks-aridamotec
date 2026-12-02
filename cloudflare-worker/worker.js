@@ -177,7 +177,7 @@ export default {
       const uniqueCandidates = Array.from(new Set(candidates));
 
       for (const cand of uniqueCandidates) {
-        const iconUrl = `https://raw.githubusercontent.com/${CONFIG.GITHUB_OWNER}/${CONFIG.GITHUB_REPO}/${CONFIG.DEFAULT_BRANCH}/icons/${encodeURIComponent(cand)}`;
+        const iconUrl = `https://raw.githubusercontent.com/${CONFIG.GITHUB_OWNER}/${CONFIG.GITHUB_REPO}/${CONFIG.DEFAULT_BRANCH}/icons/${encodeURIComponent(cand)}?cv=2`;
         try {
           let iconRes = await fetch(iconUrl, {
             headers: { 'User-Agent': 'Aridamotec-CDN-Client/1.1', 'Accept': '*/*' },
