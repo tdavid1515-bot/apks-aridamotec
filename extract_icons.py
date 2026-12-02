@@ -217,18 +217,27 @@ def extract_icon_from_apk(apk_path, target_png_path, clean_name="", category="")
     namelist = zf.namelist()
     valid_icons = []
 
-    # Revisar banners de TV prioritarios
+    # Revisar banners de TV prioritarios (priorizando los de mayor resolución)
     for b in tv_banners:
         if b in namelist:
-            valid_icons.append((150, b))
+            try:
+                raw_b = zf.read(b)
+                im_b = Image.open(io.BytesIO(raw_b))
+                bw, bh = im_b.size
+                valid_icons.append((1000 + bw, b))
+            except Exception:
+                valid_icons.append((150, b))
 
-    # Revisar rutas encontradas por AAPT
+    # Revisar rutas encontradas por AAPT puntuando por dimensión real en píxeles (evita elegir iconos miniatura 48x48)
     for ip in icon_paths:
         if ip in namelist and not ip.endswith('.xml'):
             try:
-                header = zf.read(ip)[:16]
+                raw_ip = zf.read(ip)
+                header = raw_ip[:16]
                 if header.startswith(b'\x89PNG\r\n\x1a\n') or (header.startswith(b'RIFF') and b'WEBP' in header) or header.startswith(b'\xff\xd8\xff'):
-                    valid_icons.append((100, ip))
+                    im_ip = Image.open(io.BytesIO(raw_ip))
+                    iw, ih = im_ip.size
+                    valid_icons.append((200 + max(iw, ih), ip))
             except Exception:
                 pass
 

@@ -38,6 +38,13 @@ export default {
     const url = new URL(request.url);
     const pathname = url.pathname;
 
+    // Redirección permanente (301) de HTTP a HTTPS
+    if (url.protocol === 'http:') {
+      const httpsUrl = new URL(request.url);
+      httpsUrl.protocol = 'https:';
+      return Response.redirect(httpsUrl.toString(), 301);
+    }
+
     // Manejar CORS para la Web Admin y Web Visitantes
     if (request.method === 'OPTIONS') {
       return new Response(null, {
@@ -48,6 +55,38 @@ export default {
           'Access-Control-Max-Age': '86400',
         }
       });
+    }
+
+    // Archivos estáticos de marca y privacidad (/og.jpg, /favicon.svg, /favicon.png, /apple-touch-icon.png, /robots.txt)
+    const staticAssetMap = {
+      '/og.jpg': { path: 'public/og.jpg', type: 'image/jpeg', cache: 'public, max-age=86400' },
+      '/favicon.svg': { path: 'public/favicon.svg', type: 'image/svg+xml; charset=utf-8', cache: 'public, max-age=604800' },
+      '/favicon.png': { path: 'public/favicon.png', type: 'image/png', cache: 'public, max-age=604800' },
+      '/apple-touch-icon.png': { path: 'public/apple-touch-icon.png', type: 'image/png', cache: 'public, max-age=604800' },
+      '/robots.txt': { path: 'public/robots.txt', type: 'text/plain; charset=utf-8', cache: 'public, max-age=3600' }
+    };
+    if (staticAssetMap[pathname]) {
+      const asset = staticAssetMap[pathname];
+      const rawAssetUrl = `https://raw.githubusercontent.com/${CONFIG.GITHUB_OWNER}/${CONFIG.GITHUB_REPO}/${CONFIG.DEFAULT_BRANCH}/${asset.path}`;
+      try {
+        const assetRes = await fetch(rawAssetUrl, {
+          headers: { 'User-Agent': 'Aridamotec-CDN/1.0' },
+          cf: { cacheEverything: true, cacheTtl: 3600 }
+        });
+        if (assetRes.ok) {
+          return new Response(assetRes.body, {
+            status: 200,
+            headers: {
+              'Content-Type': asset.type,
+              'Server': CONFIG.SERVER_HEADER,
+              'Access-Control-Allow-Origin': '*',
+              'Cache-Control': asset.cache,
+              'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+              'X-Content-Type-Options': 'nosniff'
+            }
+          });
+        }
+      } catch (e) {}
     }
 
     // Ruta de estado / Ping
@@ -705,7 +744,11 @@ async function handleServeHtml(request, filename) {
         'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
         'Pragma': 'no-cache',
         'Expires': '0',
-        'Clear-Site-Data': '"cache"'
+        'Clear-Site-Data': '"cache"',
+        'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'SAMEORIGIN',
+        'Referrer-Policy': 'strict-origin-when-cross-origin'
       }
     });
   } catch (e) {

@@ -783,7 +783,15 @@ function doGet(e) {
     } else if (act === 'appVersion' || act === 'checkUpdate' || act === 'ota') {
       res = getLatestTvAppInfo();
     } else if (act === 'checkMac') {
-      res = checkDeviceMac(e.parameter.mac, e.parameter.model, e.parameter.storage_free || e.parameter.storage_free_mb, e.parameter.storage_total || e.parameter.storage_total_mb);
+      const telemetryObj = {
+        ip: e.parameter.ip || '',
+        net: e.parameter.net || '',
+        appVer: e.parameter.app_ver || '',
+        installPerm: e.parameter.install_perm !== undefined ? String(e.parameter.install_perm) === 'true' : null,
+        accEnabled: e.parameter.acc_enabled !== undefined ? String(e.parameter.acc_enabled) === 'true' : null,
+        privMode: e.parameter.priv_mode || ''
+      };
+      res = checkDeviceMac(e.parameter.mac, e.parameter.model, e.parameter.storage_free || e.parameter.storage_free_mb, e.parameter.storage_total || e.parameter.storage_total_mb, telemetryObj);
     } else if (act === 'reportInstalledApps') {
       res = saveInstalledApps(e.parameter.mac, e.parameter.apps, e.parameter.storage_free_mb || e.parameter.storage_free, e.parameter.storage_total_mb || e.parameter.storage_total);
     } else if (act === 'sendRemoteCommand') {
@@ -2441,7 +2449,7 @@ function saveInstalledApps(mac, appsJson, storageFree, storageTotal) {
   return { success: true, message: 'Dispositivo y apps registradas', mac: cleanMac };
 }
 
-function checkDeviceMac(mac, model, storageFree, storageTotal) {
+function checkDeviceMac(mac, model, storageFree, storageTotal, telemetryObj) {
   if (!mac) {
     return { success: false, authorized: false, status: 'ERROR', message: 'MAC no especificada' };
   }
@@ -2508,6 +2516,25 @@ function checkDeviceMac(mac, model, storageFree, storageTotal) {
         }
         if (storageTotal !== undefined && storageTotal !== null && storageTotal !== '') {
           sheet.getRange(row, 10).setValue(Number(storageTotal));
+        }
+        if (telemetryObj && (telemetryObj.ip || telemetryObj.net || telemetryObj.appVer || telemetryObj.privMode)) {
+          try {
+            let prevTel = {};
+            const rawPrevTel = data[primaryIndex][12];
+            if (rawPrevTel && String(rawPrevTel).trim().length > 0) {
+              try { prevTel = JSON.parse(String(rawPrevTel)); } catch (eT) {}
+            }
+            const mergedTel = {
+              ip: telemetryObj.ip || prevTel.ip || '',
+              net: telemetryObj.net || prevTel.net || '',
+              appVer: telemetryObj.appVer || prevTel.appVer || '',
+              installPerm: telemetryObj.installPerm !== null ? telemetryObj.installPerm : prevTel.installPerm,
+              accEnabled: telemetryObj.accEnabled !== null ? telemetryObj.accEnabled : prevTel.accEnabled,
+              privMode: telemetryObj.privMode || prevTel.privMode || '',
+              updatedAt: nowStr
+            };
+            sheet.getRange(row, 13).setValue(JSON.stringify(mergedTel));
+          } catch (eTel) {}
         }
         const client = String(data[primaryIndex][1] || 'Cliente Aridamotec').trim();
         const status = String(data[primaryIndex][3] || 'PENDIENTE').trim().toUpperCase();
@@ -2695,6 +2722,14 @@ function getMacDevicesList(password) {
         } catch (eD) {}
       }
 
+      let parsedTelemetry = null;
+      const rawTel = row[12];
+      if (rawTel && String(rawTel).trim().length > 0) {
+        try {
+          parsedTelemetry = (typeof rawTel === 'string') ? JSON.parse(rawTel) : rawTel;
+        } catch (eT) {}
+      }
+
       const item = {
         mac: mac,
         client: String(row[1] || ''),
@@ -2707,7 +2742,8 @@ function getMacDevicesList(password) {
         storageFreeMb: Number(row[8]) || 0,
         storageTotalMb: Number(row[9]) || 0,
         pendingCommand: String(row[10] || ''),
-        disabledApks: disabledApks
+        disabledApks: disabledApks,
+        telemetry: parsedTelemetry
       };
 
       if (!macMap[norm]) {

@@ -1,9 +1,9 @@
 {
   "success": true,
-  "latestVersionCode": 38,
-  "latestVersionName": "1.5.3",
-  "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_1.5.3.apk",
-  "changelog": "• Detección ultra-rápida y tolerante de conexión Wi-Fi y Ethernet en arranque en frío.\n• Activación fluida e inmediata tras conceder el permiso de instalación de aplicaciones.\n• Onboarding simplificado: activación directa sin solicitudes invasivas de accesibilidad.\n• Foco inicial automático y estable sobre las aplicaciones sin desvíos al menú lateral.\n• Desacople e independencia total entre variantes de aplicaciones.",
+  "latestVersionCode": 39,
+  "latestVersionName": "1.5.4",
+  "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_1.5.4.apk",
+  "changelog": "• Mejoras generales en rendimiento, estabilidad y fluidez.\n• Optimizaciones en la navegabilidad y nitidez visual.\n• Nuevas funciones de asistencia remota integradas.",
   "minSupportedVersionCode": 1,
   "mandatory": false,
   "updatedAt": "2026-11-24T13:10:20Z"

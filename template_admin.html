@@ -2,9 +2,19 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
   <title>ARIDAMOTEC | Panel de Administración</title>
-  <link rel="icon" type="image/png" href="data:image/png;base64,{{LOGO_B64}}">
+  <meta name="description" content="ARIDAMOTEC: Panel de administración en la nube para gestionar APKs de Android TV, códigos Browsy y control remoto de dispositivos.">
+  <meta property="og:title" content="ARIDAMOTEC | Panel de Administración">
+  <meta property="og:description" content="ARIDAMOTEC: Panel de administración en la nube para gestionar APKs de Android TV, códigos Browsy y control remoto de dispositivos.">
+  <meta property="og:image" content="https://aridamotec-cdn.aridamotec.workers.dev/og.jpg">
+  <meta property="og:url" content="https://aridamotec-cdn.aridamotec.workers.dev/admin">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <script>
     (function() {
       try {
@@ -12,6 +22,13 @@
         if (pwd) {
           document.documentElement.classList.add('has-saved-session');
           document.write('<style>#loginScreen{display:none !important;}</style>');
+        }
+        var h = (window.location.hash || '').toLowerCase();
+        var savedTab = localStorage.getItem('arida_admin_active_tab') || sessionStorage.getItem('arida_admin_active_tab');
+        if (h.indexOf('device') !== -1 || h.indexOf('mac') !== -1 || h.indexOf('dispositivo') !== -1 || (!h && savedTab === 'devices')) {
+          document.documentElement.classList.add('tab-devices');
+        } else {
+          document.documentElement.classList.add('tab-catalog');
         }
       } catch(e) {}
     })();
@@ -151,7 +168,7 @@
       border-radius: 12px;
       cursor: pointer;
       box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
       letter-spacing: 0.5px;
     }
     .btn-login:active { transform: scale(0.98); }
@@ -200,7 +217,7 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 12px;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -220,7 +237,7 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -383,7 +400,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .btn-header:hover {
       border-color: var(--accent-cyan);
@@ -420,21 +437,47 @@
     body.guest-mode .search-box {
       flex: 1 1 540px;
     }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    html.tab-devices #catalogSearchBox,
+    html.tab-devices .search-box,
     body.tab-devices #catalogSearchBox,
     body.tab-devices .search-box {
       display: none !important;
     }
+    html.tab-devices .sort-row,
     body.tab-devices .sort-row {
       display: none !important;
     }
+    html.tab-devices #adminCategoryChips,
+    html.tab-devices .banner-status,
+    html.tab-devices #batchCatalogToolbar,
     body.tab-devices #adminCategoryChips,
     body.tab-devices .banner-status,
     body.tab-devices #batchCatalogToolbar {
       display: none !important;
     }
+    html.tab-devices #catalogSection,
+    body.tab-devices #catalogSection {
+      display: none !important;
+    }
+    html.tab-devices #devicesSection,
+    body.tab-devices #devicesSection {
+      display: block !important;
+    }
     .sticky-header-container .categories-bar {
       padding: 2px 20px 4px;
       gap: 4px;
+      min-height: 28px;
     }
     .sticky-header-container .cat-chip {
       padding: 2px 8px;
@@ -477,7 +520,7 @@
       color: #fff;
       font-size: 13px;
       outline: none;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .search-input:focus {
       border-color: var(--accent-cyan);
@@ -529,7 +572,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
       white-space: nowrap;
     }
     .tab-button.active {
@@ -750,7 +793,7 @@
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .btn-dev-action:hover {
       background: rgba(0, 229, 255, 0.15);
@@ -849,7 +892,7 @@
       font-weight: 700;
       cursor: pointer;
       border: none;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .dev-btn-act { background: #10b981; color: #fff; }
     .dev-btn-block { background: #ef4444; color: #fff; }
@@ -892,7 +935,7 @@
       padding: 3px 6px;
       outline: none;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .admin-cat-select:focus, .admin-cat-select:hover {
       border-color: var(--accent-cyan);
@@ -1048,7 +1091,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .dev-act-apps:hover {
       background: rgba(0, 229, 255, 0.22);
@@ -1071,7 +1114,7 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
       white-space: nowrap;
       border: 1px solid transparent;
     }
@@ -1200,7 +1243,7 @@
       font-weight: 800;
       border: none;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
       min-height: 44px;
       display: flex;
       align-items: center;
@@ -1241,7 +1284,7 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
       cursor: pointer;
       min-height: 44px;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .btn-confirm-cancel:hover {
       background: rgba(255, 255, 255, 0.15);
@@ -1495,7 +1538,7 @@
       font-size: 10px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .btn-ai-mini:hover {
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.4), rgba(0, 229, 255, 0.4));
@@ -1544,7 +1587,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .btn-save-desc:hover:not(:disabled) {
       background: #0369a1;
@@ -1762,7 +1805,7 @@
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .btn-card-copy:hover {
       background: rgba(0, 229, 255, 0.25);
@@ -1779,7 +1822,7 @@
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .btn-card-gen:active { transform: scale(0.95); }
 
@@ -1804,7 +1847,7 @@
       justify-content: center;
       gap: 6px;
       box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .btn-whatsapp:active { transform: scale(0.98); }
 
@@ -1829,7 +1872,7 @@
       justify-content: center;
       gap: 4px;
       white-space: nowrap;
-      transition: all 0.2s;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .btn-sub-action:hover {
       border-color: var(--accent-cyan);
@@ -2604,6 +2647,11 @@
       accent-color: #fb923c;
       flex-shrink: 0;
     }
+    @media (max-width: 768px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
     @media (max-width: 600px) {
       .campaign-op-cards {
         grid-template-columns: 1fr;
@@ -2735,7 +2783,7 @@
           <div class="brand-badge-row">
             <span id="brandBadge" class="badge-247">● 24/7 NUBE</span>
           </div>
-          <span id="brandSubtitle" class="brand-subtitle">Android TV • Códigos Browsy</span>
+          <h1 id="brandSubtitle" class="brand-subtitle" style="margin:0; font-weight:500;">ARIDAMOTEC • Android TV y Códigos Browsy</h1>
         </div>
       </div>
 
@@ -2769,8 +2817,8 @@
       </div>
 
       <div class="sort-row">
-        <span class="sort-label">⇅ Ordenar:</span>
-        <select id="sortSelect" class="sort-select" onchange="handleSortChange()">
+        <label for="sortSelect" class="sort-label">⇅ Ordenar:</label>
+        <select id="sortSelect" class="sort-select" aria-label="Ordenar aplicaciones del catálogo" onchange="handleSortChange()">
           <option value="newest">🆕 Más reciente</option>
           <option value="oldest">⏳ Más antiguo</option>
           <option value="name-asc">🔤 Nombre (A - Z)</option>
@@ -2812,7 +2860,8 @@
   <!-- ================= CONTENIDO PRINCIPAL ================= -->
   <main>
     <!-- VISTA CATÁLOGO / PAPELERA -->
-    <div id="catalogSection">
+    <section id="catalogSection" aria-labelledby="catalogHeading">
+      <h2 id="catalogHeading" class="sr-only">Catálogo de Aplicaciones Android TV</h2>
       <div id="cardsGrid" class="cards-grid">
         <!-- Tarjetas renderizadas dinámicamente -->
       </div>
@@ -2820,13 +2869,11 @@
       <div id="emptyMsg" class="empty-state" style="display:none;">
         No se encontraron aplicaciones en esta sección.
       </div>
-    </div>
-
-    
-    </div>
+    </section>
 
     <!-- ================= SECCIÓN GESTIÓN DE DISPOSITIVOS / MAC ================= -->
-    <div id="devicesSection" style="display:none;">
+    <section id="devicesSection" style="display:none;" aria-labelledby="devicesHeading">
+      <h2 id="devicesHeading" class="sr-only">Gestión de Dispositivos MAC y Soporte Remoto</h2>
       <!-- Métricas Resumen Dispositivos -->
       <div class="device-stats-grid">
         <div class="device-stat-card">
@@ -2855,13 +2902,15 @@
             <input type="text" id="deviceSearchInput" class="device-search-input" placeholder="Buscar por MAC, Cliente, Equipo o Notas..." oninput="onDeviceSearchInput(this)">
             <button id="deviceSearchClearBtn" class="search-clear" onclick="clearDeviceSearch()" title="Limpiar búsqueda">✕</button>
           </div>
-          <select id="deviceStatusFilter" class="device-filter-select" onchange="renderDevices()">
+          <label for="deviceStatusFilter" class="sr-only">Filtrar dispositivos por estado</label>
+          <select id="deviceStatusFilter" class="device-filter-select" aria-label="Filtrar dispositivos por estado" onchange="renderDevices()">
             <option value="all">🛡️ Todos los Estados</option>
             <option value="ACTIVO">✅ Solo Activos</option>
             <option value="PENDIENTE">⏳ Solo Pendientes</option>
             <option value="BLOQUEADO">🚫 Solo Bloqueados</option>
           </select>
-          <select id="deviceSortFilter" class="device-filter-select" onchange="onDeviceSortChange()" title="Ordenar dispositivos">
+          <label for="deviceSortFilter" class="sr-only">Ordenar lista de dispositivos</label>
+          <select id="deviceSortFilter" class="device-filter-select" aria-label="Ordenar lista de dispositivos" onchange="onDeviceSortChange()" title="Ordenar dispositivos">
             <option value="connection-desc">🕒 Última Conexión (Más reciente)</option>
             <option value="connection-asc">⏳ Última Conexión (Más antigua)</option>
             <option value="client-asc">🔤 Cliente / Titular (A - Z)</option>
@@ -2890,13 +2939,13 @@
         <table class="device-table">
           <thead>
             <tr>
-              <th onclick="toggleDeviceSort('mac')" style="cursor:pointer; user-select:none;" title="Clic para ordenar por MAC">DIRECCIÓN MAC / ID <span id="sortIndicator-mac" style="font-size:11px; opacity:0.8;">⇅</span></th>
-              <th onclick="toggleDeviceSort('client')" style="cursor:pointer; user-select:none;" title="Clic para ordenar por Cliente">CLIENTE / TITULAR <span id="sortIndicator-client" style="font-size:11px; opacity:0.8;">⇅</span></th>
-              <th>EQUIPO / MODELO</th>
-              <th onclick="toggleDeviceSort('status')" style="cursor:pointer; user-select:none;" title="Clic para ordenar por Estado">ESTADO <span id="sortIndicator-status" style="font-size:11px; opacity:0.8;">⇅</span></th>
-              <th onclick="toggleDeviceSort('connection')" style="cursor:pointer; user-select:none;" title="Clic para ordenar por Última Conexión">ÚLTIMA CONEXIÓN <span id="sortIndicator-connection" style="font-size:11px; opacity:0.8;">⇅</span></th>
-              <th>NOTAS</th>
-              <th>ACCIONES</th>
+              <th scope="col" onclick="toggleDeviceSort('mac')" style="cursor:pointer; user-select:none;" title="Clic para ordenar por MAC">DIRECCIÓN MAC / ID <span id="sortIndicator-mac" style="font-size:11px; opacity:0.8;">⇅</span></th>
+              <th scope="col" onclick="toggleDeviceSort('client')" style="cursor:pointer; user-select:none;" title="Clic para ordenar por Cliente">CLIENTE / TITULAR <span id="sortIndicator-client" style="font-size:11px; opacity:0.8;">⇅</span></th>
+              <th scope="col">EQUIPO / MODELO</th>
+              <th scope="col" onclick="toggleDeviceSort('status')" style="cursor:pointer; user-select:none;" title="Clic para ordenar por Estado">ESTADO <span id="sortIndicator-status" style="font-size:11px; opacity:0.8;">⇅</span></th>
+              <th scope="col" onclick="toggleDeviceSort('connection')" style="cursor:pointer; user-select:none;" title="Clic para ordenar por Última Conexión">ÚLTIMA CONEXIÓN <span id="sortIndicator-connection" style="font-size:11px; opacity:0.8;">⇅</span></th>
+              <th scope="col">NOTAS</th>
+              <th scope="col">ACCIONES</th>
             </tr>
           </thead>
           <tbody id="deviceTableBody">
@@ -2908,14 +2957,14 @@
       <div id="deviceEmptyState" class="empty-state" style="display:none; padding:30px; text-align:center;">
         No hay dispositivos registrados en esta vista.
       </div>
-    </div>
+    </section>
   </main>
 
   <!-- ================= MODAL DISPOSITIVO MAC ================= -->
   <div id="deviceModal" class="modal-overlay">
     <div class="modal-card" style="max-width:480px; width:92%;">
       <button class="modal-close" onclick="closeDeviceModal()">✕</button>
-      <h3 id="deviceModalTitle" style="font-size:16px; font-weight:800; color:var(--accent-cyan); margin-bottom:14px;">🔐 Registrar / Editar Dispositivo MAC</h3>
+      <h2 id="deviceModalTitle" style="font-size:16px; font-weight:800; color:var(--accent-cyan); margin-bottom:14px;">🔐 Registrar / Editar Dispositivo MAC</h2>
       <div style="display:flex; flex-direction:column; gap:12px;">
         <div>
           <label style="font-size:11.5px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:4px;">DIRECCIÓN MAC (XX:XX:XX:XX:XX:XX):</label>
@@ -2930,8 +2979,8 @@
           <input type="text" id="devModalModel" placeholder="Ej: Xiaomi Mi Box S, X96 Max, Google TV" autocomplete="off" spellcheck="false" style="width:100%; box-sizing:border-box; padding:9px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#0c1220; color:#fff; font-size:13px;">
         </div>
         <div>
-          <label style="font-size:11.5px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:4px;">ESTADO DE ACCESO:</label>
-          <select id="devModalStatus" style="width:100%; box-sizing:border-box; padding:9px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#0c1220; color:#fff; font-size:13px;">
+          <label for="devModalStatus" style="font-size:11.5px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:4px;">ESTADO DE ACCESO:</label>
+          <select id="devModalStatus" aria-label="Estado de acceso del dispositivo" style="width:100%; box-sizing:border-box; padding:9px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#0c1220; color:#fff; font-size:13px;">
             <option value="ACTIVO">✅ ACTIVO (Permitir acceso a la app)</option>
             <option value="PENDIENTE">⏳ PENDIENTE (Esperando confirmación)</option>
             <option value="BLOQUEADO">🚫 BLOQUEADO / DESACTIVADO</option>
@@ -2957,7 +3006,7 @@
         <div style="display:flex; align-items:center; gap:10px;">
           <span style="font-size:22px;">🚀</span>
           <div>
-            <h3 style="font-size:16px; font-weight:800; color:#fb923c; margin:0;">Migración y Campañas Masivas</h3>
+            <h2 style="font-size:16px; font-weight:800; color:#fb923c; margin:0;">Migración y Campañas Masivas</h2>
             <span style="font-size:11px; color:#94a3b8;">Desinstala e instala aplicaciones en la flota automáticamente</span>
           </div>
         </div>
@@ -2968,8 +3017,8 @@
       <div class="campaign-modal-body">
         <!-- 1. Alcance / Destinatarios -->
         <div>
-          <label style="font-size:11.5px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:5px;">🌐 ALCANCE / DESTINO DE LA CAMPAÑA:</label>
-          <select id="campaignTargetSelect" onchange="onCampaignTargetChange()" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#0c1220; color:#fff; font-size:13px; min-height:44px;">
+          <label for="campaignTargetSelect" style="font-size:11.5px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:5px;">🌐 ALCANCE / DESTINO DE LA CAMPAÑA:</label>
+          <select id="campaignTargetSelect" aria-label="Alcance o destino de la campaña" onchange="onCampaignTargetChange()" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#0c1220; color:#fff; font-size:13px; min-height:44px;">
             <option value="ALL">🌐 Toda la Flota (Todos los dispositivos ACTIVOS)</option>
             <option value="CUSTOM">🎯 Selección Manual de Equipos (Elegir del listado)</option>
           </select>
@@ -3094,7 +3143,7 @@
         <div class="dev-apps-header-title-box">
           <div class="dev-apps-title-row" style="display:flex; align-items:center; gap:8px;">
             <span style="font-size:20px;">⚡</span>
-            <h3 id="devAppsModalTitle" style="font-size:17px; font-weight:800; color:#fff; margin:0;">Gestión Remota de Aplicaciones</h3>
+            <h2 id="devAppsModalTitle" style="font-size:17px; font-weight:800; color:#fff; margin:0;">Gestión Remota de Aplicaciones</h2>
             <span class="dev-apps-live-badge" style="font-size:10px; font-weight:800; padding:2px 8px; border-radius:12px; background:rgba(0,229,255,0.15); color:var(--accent-cyan); border:1px solid rgba(0,229,255,0.3); white-space:nowrap;">ASISTENCIA EN VIVO</span>
           </div>
           <p id="devAppsModalSubtitle" style="font-size:12px; color:#94a3b8; margin:4px 0 0 0;">Cliente: -- | MAC: -- | Modelo: --</p>
@@ -3134,6 +3183,19 @@
         <div id="devStorageDynamicWarning" style="margin-top:8px; font-size:11.5px; color:#94a3b8; display:flex; justify-content:space-between; align-items:center;">
           <span id="devStoragePlanText">Selecciona aplicaciones para estimar el espacio a ocupar.</span>
           <span id="devStorageFreeLeft" style="font-weight:700; color:#cbd5e1;">--</span>
+        </div>
+        <!-- Telemetría y Asistencia Rápida (Pilar 1) -->
+        <div id="devPilar1SupportBar" style="margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.08); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <div id="devTelemetryPills" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:11px; color:#cbd5e1;">
+            <span style="padding:2px 8px; border-radius:6px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);">🌐 Sin telemetría IP reciente</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+            <button type="button" onclick="sendQuickSupportAction('open_settings', 'wifi')" style="padding:4px 9px; border-radius:7px; background:rgba(56,189,248,0.14); color:#38bdf8; border:1px solid rgba(56,189,248,0.3); font-size:11px; font-weight:700; cursor:pointer;" title="Abrir ajustes de Wi-Fi en el TV Box">📶 Wi-Fi</button>
+            <button type="button" onclick="sendQuickSupportAction('open_settings', 'unknown_sources')" style="padding:4px 9px; border-radius:7px; background:rgba(245,158,11,0.14); color:#fbbf24; border:1px solid rgba(245,158,11,0.3); font-size:11px; font-weight:700; cursor:pointer;" title="Abrir permiso de fuentes desconocidas en el TV Box">🔓 Permisos</button>
+            <button type="button" onclick="sendQuickSupportAction('clear_cache', '')" style="padding:4px 9px; border-radius:7px; background:rgba(16,185,129,0.14); color:#34d399; border:1px solid rgba(16,185,129,0.3); font-size:11px; font-weight:700; cursor:pointer;" title="Limpiar APKs temporales en el TV Box">🧹 Caché</button>
+            <button type="button" onclick="sendSupportMessagePrompt()" style="padding:4px 9px; border-radius:7px; background:rgba(168,85,247,0.16); color:#c084fc; border:1px solid rgba(168,85,247,0.35); font-size:11px; font-weight:700; cursor:pointer;" title="Mostrar mensaje guía en la pantalla del cliente">💬 Aviso TV</button>
+            <button type="button" onclick="sendQuickSupportAction('refresh_catalog', '')" style="padding:4px 9px; border-radius:7px; background:rgba(255,255,255,0.07); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); font-size:11px; font-weight:700; cursor:pointer;" title="Forzar actualización del catálogo en el TV Box">🔄 Catálogo</button>
+          </div>
         </div>
       </div>
 
@@ -3251,7 +3313,7 @@
       <div id="confirmModalIconBox" class="confirm-icon-box">
         <span id="confirmModalIcon" class="confirm-icon">⚠️</span>
       </div>
-      <h3 id="confirmModalTitle" class="confirm-title">Confirmar Acción</h3>
+      <h2 id="confirmModalTitle" class="confirm-title">Confirmar Acción</h2>
       
       <div id="confirmModalDeviceInfo" class="confirm-device-card">
         <div class="confirm-dev-row"><span class="confirm-dev-lbl">MAC:</span> <span id="confirmModalMac" class="confirm-dev-val mono">--</span></div>
@@ -3274,7 +3336,7 @@
   <div id="qrModal" class="modal-overlay">
     <div class="modal-card">
       <button class="modal-close" onclick="closeQrModal()">✕</button>
-      <h3 style="font-size:16px; font-weight:800; color:#fff;" id="qrTitle">Código QR</h3>
+      <h2 style="font-size:16px; font-weight:800; color:#fff;" id="qrTitle">Código QR</h2>
       <p style="font-size:12px; color:#94a3b8; margin-top:3px;">Escanea desde tu Android TV o teléfono</p>
       <img id="qrImg" class="modal-qr-img" src="" alt="QR">
       <div id="qrCodeBadge" class="modal-code-pill"></div>
@@ -4017,6 +4079,8 @@
       if (bDev) bDev.className = 'tab-button';
 
       if (tab === 'active') {
+        document.documentElement.classList.remove('tab-devices');
+        document.documentElement.classList.add('tab-catalog');
         document.body.classList.remove('tab-devices');
         document.body.classList.add('tab-catalog');
         if (bAct) bAct.className = 'tab-button active';
@@ -4028,6 +4092,8 @@
         renderAdminCategoryChips();
         drawCards();
       } else if (tab === 'devices') {
+        document.documentElement.classList.add('tab-devices');
+        document.documentElement.classList.remove('tab-catalog');
         document.body.classList.add('tab-devices');
         document.body.classList.remove('tab-catalog');
         if (bDev) bDev.className = 'tab-button active-dev';
@@ -4236,7 +4302,7 @@
               </div>
               <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
                 <span class="badge-status ${isDisabled ? 'badge-maint' : 'badge-act'}">${isDisabled ? '🔒 Mantenimiento' : 'Activo'}</span>
-                <select class="admin-cat-select" onchange="changeApkCategory('${domSafeId}', this.value, event, '${escapeJs(fileName)}', '${escapeJs(apkId)}')" title="Reasignar categoría">
+                <select class="admin-cat-select" aria-label="Categoría de ${cleanName}" onchange="changeApkCategory('${domSafeId}', this.value, event, '${escapeJs(fileName)}', '${escapeJs(apkId)}')" title="Reasignar categoría">
                   <option value="📺 TV en Vivo" ${(it.category === '📺 TV en Vivo') ? 'selected' : ''}>📺 TV en Vivo</option>
                   <option value="⚽ Deportes" ${(it.category === '⚽ Deportes') ? 'selected' : ''}>⚽ Deportes</option>
                   <option value="🎬 Películas y Series" ${(it.category === '🎬 Películas y Series') ? 'selected' : ''}>🎬 Películas y Series</option>
@@ -5550,6 +5616,16 @@
           const uGb = Math.max(0, (d.storageTotalMb - d.storageFreeMb) / 1024).toFixed(1);
           storageBadge = `<div style="font-size:10px; color:var(--accent-cyan); margin-top:2px;">💾 Usado: ${uGb} GB | Libre: ${fGb} GB</div>`;
         }
+        let telemetryBadge = '';
+        if (d.telemetry && (d.telemetry.ip || d.telemetry.appVer || d.telemetry.privMode)) {
+          const t = d.telemetry;
+          const parts = [];
+          if (t.ip) parts.push(`🌐 ${escapeHtml(t.ip)}`);
+          if (t.net) parts.push(escapeHtml(t.net));
+          if (t.appVer) parts.push(`v${escapeHtml(t.appVer)}`);
+          if (t.privMode) parts.push(`🛡️ ${escapeHtml(t.privMode)}`);
+          telemetryBadge = `<div style="font-size:10px; color:#94a3b8; margin-top:2px;">${parts.join(' · ')}</div>`;
+        }
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
@@ -5563,6 +5639,7 @@
           <td data-label="Modelo / Espacio">
             <span style="font-size:12px; color:#cbd5e1;">${escapeHtml(d.model || 'Android TV')}</span>
             ${storageBadge}
+            ${telemetryBadge}
           </td>
           <td data-label="Estado">${statusBadge}</td>
           <td data-label="Último Acceso"><span style="font-size:11px; color:#94a3b8;">${escapeHtml(d.lastCheck || d.registerDate || '--')}</span></td>
@@ -5655,6 +5732,7 @@
       renderDeviceAppsList(currentDeviceApps);
       renderCatalogAppsList(apksData.active || []);
       updateStorageMetrics();
+      renderDeviceTelemetryPills(dev);
 
       document.getElementById('deviceAppsModal').style.display = 'flex';
       const mInst = document.getElementById('mobAppsInstalledCount');
@@ -5727,6 +5805,7 @@
                 renderDeviceAppsList(currentDeviceApps);
                 filterCatalogApps();
                 updateStorageMetrics();
+                renderDeviceTelemetryPills(fresh);
 
                 const mInst = document.getElementById('mobAppsInstalledCount');
                 if (mInst) mInst.textContent = currentDeviceApps.length;
@@ -5907,7 +5986,10 @@
                 ${statusBadge}
                 <span style="font-size:10.5px; font-weight:700; padding:2px 6px; border-radius:5px; background:rgba(255,255,255,0.08); color:#cbd5e1; flex-shrink:0;">${ver}</span>
               </div>
-              ${actionBtn}
+              <div style="display:flex; align-items:center; gap:5px;">
+                ${!isSuspended ? `<button type="button" onclick="event.preventDefault(); event.stopPropagation(); launchRemoteApp('${escapeJs(pkg)}', '${escapeJs(name)}');" style="background:rgba(0,229,255,0.16); color:#00e5ff; border:1px solid rgba(0,229,255,0.35); border-radius:6px; font-size:11px; font-weight:700; padding:5px 8px; cursor:pointer; flex-shrink:0;" title="Abrir esta aplicación en el TV Box del cliente">▶️ Abrir</button>` : ''}
+                ${actionBtn}
+              </div>
             </div>
           </label>
         `;
@@ -7430,7 +7512,66 @@
     });
 
 
+    function renderDeviceTelemetryPills(dev) {
+      const box = document.getElementById('devTelemetryPills');
+      if (!box) return;
+      const t = dev && dev.telemetry ? dev.telemetry : null;
+      if (!t || (!t.ip && !t.net && !t.appVer && !t.privMode)) {
+        box.innerHTML = '<span style="padding:2px 8px; border-radius:6px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);">🌐 Sin telemetría IP reciente (requiere app v1.5.4+)</span>';
+        return;
+      }
+      const pills = [];
+      if (t.ip) {
+        pills.push(`<span onclick="copyToClipboard('${escapeJs(t.ip)}', 'IP copiada')" style="cursor:pointer; padding:2px 8px; border-radius:6px; background:rgba(0,229,255,0.12); color:#00e5ff; border:1px solid rgba(0,229,255,0.3); font-family:monospace; font-weight:700;" title="Clic para copiar IP">🌐 ${escapeHtml(t.ip)}</span>`);
+      }
+      if (t.net) {
+        pills.push(`<span style="padding:2px 8px; border-radius:6px; background:rgba(56,189,248,0.12); color:#38bdf8; border:1px solid rgba(56,189,248,0.28);">📡 ${escapeHtml(t.net)}</span>`);
+      }
+      if (t.appVer) {
+        pills.push(`<span style="padding:2px 8px; border-radius:6px; background:rgba(255,255,255,0.08); color:#e2e8f0; border:1px solid rgba(255,255,255,0.14);">📺 v${escapeHtml(t.appVer)}</span>`);
+      }
+      if (t.installPerm !== null && t.installPerm !== undefined) {
+        pills.push(t.installPerm
+          ? '<span style="padding:2px 8px; border-radius:6px; background:rgba(16,185,129,0.12); color:#34d399; border:1px solid rgba(16,185,129,0.3);">✅ Permiso Instalar</span>'
+          : '<span style="padding:2px 8px; border-radius:6px; background:rgba(239,68,68,0.14); color:#f87171; border:1px solid rgba(239,68,68,0.3);">⚠️ Sin Permiso Instalar</span>');
+      }
+      if (t.privMode) {
+        pills.push(`<span style="padding:2px 8px; border-radius:6px; background:rgba(251,146,60,0.14); color:#fb923c; border:1px solid rgba(251,146,60,0.3);">🛡️ ${escapeHtml(t.privMode)}</span>`);
+      }
+      box.innerHTML = pills.join('');
+    }
+
+    function sendQuickSupportAction(action, targetKey) {
+      if (!currentDevice || !currentDevice.mac) return;
+      const mac = currentDevice.mac;
+      dispatchRemoteCommand(mac, action, targetKey || '', '', '');
+      const labels = {
+        open_settings: '⚙️ Abriendo ajustes (' + (targetKey || 'red') + ') en el TV Box...',
+        clear_cache: '🧹 Enviada orden de limpiar caché residual en el TV Box...',
+        refresh_catalog: '🔄 Solicitada actualización de catálogo en el TV Box...'
+      };
+      showToast(labels[action] || '⚡ Orden de soporte enviada al TV Box');
+    }
+
+    function sendSupportMessagePrompt() {
+      if (!currentDevice || !currentDevice.mac) return;
+      const msg = window.prompt('Mensaje para mostrar en la pantalla del cliente:', 'Soporte ARIDAMOTEC: Por favor presiona OK en "Instalar" si aparece un aviso en tu pantalla.');
+      if (!msg || !msg.trim()) return;
+      dispatchRemoteCommand(currentDevice.mac, 'show_message', msg.trim(), '', '');
+      showToast('💬 Mensaje guía enviado a la pantalla del TV Box');
+    }
+
+    function launchRemoteApp(pkg, appName) {
+      if (!currentDevice || !currentDevice.mac || !pkg) return;
+      dispatchRemoteCommand(currentDevice.mac, 'launch_app', appName || '', pkg, '');
+      showToast('▶️ Abriendo ' + (appName || pkg) + ' en el TV Box...');
+    }
+
     // Explicit global bindings for iframe sandboxes
+    window.renderDeviceTelemetryPills = renderDeviceTelemetryPills;
+    window.sendQuickSupportAction = sendQuickSupportAction;
+    window.sendSupportMessagePrompt = sendSupportMessagePrompt;
+    window.launchRemoteApp = launchRemoteApp;
     window.handleLogin = handleLogin;
     window.handlePwdKey = handlePwdKey;
     window.togglePwdVisibility = togglePwdVisibility;

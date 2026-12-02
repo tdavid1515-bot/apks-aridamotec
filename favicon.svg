@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8c1a"/>
+      <stop offset="100%" stop-color="#ff6b00"/>
+    </linearGradient>
+    <linearGradient id="power" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#05070e"/>
+  <circle cx="256" cy="256" r="190" fill="none" stroke="url(#ring)" stroke-width="34" stroke-dasharray="860 340" stroke-linecap="round" transform="rotate(-115 256 256)"/>
+  <circle cx="256" cy="256" r="112" fill="none" stroke="#94a3b8" stroke-width="26" stroke-dasharray="560 150" stroke-linecap="round" transform="rotate(-62 256 256)"/>
+  <rect x="240" y="118" width="32" height="128" rx="16" fill="url(#power)"/>
+</svg>
