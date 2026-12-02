@@ -196,7 +196,7 @@ def extract_icon_from_apk(apk_path, target_png_path, clean_name="", category="")
             if m_app: icon_paths.append(m_app.group(1))
 
             # ESTRATEGIA 2: Si el icono devuelto es un XML adaptativo o AndResGuard (ej: res/BW.xml o anydpi-v26)
-            has_xml = any(p.endswith('.xml') for p in icon_paths)
+            has_xml = any(p.endswith('.xml') for p in (icon_paths + tv_banners))
             if has_xml:
                 res_values = subprocess.run([AAPT_EXE, "dump", "--values", "resources", apk_path], capture_output=True, text=True, encoding="utf-8", errors="ignore")
                 val_out = res_values.stdout
@@ -217,16 +217,16 @@ def extract_icon_from_apk(apk_path, target_png_path, clean_name="", category="")
     namelist = zf.namelist()
     valid_icons = []
 
-    # Revisar banners de TV prioritarios (priorizando los de mayor resolución)
+    # Revisar banners de TV prioritarios (priorizando los de mayor resolución, ignorando XML)
     for b in tv_banners:
-        if b in namelist:
+        if b in namelist and not b.lower().endswith('.xml'):
             try:
                 raw_b = zf.read(b)
                 im_b = Image.open(io.BytesIO(raw_b))
                 bw, bh = im_b.size
                 valid_icons.append((1000 + bw, b))
             except Exception:
-                valid_icons.append((150, b))
+                pass
 
     # Revisar rutas encontradas por AAPT puntuando por dimensión real en píxeles (evita elegir iconos miniatura 48x48)
     for ip in icon_paths:
@@ -269,14 +269,14 @@ def extract_icon_from_apk(apk_path, target_png_path, clean_name="", category="")
             if n.startswith('lib/') or n.startswith('META-INF/') or n.endswith('.9.png'):
                 continue
             nl = n.lower()
-            if nl.endswith('.png') or nl.endswith('.webp') or nl.endswith('.jpg'):
+            if nl.endswith('.png') or nl.endswith('.webp') or nl.endswith('.jpg') or nl.endswith('.jpeg'):
                 try:
                     header = zf.read(n)[:16]
                     if header.startswith(b'\x89PNG\r\n\x1a\n') or (header.startswith(b'RIFF') and b'WEBP' in header) or header.startswith(b'\xff\xd8\xff'):
                         data = zf.read(n)
                         im = Image.open(io.BytesIO(data))
                         w, h = im.size
-                        if w == h and 96 <= w <= 1024:
+                        if w == h and 96 <= w <= 4096:
                             square_candidates.append((w, n))
                 except Exception:
                     pass
@@ -286,24 +286,24 @@ def extract_icon_from_apk(apk_path, target_png_path, clean_name="", category="")
             for w, n in square_candidates[:5]:
                 valid_icons.append((w, n))
 
-    # Si encontramos alguna imagen válida dentro del APK
+    # Si encontramos alguna imagen válida dentro del APK (probar en orden de mayor resolución)
     if valid_icons:
         valid_icons.sort(key=lambda x: x[0], reverse=True)
-        best_entry = valid_icons[0][1]
-        try:
-            raw_data = zf.read(best_entry)
-            im = Image.open(io.BytesIO(raw_data)).convert('RGBA')
-            # Normalizar a 512x512 para máxima nitidez en TV
-            if im.size != (512, 512):
-                im = im.resize((512, 512), Image.Resampling.LANCZOS)
-            im.save(target_png_path, format='PNG', optimize=True)
-            for d in OUTPUT_DIRS:
-                copy_path = os.path.join(d, os.path.basename(target_png_path))
-                if copy_path != target_png_path:
-                    shutil.copyfile(target_png_path, copy_path)
-            return True, pkg_name, ver_name, ver_code, best_entry
-        except Exception as e:
-            print(f"   Aviso procesando imagen extraída {best_entry}: {e}")
+        for _score, best_entry in valid_icons:
+            try:
+                raw_data = zf.read(best_entry)
+                im = Image.open(io.BytesIO(raw_data)).convert('RGBA')
+                # Normalizar a 512x512 para máxima nitidez en TV
+                if im.size != (512, 512):
+                    im = im.resize((512, 512), Image.Resampling.LANCZOS)
+                im.save(target_png_path, format='PNG', optimize=True)
+                for d in OUTPUT_DIRS:
+                    copy_path = os.path.join(d, os.path.basename(target_png_path))
+                    if copy_path != target_png_path:
+                        shutil.copyfile(target_png_path, copy_path)
+                return True, pkg_name, ver_name, ver_code, best_entry
+            except Exception as e:
+                print(f"   Aviso procesando imagen extraída {best_entry}: {e}")
 
     # ESTRATEGIA 5: Búsqueda de alias de versión hermana en carpeta icons/
     sanitized = sanitize_name(os.path.basename(target_png_path))
