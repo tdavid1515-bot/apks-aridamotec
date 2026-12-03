@@ -1989,8 +1989,27 @@
     /* ================= OPTIMIZACIONES SMARTPHONES (ANDROID E IOS <= 900px) ================= */
     @media (max-width: 900px) {
       .header-top {
-        padding: 8px 12px;
+        padding: 10px 12px;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .brand-group {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .header-btns {
+        width: 100%;
+        justify-content: flex-end;
         gap: 6px;
+      }
+      .header-btns .btn-header {
+        flex: 1;
+        justify-content: center;
+        white-space: nowrap;
+      }
+      .header-btns .btn-header:last-child {
+        flex: 0 0 auto;
+        padding: 6px 12px;
       }
       .brand-logo-img {
         height: 32px;
@@ -2087,20 +2106,26 @@
         gap: 10px;
       }
 
-      /* Dispositivos MAC - Métricas en Grid 2x2 para celular */
+      /* Dispositivos MAC - Métricas compactas 2x2 para celular */
       .device-stats-grid {
         grid-template-columns: 1fr 1fr;
         gap: 8px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
       }
       .device-stat-card {
-        padding: 10px 12px;
+        padding: 8px 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
       }
       .device-stat-title {
-        font-size: 11px;
+        font-size: 10.5px;
+        line-height: 1.25;
       }
       .device-stat-value {
-        font-size: 18px;
+        font-size: 17px;
+        flex-shrink: 0;
       }
 
       /* Barra de herramientas de dispositivos */
@@ -2110,15 +2135,39 @@
         gap: 8px;
       }
       .device-toolbar-left {
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         width: 100%;
         gap: 8px;
       }
+      .device-search-wrapper {
+        grid-column: 1 / -1;
+      }
       .device-search-input, .device-filter-select {
         width: 100%;
-        min-height: 44px;
-        font-size: 14px;
+        min-height: 40px;
+        font-size: 13px;
         box-sizing: border-box;
+      }
+      .device-toolbar-right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+        gap: 8px;
+      }
+      .device-toolbar-right .btn-dev-add {
+        grid-column: 1 / -1;
+      }
+      .btn-dev-action {
+        width: 100%;
+        min-height: 40px;
+        font-size: 12px;
+        padding: 8px 10px;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
       }
       .btn-new-device {
         width: 100%;
@@ -2517,14 +2566,36 @@
         grid-template-columns: 1fr 1fr !important;
         gap: 8px !important;
       }
+      .batch-toolbar-right.hidden-empty {
+        display: none !important;
+      }
       .btn-batch {
         width: 100% !important;
         text-align: center !important;
         padding: 9px 8px !important;
       }
       .sub-buttons-row {
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+      }
+      .sub-buttons-row > * {
+        flex: 1 1 0 !important;
+        min-height: 38px !important;
+        font-size: 11px !important;
+        padding: 7px 4px !important;
+        white-space: nowrap !important;
+      }
+      .admin-desc-textarea {
+        min-height: 76px !important;
+        font-size: 14px !important;
+      }
+      .apk-sub-meta {
         flex-wrap: wrap !important;
         gap: 6px !important;
+      }
+      .apk-sub-meta .admin-cat-select {
+        width: 100% !important;
+        min-height: 36px !important;
       }
     }
 
@@ -2686,7 +2757,7 @@
   <!-- ================= LOGIN SCREEN ================= -->
   <div id="loginScreen" class="login-overlay">
     <div class="login-card">
-      <img src="data:image/png;base64,{{LOGO_B64}}" alt="ARIDAMOTEC" class="login-logo">
+      <img src="/apple-touch-icon.png" onerror="this.onerror=null;this.src='https://aridamotec-cdn.aridamotec.workers.dev/apple-touch-icon.png'" alt="ARIDAMOTEC" class="login-logo">
       <div class="login-badge">
         <span>⚡</span> GESTOR DE APKS & BROWSY
       </div>
@@ -2778,7 +2849,7 @@
     <!-- Header Superior -->
     <div class="header-top">
       <div class="brand-group">
-        <img src="data:image/png;base64,{{LOGO_B64}}" alt="ARIDAMOTEC" class="brand-logo-img">
+        <img src="/apple-touch-icon.png" onerror="this.onerror=null;this.src='https://aridamotec-cdn.aridamotec.workers.dev/apple-touch-icon.png'" alt="ARIDAMOTEC" class="brand-logo-img">
         <div class="brand-info">
           <div class="brand-badge-row">
             <span id="brandBadge" class="badge-247">● 24/7 NUBE</span>
@@ -2789,7 +2860,7 @@
 
       <div id="adminHeaderBtns" class="header-btns">
         <button onclick="downloadLatestTvApp()" id="btnDownloadTvApp" class="btn-header" style="border-color:rgba(0,229,255,0.45); background:rgba(0,229,255,0.12); color:#00e5ff;" title="Descargar última versión oficial de ARIDAMOTEC TV APK (para ADB / TV Box)">
-          📺 App TV <span id="headerTvAppVer">v1.5.1</span> ⬇️
+          📺 App TV <span id="headerTvAppVer">v{{TV_APP_VERSION}}</span> ⬇️
         </button>
         <button onclick="triggerSync()" id="syncBtn" class="btn-header" title="Sincronizar con Repositorio GitHub">
           <span id="syncIconText">🔄</span> Sincronizar
@@ -3652,17 +3723,44 @@
         const pwdIn = document.getElementById('pwdInput');
         if (pwdIn) pwdIn.value = savedPwd;
 
-        // Renderizar inmediatamente desde /catalog o catalog.json (SSOT local) para evitar parpadeos o pantallas vacías
-        fetch('/catalog?t=' + Date.now()).catch(() => fetch('catalog.json?t=' + Date.now()))
-          .then(r => r.json())
-          .then(cData => {
-            if (cData && Array.isArray(cData.catalog) && (!apksData.active || apksData.active.length === 0)) {
-              renderApp({ active: cData.catalog, deleted: [], total: cData.catalog.length });
+        // 1. Pintado instantáneo (<50ms) desde caché local (stale-while-revalidate)
+        let paintedFromCache = false;
+        try {
+          const rawCat = safeStorage.getItem('arida_cache_catalog_v1');
+          if (rawCat) {
+            const parsedCat = JSON.parse(rawCat);
+            if (parsedCat && Array.isArray(parsedCat.active) && parsedCat.active.length > 0) {
+              document.documentElement.classList.add('has-saved-session');
+              const ls = document.getElementById('loginScreen');
+              if (ls) ls.style.display = 'none';
+              renderApp(parsedCat, true);
+              paintedFromCache = true;
             }
-          })
-          .catch(() => {});
+          }
+          const rawDevs = safeStorage.getItem('arida_cache_devices_v1');
+          if (rawDevs) {
+            const parsedDevs = JSON.parse(rawDevs);
+            if (Array.isArray(parsedDevs)) {
+              devicesData = parsedDevs;
+              updateDeviceStats();
+              renderDevices();
+            }
+          }
+        } catch (eCache) {}
 
-        validateLogin(savedPwd);
+        // 2. Si no hubo caché local, usar /catalog rápido mientras valida GAS
+        if (!paintedFromCache) {
+          fetch('/catalog?t=' + Date.now()).catch(() => fetch('catalog.json?t=' + Date.now()))
+            .then(r => r.json())
+            .then(cData => {
+              if (cData && Array.isArray(cData.catalog) && (!apksData.active || apksData.active.length === 0)) {
+                renderApp({ active: cData.catalog, deleted: [], total: cData.catalog.length });
+              }
+            })
+            .catch(() => {});
+        }
+
+        validateLogin(savedPwd, paintedFromCache);
       }
     });
 
@@ -3695,11 +3793,13 @@
       validateLogin(pwd);
     }
 
-    function validateLogin(pwd) {
+    function validateLogin(pwd, silentBackground) {
       const btn = document.getElementById('loginBtn');
       const err = document.getElementById('loginError');
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spinner"></span> VERIFICANDO...';
+      if (!silentBackground) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> VERIFICANDO...';
+      }
       err.style.display = 'none';
 
       const gas = getGas();
@@ -3723,17 +3823,21 @@
               document.documentElement.classList.add('has-saved-session');
               document.getElementById('loginScreen').style.display = 'none';
 
-              // Intentar renderizar de inmediato desde /catalog o catalog.json (SSOT)
-              fetch('/catalog?t=' + Date.now()).catch(() => fetch('catalog.json?t=' + Date.now()))
-                .then(r => r.json())
-                .then(cData => {
-                  if (cData && Array.isArray(cData.catalog)) {
-                    renderApp({ active: cData.catalog, deleted: [], total: cData.catalog.length });
-                  } else {
-                    renderApp(res);
-                  }
-                })
-                .catch(() => renderApp(res));
+              // Usar directamente la respuesta fresca de GAS (evita segunda petición redundante a /catalog)
+              if (Array.isArray(res.active) && res.active.length > 0) {
+                renderApp(res);
+              } else if (!apksData.active || apksData.active.length === 0) {
+                fetch('/catalog?t=' + Date.now()).catch(() => fetch('catalog.json?t=' + Date.now()))
+                  .then(r => r.json())
+                  .then(cData => {
+                    if (cData && Array.isArray(cData.catalog)) {
+                      renderApp({ active: cData.catalog, deleted: [], total: cData.catalog.length });
+                    } else {
+                      renderApp(res);
+                    }
+                  })
+                  .catch(() => renderApp(res));
+              }
             } catch (renderErr) {
               console.error('Error renderApp:', renderErr);
               err.style.display = 'block';
@@ -3765,6 +3869,10 @@
 
     function logout() {
       safeStorage.removeItem('arida_pwd');
+      try {
+        safeStorage.removeItem('arida_cache_catalog_v1');
+        safeStorage.removeItem('arida_cache_devices_v1');
+      } catch (e) {}
       savedPwd = '';
       document.documentElement.classList.remove('has-saved-session');
       document.getElementById('pwdInput').value = '';
@@ -3976,7 +4084,7 @@
       return diffHours >= 0 && diffHours <= 72;
     }
 
-    function renderApp(res) {
+    function renderApp(res, fromLocalCache) {
       isGuestMode = false;
       document.body.classList.remove('guest-mode');
       stopGuestAutoRefresh();
@@ -3988,13 +4096,25 @@
         deleted: []
       };
 
+      if (!fromLocalCache && rawActive.length > 0) {
+        try {
+          safeStorage.setItem('arida_cache_catalog_v1', JSON.stringify({ active: rawActive, total: rawActive.length }));
+        } catch (eCacheSave) {}
+      }
+
       const cAct = document.getElementById('countActive');
       if (cAct) cAct.textContent = apksData.active.length;
       const sInfo = document.getElementById('statusInfo');
       if (sInfo) sInfo.textContent = 'Total: ' + apksData.active.length + ' aplicaciones oficiales (GitHub Releases)';
 
       renderAdminCategoryChips();
-      try { loadDevices(); } catch (e) {}
+      if (!fromLocalCache) {
+        if (activeTab === 'devices') {
+          try { loadDevices(); } catch (e) {}
+        } else {
+          setTimeout(() => { try { loadDevices(); } catch (e) {} }, 350);
+        }
+      }
 
       if (activeTab === 'devices') {
         setTab('devices');
@@ -4338,32 +4458,32 @@
         card.innerHTML = `
           <div>
             <div class="card-head">
-              <div style="display:flex; align-items:flex-start; flex:1; min-width:0;">
+              <div style="display:flex; align-items:flex-start; flex:1; min-width:0; gap:6px;">
                 <input type="checkbox" class="apk-select-chk" ${isSelected ? 'checked' : ''} onchange="toggleApkSelection('${escapeJs(fileName)}', this.checked)" title="Seleccionar para acción en lote">
                 <div class="apk-title" title="${escapeHtml(cleanName)}">
                   ${escapeHtml(cleanName)}
                   ${isApkNew(it.createdAt) ? `<span class="badge-new-72h" title="Cargada hace menos de 3 días">✨ NUEVO</span>` : ''}
                 </div>
               </div>
-              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
-                <span class="badge-status ${isDisabled ? 'badge-maint' : 'badge-act'}">${isDisabled ? '🔒 Mantenimiento' : 'Activo'}</span>
-                <select class="admin-cat-select" aria-label="Categoría de ${cleanName}" onchange="changeApkCategory('${domSafeId}', this.value, event, '${escapeJs(fileName)}', '${escapeJs(apkId)}')" title="Reasignar categoría">
-                  <option value="📺 TV en Vivo" ${(it.category === '📺 TV en Vivo') ? 'selected' : ''}>📺 TV en Vivo</option>
-                  <option value="⚽ Deportes" ${(it.category === '⚽ Deportes') ? 'selected' : ''}>⚽ Deportes</option>
-                  <option value="🎬 Películas y Series" ${(it.category === '🎬 Películas y Series') ? 'selected' : ''}>🎬 Películas y Series</option>
-                  <option value="🛠️ Utilitarios" ${(it.category === '🛠️ Utilitarios') ? 'selected' : ''}>🛠️ Utilitarios</option>
-                  <option value="🎵 Música" ${(it.category === '🎵 Música') ? 'selected' : ''}>🎵 Música</option>
-                  <option value="🎮 Juegos" ${(it.category === '🎮 Juegos') ? 'selected' : ''}>🎮 Juegos</option>
-                  <option value="👶 Infantil" ${(it.category === '👶 Infantil') ? 'selected' : ''}>👶 Infantil</option>
-                </select>
-              </div>
+              <span class="badge-status ${isDisabled ? 'badge-maint' : 'badge-act'}">${isDisabled ? '🔒 Mantenimiento' : 'Activo'}</span>
             </div>
             <div class="apk-sub-meta">
-              <span class="apk-filename" title="${escapeHtml(fileName)}">${escapeHtml(fileName)}</span>
-              ${it.author && (it.author.toLowerCase().includes('mod') || it.author.toLowerCase().includes('dev') || it.author.toLowerCase().includes('team') || it.author.toLowerCase().includes('corp') || it.author.toLowerCase().includes('project') || it.author.toLowerCase().includes('aftvnews') || it.author.toLowerCase().includes('llc') || it.author.toLowerCase().includes('b.v.')) && !it.author.toLowerCase().includes('oficial') ? 
-                `<span class="apk-author-tag mod" title="APK Modificada">🔧 Mod: ${escapeHtml(it.author.replace(/^(mod\s*by\s*|mod:\s*)/i, ''))}</span>` : 
-                `<span class="apk-author-tag original" title="APK Original Oficial">🛡️ Original</span>`
-              }
+              <div style="display:flex; align-items:center; gap:6px; min-width:0; flex:1; flex-wrap:wrap;">
+                <span class="apk-filename" title="${escapeHtml(fileName)}" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%;">${escapeHtml(fileName)}</span>
+                ${it.author && (it.author.toLowerCase().includes('mod') || it.author.toLowerCase().includes('dev') || it.author.toLowerCase().includes('team') || it.author.toLowerCase().includes('corp') || it.author.toLowerCase().includes('project') || it.author.toLowerCase().includes('aftvnews') || it.author.toLowerCase().includes('llc') || it.author.toLowerCase().includes('b.v.')) && !it.author.toLowerCase().includes('oficial') ? 
+                  `<span class="apk-author-tag mod" title="APK Modificada">🔧 Mod: ${escapeHtml(it.author.replace(/^(mod\s*by\s*|mod:\s*)/i, ''))}</span>` : 
+                  `<span class="apk-author-tag original" title="APK Original Oficial">🛡️ Original</span>`
+                }
+              </div>
+              <select class="admin-cat-select" aria-label="Categoría de ${cleanName}" onchange="changeApkCategory('${domSafeId}', this.value, event, '${escapeJs(fileName)}', '${escapeJs(apkId)}')" title="Reasignar categoría">
+                <option value="📺 TV en Vivo" ${(it.category === '📺 TV en Vivo') ? 'selected' : ''}>📺 TV en Vivo</option>
+                <option value="⚽ Deportes" ${(it.category === '⚽ Deportes') ? 'selected' : ''}>⚽ Deportes</option>
+                <option value="🎬 Películas y Series" ${(it.category === '🎬 Películas y Series') ? 'selected' : ''}>🎬 Películas y Series</option>
+                <option value="🛠️ Utilitarios" ${(it.category === '🛠️ Utilitarios') ? 'selected' : ''}>🛠️ Utilitarios</option>
+                <option value="🎵 Música" ${(it.category === '🎵 Música') ? 'selected' : ''}>🎵 Música</option>
+                <option value="🎮 Juegos" ${(it.category === '🎮 Juegos') ? 'selected' : ''}>🎮 Juegos</option>
+                <option value="👶 Infantil" ${(it.category === '👶 Infantil') ? 'selected' : ''}>👶 Infantil</option>
+              </select>
             </div>
 
             <div class="browsy-box">
@@ -4601,8 +4721,14 @@
     let lastRenderedFilteredApks = [];
 
     function updateBatchToolbar() {
+      const cnt = selectedCatalogApks.size;
       const cntEl = document.getElementById('batchSelectedCount');
-      if (cntEl) cntEl.textContent = selectedCatalogApks.size;
+      if (cntEl) cntEl.textContent = cnt;
+      const rightBar = document.querySelector('#batchCatalogToolbar .batch-toolbar-right');
+      if (rightBar) {
+        rightBar.classList.toggle('hidden-empty', cnt === 0);
+        rightBar.style.display = cnt > 0 ? '' : 'none';
+      }
     }
 
     function toggleApkSelection(fileName, checked) {
@@ -5418,6 +5544,7 @@
           const handler = gas.withSuccessHandler(res => {
             if (res && res.success) {
               devicesData = res.devices || [];
+              try { safeStorage.setItem('arida_cache_devices_v1', JSON.stringify(devicesData)); } catch (eDevCache) {}
               updateDeviceStats();
               renderDevices();
               if (isManual) showToast('Lista de dispositivos actualizada (' + devicesData.length + ')');
@@ -5446,6 +5573,7 @@
         .then(res => {
           if (res && res.success) {
             devicesData = res.devices || [];
+            try { safeStorage.setItem('arida_cache_devices_v1', JSON.stringify(devicesData)); } catch (eDevCache) {}
             updateDeviceStats();
             renderDevices();
             if (isManual) showToast('Lista de dispositivos actualizada (' + devicesData.length + ')');

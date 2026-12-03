@@ -439,8 +439,9 @@ async function handleSanitizedCatalog(request, currentUrl) {
   const hostBase = `${currentUrl.protocol}//${currentUrl.host}`;
   const now = Date.now();
 
-  // Si la caché perimetral está fresca (menos de 10 segundos), retornarla de inmediato (0ms de latencia)
-  if (edgeCatalogCache.data && (now - edgeCatalogCache.timestamp < 10000)) {
+  // Si la caché perimetral está fresca (menos de 30 segundos) y no se pide ?fresh=1, retornarla de inmediato (0ms de latencia)
+  const forceFresh = currentUrl && currentUrl.searchParams && currentUrl.searchParams.get('fresh') === '1';
+  if (!forceFresh && edgeCatalogCache.data && (now - edgeCatalogCache.timestamp < 30000)) {
     return new Response(JSON.stringify(edgeCatalogCache.data, null, 2), {
       headers: {
         'Content-Type': 'application/json',
