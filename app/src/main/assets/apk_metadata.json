@@ -457,5 +457,12 @@
     "versionName": "1.0.9",
     "versionCode": "10",
     "iconAsset": "icons/magma_v3.png"
+  },
+  "EloTv_1.2.2.apk": {
+    "cleanName": "EloTv 1 2 2",
+    "packageName": "com.aridamotec.dramastv",
+    "versionName": "1.2.2",
+    "versionCode": "5",
+    "iconAsset": "icons/elotv_1_2_2.png"
   }
 }
