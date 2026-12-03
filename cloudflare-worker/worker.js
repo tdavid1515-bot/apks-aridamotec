@@ -105,16 +105,8 @@ export default {
       });
     }
 
-    // Redirección definitiva: Eliminación de Web Visitante (El sistema opera exclusivamente con Web Admin y Android TV)
-    // Ejemplo: / o /index.html o /catalogo o /cliente o /invitado.html
-    if (pathname === '/' || pathname === '/index.html' || pathname === '/catalogo' || pathname === '/cliente' || pathname === '/invitado.html') {
-      const hostBase = `${url.protocol}//${url.host}`;
-      return Response.redirect(`${hostBase}/admin`, 302);
-    }
-
-    // Ruta Web Administrador / Panel de Control Maestro
-    // Ejemplo: /admin o /admin.html o /panel
-    if (pathname === '/admin' || pathname === '/admin.html' || pathname === '/panel') {
+    // Ruta Raíz y Web Administrador (servido directo sin salto 302 para máxima velocidad en móvil)
+    if (pathname === '/' || pathname === '/index.html' || pathname === '/catalogo' || pathname === '/cliente' || pathname === '/invitado.html' || pathname === '/admin' || pathname === '/admin.html' || pathname === '/panel') {
       return handleServeHtml(request, 'admin.html');
     }
 
@@ -723,17 +715,13 @@ async function handleSanitizedReleases(request, currentUrl) {
  * Sirve páginas web HTML completas directamente desde el CDN Gateway de Cloudflare
  */
 async function handleServeHtml(request, filename) {
-  const originHtmlUrl = `https://raw.githubusercontent.com/${CONFIG.GITHUB_OWNER}/${CONFIG.GITHUB_REPO}/${CONFIG.DEFAULT_BRANCH}/${filename}?t=${Date.now()}`;
+  const originHtmlUrl = `https://raw.githubusercontent.com/${CONFIG.GITHUB_OWNER}/${CONFIG.GITHUB_REPO}/${CONFIG.DEFAULT_BRANCH}/${filename}`;
   try {
-    const res = await fetch(originHtmlUrl, {
-      headers: {
-        'User-Agent': 'Aridamotec-CDN/1.0',
-        'Cache-Control': 'no-cache, no-store, must-revalidate',
-        'Pragma': 'no-cache'
-      },
+    let res = await fetch(originHtmlUrl, {
+      headers: { 'User-Agent': 'Aridamotec-CDN/1.0' },
       cf: {
-        cacheTtl: 0,
-        cacheEverything: false
+        cacheTtl: 60,
+        cacheEverything: true
       }
     });
     if (!res.ok) {
@@ -746,10 +734,7 @@ async function handleServeHtml(request, filename) {
         'Content-Type': 'text/html; charset=utf-8',
         'Server': CONFIG.SERVER_HEADER,
         'Access-Control-Allow-Origin': '*',
-        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
-        'Pragma': 'no-cache',
-        'Expires': '0',
-        'Clear-Site-Data': '"cache"',
+        'Cache-Control': 'public, max-age=60, stale-while-revalidate=300',
         'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
         'X-Content-Type-Options': 'nosniff',
         'X-Frame-Options': 'SAMEORIGIN',

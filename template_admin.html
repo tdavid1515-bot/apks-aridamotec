@@ -2040,32 +2040,36 @@
       }
 
       .controls-nav {
-        padding: 6px 12px 10px;
-        gap: 8px;
-        flex-direction: column;
-      }
-      .search-box {
-        flex: 1 1 100% !important;
-        width: 100% !important;
-        min-width: 0 !important;
-      }
-      .search-input {
-        font-size: 16px !important; /* Previene auto-zoom molesto en iOS Safari */
-        padding: 8px 30px 8px 34px;
-        min-height: 42px;
+        padding: 4px 12px 8px;
+        gap: 6px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
       }
       .tabs-group {
+        order: 1;
         width: 100%;
         display: flex;
         gap: 6px;
         padding: 2px;
       }
+      .search-box {
+        order: 2;
+        flex: 1 1 56% !important;
+        width: auto !important;
+        min-width: 0 !important;
+      }
+      .search-input {
+        font-size: 15px !important;
+        padding: 7px 28px 7px 32px;
+        min-height: 38px;
+      }
       .tab-button {
         flex: 1;
         font-size: 12px;
-        padding: 10px 4px;
+        padding: 8px 4px;
         gap: 4px;
-        min-height: 44px;
+        min-height: 40px;
         justify-content: center;
       }
       .tab-pill {
@@ -2073,28 +2077,36 @@
         padding: 2px 6px;
       }
       .sort-row {
-        width: 100%;
+        order: 3;
+        flex: 1 1 38%;
+        width: auto;
         display: flex;
-        justify-content: space-between;
+        justify-content: flex-end;
         align-items: center;
-        gap: 6px;
+        gap: 4px;
       }
       .sort-label {
-        font-size: 11px;
-        flex-shrink: 0;
+        display: none;
       }
       .sort-select {
-        flex: 1;
+        width: 100%;
         font-size: 12px;
         padding: 6px 8px;
         min-height: 38px;
       }
 
       .banner-status {
-        padding: 8px 12px;
-        flex-direction: column;
-        align-items: stretch;
+        padding: 2px 12px 4px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
         gap: 6px;
+      }
+      .admin-live-status {
+        display: none !important;
+      }
+      #statusInfo {
+        font-size: 11px !important;
       }
       .cards-grid {
         grid-template-columns: 1fr;
@@ -2558,13 +2570,14 @@
       .batch-toolbar {
         flex-direction: column !important;
         align-items: stretch !important;
-        gap: 8px !important;
+        gap: 6px !important;
+        padding: 2px 12px 8px !important;
       }
       .batch-toolbar-left, .batch-toolbar-right {
         width: 100% !important;
         display: grid !important;
         grid-template-columns: 1fr 1fr !important;
-        gap: 8px !important;
+        gap: 6px !important;
       }
       .batch-toolbar-right.hidden-empty {
         display: none !important;
@@ -2572,7 +2585,51 @@
       .btn-batch {
         width: 100% !important;
         text-align: center !important;
-        padding: 9px 8px !important;
+        padding: 7px 6px !important;
+        font-size: 11px !important;
+      }
+      .mob-desc-preview {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .mob-desc-text {
+        font-size: 12px;
+        color: #94a3b8;
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        flex: 1;
+      }
+      .btn-mob-edit-desc {
+        flex-shrink: 0;
+        padding: 5px 10px;
+        border-radius: 7px;
+        border: 1px solid rgba(0,229,255,0.35);
+        background: rgba(0,229,255,0.1);
+        color: #00e5ff;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .admin-desc-box .admin-desc-editor-wrap {
+        display: none;
+      }
+      .admin-desc-box.expanded .mob-desc-preview {
+        display: none !important;
+      }
+      .admin-desc-box.expanded .admin-desc-editor-wrap {
+        display: block;
+      }
+      .browsy-box {
+        padding: 8px 10px !important;
+      }
+      .apk-card {
+        padding: 12px !important;
+        gap: 8px !important;
       }
       .sub-buttons-row {
         flex-wrap: nowrap !important;
@@ -4499,18 +4556,24 @@
             </div>
 
             <div class="admin-desc-box">
-              <div class="admin-desc-header">
-                <span class="admin-desc-label">📝 ¿Para qué sirve? (Clientes):</span>
-                <button type="button" class="btn-ai-mini" onclick="regenAdminAiDesc('${domSafeId}', '${escapeJs(cleanName)}', event, '${escapeJs(fileName)}', '${escapeJs(apkId)}')" title="Sugerir descripción con Inteligencia Artificial">
-                  ✨ IA
-                </button>
+              <div class="mob-desc-preview" style="display:none;">
+                <span class="mob-desc-text">${escapeHtml(it.aiDescription || 'Sin descripción para clientes...')}</span>
+                <button type="button" class="btn-mob-edit-desc" onclick="this.closest('.admin-desc-box').classList.add('expanded')">✏️ Editar</button>
               </div>
-              <textarea id="desc_${domSafeId}" class="admin-desc-textarea" rows="2" placeholder="Escribe la descripción de la app para los clientes...">${escapeHtml(it.aiDescription || '')}</textarea>
-              <div class="admin-desc-actions">
-                <span id="desc_status_${domSafeId}" class="admin-desc-status"></span>
-                <button type="button" id="desc_btn_${domSafeId}" class="btn-save-desc" onclick="saveApkDesc('${domSafeId}', '${escapeJs(fileName)}', '${escapeJs(apkId)}')">
-                  💾 Guardar
-                </button>
+              <div class="admin-desc-editor-wrap">
+                <div class="admin-desc-header">
+                  <span class="admin-desc-label">📝 ¿Para qué sirve? (Clientes):</span>
+                  <button type="button" class="btn-ai-mini" onclick="regenAdminAiDesc('${domSafeId}', '${escapeJs(cleanName)}', event, '${escapeJs(fileName)}', '${escapeJs(apkId)}')" title="Sugerir descripción con Inteligencia Artificial">
+                    ✨ IA
+                  </button>
+                </div>
+                <textarea id="desc_${domSafeId}" class="admin-desc-textarea" rows="2" placeholder="Escribe la descripción de la app para los clientes...">${escapeHtml(it.aiDescription || '')}</textarea>
+                <div class="admin-desc-actions">
+                  <span id="desc_status_${domSafeId}" class="admin-desc-status"></span>
+                  <button type="button" id="desc_btn_${domSafeId}" class="btn-save-desc" onclick="saveApkDesc('${domSafeId}', '${escapeJs(fileName)}', '${escapeJs(apkId)}')">
+                    💾 Guardar
+                  </button>
+                </div>
               </div>
             </div>
           </div>
