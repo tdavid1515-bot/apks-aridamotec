@@ -1,0 +1,86 @@
+name: Auto-Scan Providers (EloTv)
+
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe KissKh and Pandrama mirrors
+        run: |
+          python3 - << 'EOF'
+          import json, urllib.request, datetime
+
+          CANDIDATE_KISSKH = [
+              "https://kisskh.do",
+              "https://kisskh.co",
+              "https://kisskh.ovh",
+              "https://kisskh.id",
+              "https://kisskh.is",
+              "https://kisskh.cc",
+              "https://kisskh.me"
+          ]
+          CORE_KISSKH = [
+              "https://kisskh.do",
+              "https://kisskh.co",
+              "https://kisskh.ovh",
+              "https://kisskh.id"
+          ]
+          CANDIDATE_PANDRAMA = [
+              "https://pandrama.vip",
+              "https://pandrama.tv"
+          ]
+
+          def is_alive(url, expect_json=True):
+              req = urllib.request.Request(
+                  url,
+                  headers={
+                      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+                      "Accept": "application/json, text/plain, */*"
+                  }
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=8) as r:
+                      if 200 <= r.status < 300:
+                          body = r.read(8192).decode("utf-8", errors="ignore").strip()
+                          if expect_json:
+                              return (body.startswith("{") or body.startswith("[")) and ("totalCount" in body or '"data"' in body)
+                          return "bootstrapData" in body
+              except Exception:
+                  pass
+              return False
+
+          with open("providers_config.json", "r", encoding="utf-8") as f:
+              cfg = json.load(f)
+
+          live_kiss = [d for d in CANDIDATE_KISSKH if is_alive(d + "/api/DramaList/List?page=1&type=0&sub=0&country=0&status=0&order=1&pageSize=1", True)]
+          if live_kiss:
+              merged_kiss = list(dict.fromkeys(live_kiss + CORE_KISSKH))
+              cfg["kisskh"]["domains"] = merged_kiss
+
+          live_pan = [d for d in CANDIDATE_PANDRAMA if is_alive(d + "/channel/dramas", False)]
+          if live_pan:
+              merged_pan = list(dict.fromkeys(live_pan + ["https://pandrama.vip"]))
+              cfg["pandrama"]["domains"] = merged_pan
+
+          cfg["updatedAt"] = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+          with open("providers_config.json", "w", encoding="utf-8") as f:
+              json.dump(cfg, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+          print("Live KissKh:", live_kiss)
+          print("Live Pandrama:", live_pan)
+          EOF
+      - name: Commit updated providers_config.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add providers_config.json
+          git diff --cached --quiet || git commit -m "Auto-scan: actualizar espejos activos de EloTv"
+          git push
