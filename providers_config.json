@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T19:30:00Z",
+  "kisskh": {
+    "domains": [
+      "https://kisskh.do",
+      "https://kisskh.co",
+      "https://kisskh.lol",
+      "https://kisskh.ovh",
+      "https://kisskh.id",
+      "https://kisskh.la"
+    ],
+    "listPath": "/api/DramaList/List",
+    "searchPath": "/api/DramaList/Search",
+    "detailPath": "/api/DramaList/Drama/"
+  },
+  "pandrama": {
+    "domains": [
+      "https://pandrama.vip"
+    ],
+    "sourceFields": [
+      "src",
+      "sealed_src",
+      "url",
+      "stream_url"
+    ],
+    "blockedHosts": [
+      "seeks.cloud",
+      "dzen.ru",
+      "d.tube",
+      "vk.com",
+      "img-webp"
+    ],
+    "allowedHosts": [
+      "bysekoze",
+      "lulustream",
+      "/hls/",
+      ".m3u8",
+      ".mpd",
+      "akamaized",
+      "mydramawave",
+      "ok.ru",
+      ".mp4",
+      "vidmoly",
+      "vidhide",
+      "morencius",
+      "voe"
+    ],
+    "customM3u8Patterns": [
+      "[\"'](https?://[^\"'\\s]+\\.m3u8[^\"'\\s]*)[\"']",
+      "file:\\s*[\"']([^\"']+\\.m3u8[^\"']*)[\"']"
+    ]
+  }
+}
