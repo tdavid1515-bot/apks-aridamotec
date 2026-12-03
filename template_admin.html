@@ -2055,13 +2055,17 @@
       }
       .search-box {
         order: 2;
-        flex: 1 1 56% !important;
-        width: auto !important;
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
         min-width: 0 !important;
+        box-sizing: border-box !important;
       }
       .search-input {
+        width: 100% !important;
+        box-sizing: border-box !important;
         font-size: 15px !important;
-        padding: 7px 28px 7px 32px;
+        padding: 7px 32px 7px 34px;
         min-height: 38px;
       }
       .tab-button {
@@ -2078,8 +2082,8 @@
       }
       .sort-row {
         order: 3;
-        flex: 1 1 38%;
-        width: auto;
+        flex: 1 1 100%;
+        width: 100%;
         display: flex;
         justify-content: flex-end;
         align-items: center;
