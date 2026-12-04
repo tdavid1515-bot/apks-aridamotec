@@ -27,6 +27,8 @@
         var savedTab = localStorage.getItem('arida_admin_active_tab') || sessionStorage.getItem('arida_admin_active_tab');
         if (h.indexOf('device') !== -1 || h.indexOf('mac') !== -1 || h.indexOf('dispositivo') !== -1 || (!h && savedTab === 'devices')) {
           document.documentElement.classList.add('tab-devices');
+        } else if (h.indexOf('campan') !== -1 || h.indexOf('campaign') !== -1 || (!h && savedTab === 'campaigns')) {
+          document.documentElement.classList.add('tab-campaigns');
         } else {
           document.documentElement.classList.add('tab-catalog');
         }
@@ -60,7 +62,7 @@
       display: flex;
       flex-direction: column;
       max-width: 100vw;
-      overflow-x: hidden;
+      overflow-x: clip;
       margin: 0;
       padding: 0;
     }
@@ -448,6 +450,25 @@
       white-space: nowrap;
       border: 0;
     }
+    html.tab-devices #catalogSection { display: none !important; }
+    html.tab-devices #devicesSection { display: block !important; }
+    html.tab-campaigns #catalogSection,
+    html.tab-campaigns #devicesSection,
+    html.tab-campaigns main,
+    body.tab-campaigns main,
+    html.tab-campaigns #catalogSearchBox,
+    html.tab-campaigns .search-box,
+    html.tab-campaigns .sort-row,
+    html.tab-campaigns #adminCategoryChips,
+    html.tab-campaigns .banner-status,
+    html.tab-campaigns .catalog-status-batch-row { display: none !important; }
+    html.tab-campaigns #campaignsSection { display: block !important; margin-top: 0 !important; padding: 4px 24px 32px !important; max-width: 1400px !important; margin-left: auto !important; margin-right: auto !important; }
+    html.tab-campaigns #tabActiveBtn,
+    html.tab-campaigns #tabDevicesBtn { background: transparent !important; border-color: transparent !important; color: #94a3b8 !important; box-shadow: none !important; }
+    html.tab-campaigns #tabCampaignsBtn { background: rgba(0, 229, 255, 0.14) !important; border-color: rgba(0, 229, 255, 0.5) !important; color: #00e5ff !important; }
+    html.tab-devices #tabActiveBtn { background: transparent !important; border-color: transparent !important; color: #94a3b8 !important; box-shadow: none !important; }
+    html.tab-devices #tabDevicesBtn { background: rgba(0, 229, 255, 0.14) !important; border-color: rgba(0, 229, 255, 0.5) !important; color: #00e5ff !important; }
+    html.tab-catalog #tabActiveBtn { background: rgba(0, 229, 255, 0.14) !important; border-color: rgba(0, 229, 255, 0.5) !important; color: #00e5ff !important; }
     html.tab-devices #catalogSearchBox,
     html.tab-devices .search-box,
     body.tab-devices #catalogSearchBox,
@@ -863,7 +884,10 @@
       font-size: 11px;
       font-weight: 700;
       border: 1px solid rgba(16, 185, 129, 0.3);
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
     }
     .status-badge-pending {
       background: rgba(245, 158, 11, 0.15);
@@ -873,7 +897,10 @@
       font-size: 11px;
       font-weight: 700;
       border: 1px solid rgba(245, 158, 11, 0.3);
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
     }
     .status-badge-blocked {
       background: rgba(239, 68, 68, 0.15);
@@ -883,7 +910,10 @@
       font-size: 11px;
       font-weight: 700;
       border: 1px solid rgba(239, 68, 68, 0.3);
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
     }
     .dev-btn-toggle {
       padding: 4px 10px;
@@ -2594,6 +2624,78 @@
         font-size: 11.5px !important;
         white-space: nowrap !important;
       }
+      #brandBadge {
+        font-size: 9px !important;
+        max-width: calc(100vw - 80px) !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+      }
+      .catalog-status-batch-row {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+        padding: 0 12px !important;
+      }
+      .catalog-status-batch-row #catalogSearchBox {
+        width: 100% !important;
+        max-width: none !important;
+      }
+      .tabs-group {
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        gap: 3px !important;
+        padding: 3px !important;
+      }
+      .tabs-group .tab-button {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        padding: 7px 5px !important;
+        font-size: 10px !important;
+        justify-content: center !important;
+        gap: 3px !important;
+        white-space: nowrap !important;
+      }
+      .tabs-group .tab-pill {
+        padding: 1px 5px !important;
+        font-size: 9.5px !important;
+      }
+      #campaignsSection {
+        padding: 6px 10px 24px !important;
+      }
+      #campaignsSection > .devices-stats-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 6px !important;
+        margin-bottom: 8px !important;
+      }
+      #campaignsSection > .devices-stats-grid .device-stat-card {
+        padding: 8px 10px !important;
+      }
+      #campaignsSection .campaign-op-cards {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 6px !important;
+      }
+      #campaignsSection .campaign-op-card {
+        padding: 8px 4px !important;
+      }
+      #campaignsSection .campaign-op-card span:last-child {
+        display: none !important;
+      }
+      #campaignsSection .campaign-modal-footer {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+      }
+      #campaignsSection .campaign-footer-btns {
+        display: grid !important;
+        grid-template-columns: 1fr 1.6fr !important;
+        gap: 8px !important;
+        width: 100% !important;
+      }
       .batch-toolbar {
         flex-direction: column !important;
         align-items: stretch !important;
@@ -2683,7 +2785,50 @@
       }
     }
 
-    /* Estilos del Modal de Campañas Masivas (Mobile-First y Touch Friendly) */
+    /* ================= OPTIMIZACIÓN EXCLUSIVA ESCRITORIO (>900px) PARA GESTIÓN REMOTA ================= */
+    @media (min-width: 901px) {
+      #deviceAppsModal .dev-apps-modal-card {
+        max-width: 1240px !important;
+        width: 95% !important;
+        max-height: 94vh !important;
+        padding: 16px 20px !important;
+      }
+      #deviceAppsModal .dev-apps-modal-header {
+        margin-bottom: 8px !important;
+        padding-bottom: 8px !important;
+      }
+      #deviceAppsModal .dev-apps-storage-box {
+        padding: 10px 14px !important;
+        margin-bottom: 10px !important;
+      }
+      #devPilar1SupportBar {
+        margin-top: 8px !important;
+        padding-top: 8px !important;
+        gap: 10px !important;
+      }
+      #instAppsContainer, #catAppsContainer {
+        min-height: 330px !important;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(0, 229, 255, 0.35) rgba(255, 255, 255, 0.04);
+      }
+      #instAppsContainer::-webkit-scrollbar, #catAppsContainer::-webkit-scrollbar {
+        width: 6px;
+      }
+      #instAppsContainer::-webkit-scrollbar-track, #catAppsContainer::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 6px;
+      }
+      #instAppsContainer::-webkit-scrollbar-thumb, #catAppsContainer::-webkit-scrollbar-thumb {
+        background: rgba(0, 229, 255, 0.35);
+        border-radius: 6px;
+      }
+      #deviceAppsModal .dev-apps-general-footer {
+        margin-top: 8px !important;
+        padding-top: 8px !important;
+      }
+    }
+
+    /* ================= MODAL DE CAMPAÑAS MASIVAS (MOBILE-FIRST Y TOUCH FRIENDLY) ================= */
     .campaign-modal-card {
       max-width: 680px;
       width: 95%;
@@ -2713,6 +2858,338 @@
       flex-direction: column;
       gap: 16px;
       flex: 1;
+    }
+    @media (min-width: 901px) {
+      .catalog-status-batch-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        flex-wrap: nowrap;
+        padding-top: 2px;
+        padding-bottom: 6px;
+      }
+      .catalog-status-batch-row .banner-status {
+        display: contents !important;
+      }
+      .catalog-status-batch-row #catalogSearchBox {
+        order: 1;
+        flex: 0 1 320px !important;
+        max-width: 320px !important;
+        min-width: 260px !important;
+        min-height: 28px !important;
+        height: 28px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .catalog-status-batch-row #catalogSearchBox .search-input {
+        font-size: 12px !important;
+        padding: 3px 26px 3px 30px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+      }
+      .catalog-status-batch-row #catalogSearchBox .search-icon {
+        font-size: 12px !important;
+        left: 10px !important;
+      }
+      .catalog-status-batch-row #batchCatalogToolbar {
+        order: 2;
+        flex: 0 0 auto;
+        margin: 0 !important;
+        width: auto !important;
+      }
+      .catalog-status-batch-row .banner-status-right {
+        order: 3;
+        margin-left: auto;
+      }
+      .device-stats-grid,
+      .devices-stats-grid {
+        gap: 8px !important;
+        margin-bottom: 10px !important;
+      }
+      .device-stats-grid .device-stat-card,
+      .devices-stats-grid .device-stat-card {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 6px 12px !important;
+        min-height: 0 !important;
+        gap: 8px !important;
+      }
+      .device-stats-grid .device-stat-title,
+      .devices-stats-grid .device-stat-title {
+        margin: 0 !important;
+        font-size: 10.5px !important;
+        white-space: nowrap !important;
+      }
+      .device-stats-grid .device-stat-value,
+      .devices-stats-grid .device-stat-value {
+        margin: 0 !important;
+        font-size: 15px !important;
+        line-height: 1 !important;
+      }
+      body.tab-campaigns .status-bar,
+      body.tab-campaigns .banner-status,
+      body.tab-campaigns .batch-toolbar,
+      body.tab-campaigns .selection-bar {
+        display: none !important;
+      }
+      /* Ancho máximo simétrico y alineación paralela izquierda/derecha en todos los módulos */
+      .sticky-header-container .header-top,
+      .sticky-header-container .controls-nav,
+      .sticky-header-container .categories-bar,
+      .sticky-header-container .catalog-status-batch-row,
+      main,
+      body.tab-campaigns #campaignsSection {
+        max-width: 1920px !important;
+        width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+        box-sizing: border-box !important;
+      }
+      .sticky-header-container .controls-nav {
+        display: grid !important;
+        grid-template-columns: 1fr auto 1fr !important;
+        align-items: center !important;
+        gap: 12px !important;
+      }
+      .sticky-header-container .controls-nav .search-box {
+        grid-column: 1 !important;
+        justify-self: start !important;
+        max-width: 360px !important;
+        width: 100% !important;
+      }
+      .sticky-header-container .controls-nav .tabs-group {
+        grid-column: 2 !important;
+        justify-self: center !important;
+        margin: 0 auto !important;
+      }
+      .sticky-header-container .controls-nav .sort-row {
+        grid-column: 3 !important;
+        justify-self: end !important;
+      }
+      main {
+        padding-top: 4px !important;
+        padding-bottom: 36px !important;
+      }
+      body.tab-campaigns #campaignsSection {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: 4px !important;
+        padding-bottom: 16px !important;
+      }
+      #devicesSection .module-sticky-bar {
+        position: sticky;
+        top: var(--sticky-h, 83px);
+        z-index: 45;
+        background: var(--bg-dark, #05070e);
+        padding: 2px 0 6px;
+        margin-bottom: 4px;
+        border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+      }
+      #campaignsSection > .devices-stats-grid {
+        position: sticky;
+        top: var(--sticky-h, 83px);
+        z-index: 45;
+        background: var(--bg-dark, #05070e);
+        padding: 2px 0 6px !important;
+        margin-bottom: 4px !important;
+      }
+      #massCampaignModal .campaign-modal-card {
+        max-width: none !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      #massCampaignModal .campaign-modal-header {
+        padding: 7px 16px !important;
+        position: sticky;
+        top: calc(var(--sticky-h, 83px) + 41px);
+        z-index: 44;
+        background: #101626 !important;
+        border-radius: 16px 16px 0 0;
+      }
+      #massCampaignModal .campaign-modal-body {
+        padding: 8px 16px !important;
+        gap: 8px !important;
+      }
+      #massCampaignModal .campaign-controls-top-row {
+        display: grid;
+        grid-template-columns: 1fr 1.45fr;
+        gap: 12px;
+        align-items: end;
+      }
+      #massCampaignModal #campaignTargetSelect {
+        min-height: 32px !important;
+        padding: 5px 10px !important;
+        font-size: 12px !important;
+      }
+      #massCampaignModal .campaign-op-cards {
+        gap: 8px;
+      }
+      #massCampaignModal .campaign-op-card {
+        flex-direction: row !important;
+        justify-content: center;
+        align-items: center;
+        padding: 6px 10px !important;
+        gap: 6px;
+        min-height: 32px !important;
+        box-sizing: border-box;
+      }
+      #massCampaignModal .campaign-op-card span:first-child {
+        font-size: 14px !important;
+      }
+      #massCampaignModal .campaign-op-card span:nth-child(2) {
+        margin-top: 0 !important;
+        font-size: 11.5px !important;
+      }
+      #massCampaignModal .campaign-op-card span:last-child {
+        display: none;
+      }
+      #massCampaignModal .campaign-list-items {
+        max-height: clamp(190px, calc(100vh - 445px), 310px) !important;
+        min-height: 190px !important;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(251, 146, 60, 0.45) rgba(15, 23, 42, 0.5);
+      }
+      #massCampaignModal .campaign-list-items::-webkit-scrollbar {
+        width: 6px;
+      }
+      #massCampaignModal .campaign-list-items::-webkit-scrollbar-track {
+        background: rgba(15, 23, 42, 0.5);
+        border-radius: 6px;
+      }
+      #massCampaignModal .campaign-list-items::-webkit-scrollbar-thumb {
+        background: rgba(251, 146, 60, 0.45);
+        border-radius: 6px;
+      }
+      #massCampaignModal .campaign-lists-grid {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: 14px;
+        align-items: stretch;
+      }
+      #massCampaignModal .campaign-custom-row {
+        padding: 4px 8px !important;
+        gap: 6px !important;
+      }
+      #massCampaignModal #campaignCustomPackageInput {
+        min-height: 26px !important;
+        height: 26px !important;
+        padding: 3px 8px !important;
+        font-size: 11px !important;
+        border-radius: 6px !important;
+      }
+      #massCampaignModal .campaign-custom-row button {
+        min-height: 26px !important;
+        height: 26px !important;
+        padding: 3px 10px !important;
+        font-size: 11px !important;
+        border-radius: 6px !important;
+      }
+      #massCampaignModal .campaign-modal-footer {
+        padding: 8px 16px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+      }
+      #massCampaignModal #campaignSummaryBox {
+        flex: 1;
+        min-width: 0;
+        padding: 6px 12px !important;
+        font-size: 11.5px !important;
+      }
+      #massCampaignModal .campaign-footer-btns {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      #massCampaignModal .campaign-footer-btns button {
+        min-height: 32px !important;
+        padding: 6px 14px !important;
+        font-size: 12px !important;
+        border-radius: 8px !important;
+        white-space: nowrap;
+      }
+      /* Compactar fichas del catálogo en escritorio */
+      .card {
+        padding: 10px 12px !important;
+        gap: 6px !important;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      .card-footer-actions {
+        margin-top: auto !important;
+        padding-top: 4px !important;
+      }
+      .sub-buttons-row {
+        gap: 6px !important;
+      }
+      .btn-toggle-status,
+      .btn-sub-action {
+        padding: 5px 8px !important;
+        font-size: 11px !important;
+        min-height: 28px !important;
+        white-space: nowrap !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 4px !important;
+      }
+      .browsy-box {
+        padding: 5px 10px !important;
+        min-height: 0 !important;
+      }
+      .browsy-label {
+        font-size: 9px !important;
+        letter-spacing: 0.4px !important;
+        margin-bottom: 1px !important;
+      }
+      .browsy-code {
+        font-size: 15px !important;
+        line-height: 1.1 !important;
+      }
+      .btn-copy,
+      .btn-save-desc {
+        padding: 3px 8px !important;
+        font-size: 10.5px !important;
+        min-height: 22px !important;
+        height: auto !important;
+        border-radius: 6px !important;
+      }
+      .admin-desc-box {
+        padding: 6px 8px !important;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .admin-desc-editor-wrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .admin-desc-header {
+        margin-bottom: 2px !important;
+      }
+      .admin-desc-textarea {
+        min-height: 40px !important;
+        padding: 5px 8px !important;
+        font-size: 11.5px !important;
+        line-height: 1.35 !important;
+        text-align: justify !important;
+        field-sizing: content;
+        overflow-y: hidden !important;
+        resize: none !important;
+      }
     }
     .campaign-modal-footer {
       padding: 12px 20px;
@@ -2936,7 +3413,7 @@
         <img src="/apple-touch-icon.png" onerror="this.onerror=null;this.src='https://aridamotec-cdn.aridamotec.workers.dev/apple-touch-icon.png'" alt="ARIDAMOTEC" class="brand-logo-img">
         <div class="brand-info">
           <div class="brand-badge-row">
-            <span id="brandBadge" class="badge-247">● 24/7 NUBE</span>
+            <span id="brandBadge" class="badge-247">● Sincronizado con ARIDAMOTEC Cloud CDN (SSOT)</span>
           </div>
           <h1 id="brandSubtitle" class="brand-subtitle" style="margin:0; font-weight:500;">ARIDAMOTEC • Android TV y Códigos Browsy</h1>
         </div>
@@ -2955,18 +3432,15 @@
 
     <!-- Barra de Búsqueda y Pestañas ANCLADAS -->
     <div class="controls-nav">
-      <div id="catalogSearchBox" class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" class="search-input" placeholder="Buscar aplicación (Xuper, TV, Live, Wolf)..." oninput="handleSearch()">
-        <button id="searchClearBtn" class="search-clear" onclick="clearSearch()">✕</button>
-      </div>
-
       <div class="tabs-group admin-only">
-        <button onclick="setTab('active')" id="tabActiveBtn" class="tab-button active">
+        <button onclick="setTab('active')" id="tabActiveBtn" class="tab-button">
           📱 Catálogo <span id="countActive" class="tab-pill">0</span>
         </button>
         <button onclick="setTab('devices')" id="tabDevicesBtn" class="tab-button">
           🛡️ Dispositivos / MAC <span id="countDevices" class="tab-pill">0</span>
+        </button>
+        <button onclick="setTab('campaigns')" id="tabCampaignsBtn" class="tab-button">
+          🚀 Campañas Masivas
         </button>
         
       </div>
@@ -2982,6 +3456,7 @@
           <option value="code-desc">🔢 Código (Mayor a Menor)</option>
           <option value="has-code">✅ Con código</option>
           <option value="pending">⏳ Pendientes</option>
+          <option value="disabled">🔒 Solo Deshabilitadas</option>
         </select>
       </div>
     </div>
@@ -2989,16 +3464,18 @@
     <!-- Barra de Categorías Dinámicas Admin -->
     <div id="adminCategoryChips" class="categories-bar"></div>
 
-    <!-- Barra de Estado y Selección en Lote (Fijas junto al Header en Desktop) -->
-    <div class="banner-status">
-      <div class="admin-live-status">
-        <span class="admin-live-dot">●</span>
-        <span class="admin-live-text">Sincronizado con ARIDAMOTEC Cloud CDN (SSOT)</span>
+    <!-- Barra de Búsqueda, Selección en Lote y Total (Fijas junto al Header en Desktop) -->
+    <div class="catalog-status-batch-row">
+      <div id="catalogSearchBox" class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar aplicación (Xuper, TV, Live, Wolf)..." oninput="handleSearch()">
+        <button id="searchClearBtn" class="search-clear" onclick="clearSearch()">✕</button>
       </div>
-      <div class="banner-status-right">
-        <div id="statusInfo">Cargando catálogo...</div>
+      <div class="banner-status">
+        <div class="banner-status-right">
+          <div id="statusInfo">Cargando catálogo...</div>
+        </div>
       </div>
-    </div>
 
     <div id="batchCatalogToolbar" class="batch-toolbar">
       <div class="batch-toolbar-left">
@@ -3010,6 +3487,8 @@
         <button type="button" class="btn-batch btn-batch-enable" onclick="executeBatchStatus('active')">✅ Habilitar seleccionadas</button>
       </div>
     </div>
+    </div>
+  </div>
   </div>
 
   <!-- ================= CONTENIDO PRINCIPAL ================= -->
@@ -3029,7 +3508,8 @@
     <!-- ================= SECCIÓN GESTIÓN DE DISPOSITIVOS / MAC ================= -->
     <section id="devicesSection" style="display:none;" aria-labelledby="devicesHeading">
       <h2 id="devicesHeading" class="sr-only">Gestión de Dispositivos MAC y Soporte Remoto</h2>
-      <!-- Métricas Resumen Dispositivos -->
+      <!-- Métricas y Barra de Control ANCLADAS de Dispositivos -->
+      <div class="module-sticky-bar">
       <div class="device-stats-grid">
         <div class="device-stat-card">
           <div class="device-stat-title">🖥️ Total Dispositivos</div>
@@ -3083,10 +3563,8 @@
           <button class="btn-dev-action" onclick="loadDevices(true)">
             🔄 Actualizar Lista
           </button>
-          <button class="btn-dev-action" onclick="openMassCampaignModal()" style="background:linear-gradient(135deg, rgba(234,88,12,0.25), rgba(234,88,12,0.08)); color:#fb923c; border:1px solid rgba(251,146,60,0.4);" title="Programar o ejecutar desinstalaciones e instalaciones masivas en toda la flota">
-            🚀 Campaña Masiva
-          </button>
         </div>
+      </div>
       </div>
 
       <!-- Tabla de Dispositivos -->
@@ -3123,7 +3601,7 @@
       <div style="display:flex; flex-direction:column; gap:12px;">
         <div>
           <label style="font-size:11.5px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:4px;">DIRECCIÓN MAC (XX:XX:XX:XX:XX:XX):</label>
-          <input type="text" id="devModalMac" placeholder="Ej: B4:82:C5:1A:90:3E" style="width:100%; box-sizing:border-box; padding:9px 12px; border-radius:8px; border:1px solid rgba(0,229,255,0.3); background:#0c1220; color:#00e5ff; font-family:monospace; font-size:15px; font-weight:bold; text-transform:uppercase;">
+          <input type="text" id="devModalMac" maxlength="17" oninput="const raw=this.value.replace(/[^a-zA-Z0-9]/g,'').toUpperCase().slice(0,12); this.value=(raw.match(/.{1,2}/g)||[]).join(':');" placeholder="Ej: B4:82:C5:1A:90:3E" style="width:100%; box-sizing:border-box; padding:9px 12px; border-radius:8px; border:1px solid rgba(0,229,255,0.3); background:#0c1220; color:#00e5ff; font-family:monospace; font-size:15px; font-weight:bold; text-transform:uppercase;">
         </div>
         <div>
           <label style="font-size:11.5px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:4px;">CLIENTE / TITULAR:</label>
@@ -3152,47 +3630,72 @@
       </div>
     </div>
   </div>
+  </div>
 
-  <!-- ================= MODAL CAMPAÑAS / MIGRACIONES MASIVAS (MULTI-SELECCIÓN Y MOBILE-FIRST) ================= -->
-  <div id="massCampaignModal" class="modal-overlay" style="display:none;">
-    <div class="modal-card campaign-modal-card">
-      <!-- Header -->
-      <div class="campaign-modal-header">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span style="font-size:22px;">🚀</span>
-          <div>
-            <h2 style="font-size:16px; font-weight:800; color:#fb923c; margin:0;">Migración y Campañas Masivas</h2>
-            <span style="font-size:11px; color:#94a3b8;">Desinstala e instala aplicaciones en la flota automáticamente</span>
+  <!-- ================= MÓDULO INDEPENDIENTE: CAMPAÑAS / MIGRACIONES MASIVAS ================= -->
+  <div id="campaignsSection" style="display:none; width:100%; max-width:1440px; margin:0 auto 24px auto;">
+    <!-- Indicadores de Campañas (una sola fila compacta) -->
+    <div class="devices-stats-grid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-bottom:10px;">
+      <div class="device-stat-card" style="padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <span class="device-stat-title" style="margin:0; font-size:11px;">🚀 Flota Activa</span>
+        <span class="device-stat-value" id="campStatActive" style="color:#00e5ff; font-size:16px; margin:0;">0</span>
+      </div>
+      <div class="device-stat-card" style="padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <span class="device-stat-title" style="margin:0; font-size:11px;">📦 Apps en Flota</span>
+        <span class="device-stat-value" id="campStatFleetApps" style="color:#fb923c; font-size:16px; margin:0;">0</span>
+      </div>
+      <div class="device-stat-card" style="padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <span class="device-stat-title" style="margin:0; font-size:11px;">📜 Ejecutadas</span>
+        <span class="device-stat-value" id="campStatExecuted" style="color:#10b981; font-size:16px; margin:0;">0</span>
+      </div>
+      <div class="device-stat-card" style="padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <span class="device-stat-title" style="margin:0; font-size:11px;">🕒 Última</span>
+        <span class="device-stat-value" id="campStatLast" style="font-size:12px; color:#cbd5e1; margin:0;">Sin registros</span>
+      </div>
+    </div>
+
+    <div id="massCampaignModal" class="campaign-module-shell">
+      <div class="modal-card campaign-modal-card" style="width:100%; max-width:none; max-height:none; height:auto;">
+        <!-- Header -->
+        <div class="campaign-modal-header">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:22px;">🚀</span>
+            <div>
+              <h2 style="font-size:16px; font-weight:800; color:#fb923c; margin:0;">Migración y Campañas Masivas</h2>
+              <span style="font-size:11px; color:#94a3b8;">Desinstala e instala aplicaciones en la flota automáticamente</span>
+            </div>
           </div>
         </div>
-        <button class="modal-close" onclick="closeMassCampaignModal()" style="position:static; margin:0; background:rgba(255,255,255,0.08); border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px; border:none; cursor:pointer;">✕</button>
-      </div>
 
       <!-- Body -->
       <div class="campaign-modal-body">
-        <!-- 1. Alcance / Destinatarios -->
-        <div>
+        <div class="campaign-controls-top-row">
+        <!-- 1. Alcance / Destinatarios (Dropdown flotante con checkboxes) -->
+        <div style="position:relative;" id="campaignTargetWrap">
           <label for="campaignTargetSelect" style="font-size:11.5px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:5px;">🌐 ALCANCE / DESTINO DE LA CAMPAÑA:</label>
-          <select id="campaignTargetSelect" aria-label="Alcance o destino de la campaña" onchange="onCampaignTargetChange()" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#0c1220; color:#fff; font-size:13px; min-height:44px;">
+          <select id="campaignTargetSelect" aria-label="Alcance o destino de la campaña" onchange="onCampaignTargetChange()" onclick="if(this.value==='CUSTOM'){const c=document.getElementById('campaignCustomDevicesContainer');if(c)c.style.display='block';}" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#0c1220; color:#fff; font-size:13px; min-height:44px;">
             <option value="ALL">🌐 Toda la Flota (Todos los dispositivos ACTIVOS)</option>
             <option value="CUSTOM">🎯 Selección Manual de Equipos (Elegir del listado)</option>
           </select>
-        </div>
 
-        <!-- 1.1 Selector Múltiple de Equipos de la Flota -->
-        <div id="campaignCustomDevicesContainer" style="display:none; margin-top:8px; border:1px solid rgba(255,255,255,0.12); border-radius:10px; background:#080e1a; padding:10px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
-            <span style="font-size:11.5px; font-weight:bold; color:#38bdf8;">📱 SELECCIONAR EQUIPOS DE LA FLOTA:</span>
-            <span id="campaignDevicesBadge" style="font-size:11px; color:#cbd5e1; font-weight:bold; background:rgba(56,189,248,0.15); padding:2px 8px; border-radius:12px; border:1px solid rgba(56,189,248,0.3);">0 seleccionados</span>
-          </div>
+          <!-- 1.1 Selector Múltiple Flotante de Equipos de la Flota -->
+          <div id="campaignCustomDevicesContainer" style="display:none; position:absolute; top:100%; left:0; right:0; z-index:60; margin-top:4px; border:1px solid rgba(56,189,248,0.45); border-radius:10px; background:#080e1a; padding:10px; box-shadow:0 18px 40px rgba(0,0,0,0.9);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:11.5px; font-weight:bold; color:#38bdf8;">📱 SELECCIONAR EQUIPOS DE LA FLOTA:</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span id="campaignDevicesBadge" style="font-size:11px; color:#cbd5e1; font-weight:bold; background:rgba(56,189,248,0.15); padding:2px 8px; border-radius:12px; border:1px solid rgba(56,189,248,0.3);">0 seleccionados</span>
+                <button type="button" onclick="document.getElementById('campaignCustomDevicesContainer').style.display='none'" style="padding:3px 10px; font-size:11px; background:rgba(16,185,129,0.2); color:#34d399; border:1px solid rgba(16,185,129,0.4); border-radius:6px; cursor:pointer; font-weight:700;">✓ Listo</button>
+              </div>
+            </div>
           <div style="display:flex; gap:6px; margin-bottom:8px;">
             <input type="text" id="campaignSearchDeviceInput" placeholder="🔍 Filtrar por cliente, modelo o MAC..." oninput="filterCampaignDevicesList()" style="flex:1; min-width:140px; padding:7px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.15); background:#040711; color:#fff; font-size:12px;">
             <button type="button" onclick="selectAllCampaignDevices(true)" style="padding:6px 10px; font-size:11px; background:rgba(0,229,255,0.15); color:#00e5ff; border:1px solid rgba(0,229,255,0.3); border-radius:6px; cursor:pointer; font-weight:600;">Todos</button>
             <button type="button" onclick="selectAllCampaignDevices(false)" style="padding:6px 10px; font-size:11px; background:rgba(255,255,255,0.06); color:#94a3b8; border:1px solid rgba(255,255,255,0.1); border-radius:6px; cursor:pointer;">Ninguno</button>
           </div>
-          <div id="campaignDevicesListContainer" style="max-height:180px; overflow-y:auto; display:flex; flex-direction:column; gap:4px; padding-right:4px;">
+          <div id="campaignDevicesListContainer" style="max-height:240px; overflow-y:auto; display:flex; flex-direction:column; gap:4px; padding-right:4px;">
             <!-- Renderizado dinámico de equipos con checkboxes -->
           </div>
+        </div>
         </div>
 
         <!-- 2. Tipo de Operación (Cards táctiles) -->
@@ -3216,7 +3719,9 @@
             </div>
           </div>
         </div>
+        </div>
 
+        <div class="campaign-lists-grid">
         <!-- 3. Lista de Aplicaciones a Desinstalar (Detectadas en la Flota) -->
         <div id="campaignUninstallSection">
           <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:5px;">
@@ -3267,23 +3772,25 @@
             </div>
           </div>
         </div>
-
-        <!-- Resumen Dinámico -->
-        <div id="campaignSummaryBox" style="background:rgba(251,146,60,0.08); border:1px solid rgba(251,146,60,0.25); border-radius:10px; padding:10px 14px; font-size:12px; color:#fed7aa; display:flex; align-items:center; gap:8px;">
-          <span>💡</span>
-          <span id="campaignSummaryText">Selecciona las aplicaciones a desinstalar o instalar para previsualizar la orden.</span>
         </div>
       </div>
 
-      <!-- Footer -->
+      <!-- Footer + Resumen Dinámico en una sola fila -->
       <div class="campaign-modal-footer">
-        <button onclick="closeMassCampaignModal()" style="padding:10px 18px; border-radius:10px; background:rgba(255,255,255,0.08); color:#fff; border:none; cursor:pointer; font-size:13px; min-height:44px;">Cancelar</button>
-        <button id="btnSubmitCampaign" onclick="submitMassCampaign()" style="padding:10px 22px; border-radius:10px; background:linear-gradient(135deg, #f97316, #ea580c); color:#fff; font-weight:800; border:none; cursor:pointer; font-size:13px; display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; box-shadow:0 4px 15px rgba(234,88,12,0.35);">
-          <span>🚀</span>
-          <span id="btnSubmitCampaignText">Ejecutar Campaña Masiva</span>
-        </button>
+        <div id="campaignSummaryBox" style="background:rgba(251,146,60,0.08); border:1px solid rgba(251,146,60,0.25); border-radius:8px; padding:8px 12px; font-size:11.5px; color:#fed7aa; display:flex; align-items:center; gap:8px;">
+          <span>💡</span>
+          <span id="campaignSummaryText">Selecciona las aplicaciones a desinstalar o instalar para previsualizar la orden.</span>
+        </div>
+        <div class="campaign-footer-btns">
+          <button onclick="closeMassCampaignModal()" style="padding:10px 16px; border-radius:10px; background:rgba(255,255,255,0.08); color:#fff; border:none; cursor:pointer; font-size:13px; min-height:40px;">Cancelar</button>
+          <button id="btnSubmitCampaign" onclick="submitMassCampaign()" style="padding:10px 18px; border-radius:10px; background:linear-gradient(135deg, #f97316, #ea580c); color:#fff; font-weight:800; border:none; cursor:pointer; font-size:13px; display:flex; align-items:center; justify-content:center; gap:6px; min-height:40px; box-shadow:0 4px 15px rgba(234,88,12,0.35);">
+            <span>🚀</span>
+            <span id="btnSubmitCampaignText">Ejecutar Campaña Masiva</span>
+          </button>
+        </div>
       </div>
     </div>
+  </div>
   </div>
 
   <!-- ================= MODAL DE ASISTENCIA REMOTA Y GESTIÓN DE APPS (2 COLUMNAS + TELEMETRÍA) ================= -->
@@ -3462,6 +3969,7 @@
       </div>
     </div>
   </div>
+  </div>
 
   
   <!-- ================= MODAL CATÁLOGO DE MENSAJES GUÍA PARA TV ================= -->
@@ -3506,6 +4014,7 @@
       </div>
     </div>
   </div>
+  </div>
 
   <!-- ================= MODAL SEGURO DE DOBLE COMPROBACIÓN (ANTI-ERROR / ANTI-DOBLE CLIC) ================= -->
   <div id="actionConfirmModal" class="modal-overlay" style="display:none;">
@@ -3530,6 +4039,7 @@
         <button id="btnConfirmCancel" class="btn-confirm-cancel" type="button" onclick="closeConfirmModal()">❌ Cancelar</button>
       </div>
     </div>
+  </div>
   </div>
 
   <!-- ================= MODAL QR ================= -->
@@ -3557,11 +4067,15 @@
         if (hash.includes('device') || hash.includes('mac') || hash.includes('dispositivo')) {
           return 'devices';
         }
+        if (hash.includes('campan') || hash.includes('campaign')) {
+          return 'campaigns';
+        }
         if (hash.includes('catalog') || hash.includes('catalogo')) {
           return 'active';
         }
         const saved = (typeof safeStorage !== 'undefined' ? safeStorage.getItem('arida_admin_active_tab') : null) || sessionStorage.getItem('arida_admin_active_tab');
         if (saved === 'devices') return 'devices';
+        if (saved === 'campaigns') return 'campaigns';
       } catch (e) {}
       return 'active';
     }
@@ -3741,7 +4255,7 @@
     };
     let savedPwd = safeStorage.getItem('arida_pwd') || '';
     let currentSort = safeStorage.getItem('arida_sort') || 'newest';
-    let currentDeviceSort = safeStorage.getItem('arida_device_sort') || sessionStorage.getItem('arida_device_sort') || 'connection-desc';
+    let currentDeviceSort = 'client-asc';
 
     function handleSortChange() {
       currentSort = document.getElementById('sortSelect').value;
@@ -3799,9 +4313,37 @@
       if (typeof updateSortIndicators === 'function') updateSortIndicators();
 
       const initialTab = getInitialTab();
+      try {
+        const rawDevs = safeStorage.getItem('arida_cache_devices_v1');
+        if (rawDevs) {
+          const parsedDevs = JSON.parse(rawDevs);
+          if (Array.isArray(parsedDevs)) {
+            devicesData = parsedDevs;
+            updateDeviceStats();
+            renderDevices();
+          }
+        }
+      } catch (eDevInit) {}
+
       if (initialTab === 'devices') {
         setTab('devices');
+      } else if (initialTab === 'campaigns') {
+        setTab('campaigns');
       }
+
+      // Sincronizar altura real del header fijo para anclaje exacto de barras secundarias
+      try {
+        const stickyHdr = document.querySelector('.sticky-header-container');
+        if (stickyHdr) {
+          const syncH = () => {
+            const h = stickyHdr.getBoundingClientRect().height;
+            if (h > 0) document.documentElement.style.setProperty('--sticky-h', Math.round(h) + 'px');
+          };
+          syncH();
+          if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncH).observe(stickyHdr);
+          window.addEventListener('resize', syncH);
+        }
+      } catch (eSticky) {}
 
       if (savedPwd) {
         const pwdIn = document.getElementById('pwdInput');
@@ -3828,6 +4370,7 @@
               devicesData = parsedDevs;
               updateDeviceStats();
               renderDevices();
+              if (activeTab === 'campaigns' && typeof initCampaignsSection === 'function') initCampaignsSection();
             }
           }
         } catch (eCache) {}
@@ -4202,6 +4745,8 @@
 
       if (activeTab === 'devices') {
         setTab('devices');
+      } else if (activeTab === 'campaigns') {
+        setTab('campaigns');
       } else {
         setTab('active');
       }
@@ -4306,7 +4851,7 @@
       try {
         if (typeof safeStorage !== 'undefined') safeStorage.setItem('arida_admin_active_tab', tab);
         sessionStorage.setItem('arida_admin_active_tab', tab);
-        const targetHash = tab === 'devices' ? '#dispositivos' : '#catalogo';
+        const targetHash = tab === 'devices' ? '#dispositivos' : (tab === 'campaigns' ? '#campanas' : '#catalogo');
         if (window.location.hash !== targetHash) {
           if (history && history.replaceState) {
             history.replaceState(null, '', targetHash);
@@ -4318,29 +4863,49 @@
 
       const bAct = document.getElementById('tabActiveBtn');
       const bDev = document.getElementById('tabDevicesBtn');
+      const bCamp = document.getElementById('tabCampaignsBtn');
       const catSec = document.getElementById('catalogSection');
       const devSec = document.getElementById('devicesSection');
+      const campSec = document.getElementById('campaignsSection');
       const sortRow = document.querySelector('.sort-row');
       const catBar = document.getElementById('adminCategoryChips');
       const catSearchBox = document.getElementById('catalogSearchBox') || document.querySelector('.search-box');
 
       if (bAct) bAct.className = 'tab-button';
       if (bDev) bDev.className = 'tab-button';
+      if (bCamp) bCamp.className = 'tab-button';
 
       if (tab === 'active') {
-        document.documentElement.classList.remove('tab-devices');
+        document.documentElement.classList.remove('tab-devices', 'tab-campaigns');
         document.documentElement.classList.add('tab-catalog');
-        document.body.classList.remove('tab-devices');
+        document.body.classList.remove('tab-devices', 'tab-campaigns');
         document.body.classList.add('tab-catalog');
         if (bAct) bAct.className = 'tab-button active';
         if (catSec) catSec.style.display = 'block';
         if (devSec) devSec.style.display = 'none';
+        if (campSec) campSec.style.display = 'none';
         if (catSearchBox) catSearchBox.style.setProperty('display', 'flex', 'important');
         if (sortRow) { sortRow.style.visibility = 'visible'; sortRow.style.pointerEvents = 'auto'; sortRow.style.setProperty('display', 'inline-flex', 'important'); }
         if (catBar) catBar.style.setProperty('display', 'flex', 'important');
         renderAdminCategoryChips();
         drawCards();
+      } else if (tab === 'campaigns') {
+        document.documentElement.classList.remove('tab-devices', 'tab-catalog');
+        document.documentElement.classList.add('tab-campaigns');
+        document.body.classList.remove('tab-devices', 'tab-catalog');
+        document.body.classList.add('tab-campaigns');
+        if (bCamp) bCamp.className = 'tab-button active';
+        if (catSec) catSec.style.display = 'none';
+        if (devSec) devSec.style.display = 'none';
+        if (campSec) campSec.style.display = 'block';
+        if (catSearchBox) catSearchBox.style.setProperty('display', 'none', 'important');
+        if (sortRow) sortRow.style.setProperty('display', 'none', 'important');
+        if (catBar) catBar.style.setProperty('display', 'none', 'important');
+        if (typeof initCampaignsSection === 'function') initCampaignsSection();
       } else if (tab === 'devices') {
+        document.documentElement.classList.remove('tab-campaigns');
+        document.body.classList.remove('tab-campaigns');
+        if (campSec) campSec.style.display = 'none';
         document.documentElement.classList.add('tab-devices');
         document.documentElement.classList.remove('tab-catalog');
         document.body.classList.add('tab-devices');
@@ -4359,6 +4924,8 @@
       const h = (window.location.hash || '').toLowerCase();
       if (h.includes('device') || h.includes('mac') || h.includes('dispositivo')) {
         if (activeTab !== 'devices') setTab('devices');
+      } else if (h.includes('campan') || h.includes('campaign')) {
+        if (activeTab !== 'campaigns') setTab('campaigns');
       } else if (h.includes('catalog') || h.includes('catalogo') || h === '') {
         if (activeTab !== 'active') setTab('active');
       }
@@ -4473,6 +5040,7 @@
         const clean = String(item.cleanName || '').toLowerCase();
         const file = String(item.fileName || '').toLowerCase();
         const code = String(item.browsyCode || '').toLowerCase();
+        if (currentSort === 'disabled' && String(item.status || '').toLowerCase() !== 'disabled') return false;
         return clean.includes(q) || file.includes(q) || code.includes(q);
       });
 
@@ -4512,6 +5080,8 @@
           const aHas = (a.browsyCode && String(a.browsyCode).trim() !== '') ? 1 : 0;
           const bHas = (b.browsyCode && String(b.browsyCode).trim() !== '') ? 1 : 0;
           return aHas - bHas;
+        } else if (currentSort === 'disabled') {
+          return (a.cleanName || '').localeCompare(b.cleanName || '', 'es', { sensitivity: 'base' });
         }
         return 0;
       });
@@ -4549,7 +5119,7 @@
                   ${isApkNew(it.createdAt) ? `<span class="badge-new-72h" title="Cargada hace menos de 3 días">✨ NUEVO</span>` : ''}
                 </div>
               </div>
-              <span class="badge-status ${isDisabled ? 'badge-maint' : 'badge-act'}">${isDisabled ? '🔒 Mantenimiento' : 'Activo'}</span>
+              <span class="badge-status ${isDisabled ? 'badge-maint' : 'badge-act'}">${isDisabled ? '🔒 Deshabilitada' : 'Activo'}</span>
             </div>
             <div class="apk-sub-meta">
               <div style="display:flex; align-items:center; gap:6px; min-width:0; flex:1; flex-wrap:wrap;">
@@ -4594,7 +5164,7 @@
                     ✨ IA
                   </button>
                 </div>
-                <textarea id="desc_${domSafeId}" class="admin-desc-textarea" rows="2" placeholder="Escribe la descripción de la app para los clientes...">${escapeHtml(it.aiDescription || '')}</textarea>
+                <textarea id="desc_${domSafeId}" class="admin-desc-textarea" rows="2" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" placeholder="Escribe la descripción de la app para los clientes...">${escapeHtml(it.aiDescription || '')}</textarea>
                 <div class="admin-desc-actions">
                   <span id="desc_status_${domSafeId}" class="admin-desc-status"></span>
                   <button type="button" id="desc_btn_${domSafeId}" class="btn-save-desc" onclick="saveApkDesc('${domSafeId}', '${escapeJs(fileName)}', '${escapeJs(apkId)}')">
@@ -4625,7 +5195,14 @@
           </div>
         `;
         container.appendChild(card);
+        const ta = card.querySelector('.admin-desc-textarea');
+        if (ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
       });
+      if (window.innerWidth >= 901) {
+        const allTas = Array.from(container.querySelectorAll('.admin-desc-textarea'));
+        const maxTaH = allTas.reduce((m, t) => Math.max(m, t.scrollHeight || 0), 40);
+        allTas.forEach(t => { t.style.minHeight = maxTaH + 'px'; });
+      }
       lastRenderedFilteredApks = filtered;
       updateBatchToolbar();
     }
@@ -5356,7 +5933,7 @@
       guestCatalogData = [];
 
       // Restaurar interfaz de administrador
-      document.getElementById('brandBadge').textContent = '● 24/7 NUBE';
+      document.getElementById('brandBadge').textContent = '● Sincronizado con ARIDAMOTEC Cloud CDN (SSOT)';
       document.getElementById('brandBadge').className = 'badge-247';
       document.getElementById('brandSubtitle').textContent = 'Android TV • Códigos Browsy';
 
@@ -5462,7 +6039,14 @@
           </div>
         `;
         container.appendChild(card);
+        const ta = card.querySelector('.admin-desc-textarea');
+        if (ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
       });
+      if (window.innerWidth >= 901) {
+        const allTas = Array.from(container.querySelectorAll('.admin-desc-textarea'));
+        const maxTaH = allTas.reduce((m, t) => Math.max(m, t.scrollHeight || 0), 40);
+        allTas.forEach(t => { t.style.minHeight = maxTaH + 'px'; });
+      }
     }
 
     // ================= FUNCIONES RECUPERACIÓN DE CONTRASEÑA =================
@@ -5637,6 +6221,7 @@
               try { safeStorage.setItem('arida_cache_devices_v1', JSON.stringify(devicesData)); } catch (eDevCache) {}
               updateDeviceStats();
               renderDevices();
+              if (activeTab === 'campaigns' && typeof initCampaignsSection === 'function') initCampaignsSection();
               if (isManual) showToast('Lista de dispositivos actualizada (' + devicesData.length + ')');
             } else {
               if (isManual) showToast(res ? res.error : 'Error al cargar dispositivos', true);
@@ -5778,7 +6363,7 @@
 
       // Ordenamiento dinámico de dispositivos
       const sortSelect = document.getElementById('deviceSortFilter');
-      const sortVal = sortSelect ? sortSelect.value : (currentDeviceSort || 'connection-desc');
+      const sortVal = sortSelect ? sortSelect.value : (currentDeviceSort || 'client-asc');
 
       const parseDateMs = (dStr) => {
         if (!dStr) return 0;
@@ -5890,11 +6475,15 @@
           telemetryBadge = `<div style="font-size:10px; color:#94a3b8; margin-top:2px;">${parts.join(' · ')}</div>`;
         }
 
+        const rawMac = String(d.mac || '');
+        const cleanMac = rawMac.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+        const displayMac = (cleanMac.length === 12) ? (cleanMac.match(/.{1,2}/g) || []).join(':') : rawMac;
+
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td data-label="MAC">
             <div class="mac-badge">
-              <span>${escapeHtml(d.mac)}</span>
+              <span>${escapeHtml(displayMac)}</span>
               <button onclick="copyToClipboard('${escapeJs(d.mac)}', 'MAC copiada')" title="Copiar MAC" style="background:none; border:none; cursor:pointer; font-size:12px; color:var(--accent-cyan); padding:0;">📋</button>
             </div>
           </td>
@@ -6752,20 +7341,15 @@
       const confirmMsg = `¿Confirmas que deseas desinstalar remotamente ${count} aplicación(es) en el TV Box de "${currentDevice.client || currentDevice.mac}"?\n\nLa orden se ejecutará en segundo plano de manera silenciosa.`;
       if (!confirm(confirmMsg)) return;
 
-      showToast(`⚡ Enviando orden remota para desinstalar ${count} app(s)...`);
+      showToast(`⚡ Encolando ${count} desinstalación(es) en orden secuencial estricto...`);
       const appsToUninstall = Array.from(selectedInstalledApps);
-
-      if (appsToUninstall.length === 1) {
-        dispatchRemoteCommand(currentDevice.mac, 'uninstall', '', appsToUninstall[0], '');
-      } else {
-        const batch = appsToUninstall.map(pkg => ({
-          action: 'uninstall',
-          fileName: '',
-          packageName: pkg,
-          downloadUrl: ''
-        }));
-        dispatchRemoteCommand(currentDevice.mac, 'uninstall', '', '', '', batch);
-      }
+      const queueItems = appsToUninstall.map(pkg => ({
+        action: 'uninstall',
+        fileName: '',
+        packageName: pkg,
+        downloadUrl: ''
+      }));
+      enqueueDeviceCommandsSequentially(currentDevice.mac, queueItems, { isCampaign: false });
 
       // Feedback optimista inmediato en la lista de apps del TV Box
       appsToUninstall.forEach(pkg => {
@@ -6775,15 +7359,14 @@
             lbl.style.opacity = '0.55';
             lbl.style.background = 'rgba(239,68,68,0.1)';
             const titleEl = lbl.querySelector('div > div:first-child');
-            if (titleEl && !titleEl.textContent.includes('(Desinstalando...)')) {
-              titleEl.innerHTML += ' <span style="font-size:10px; color:#ef4444; font-weight:700;">(Desinstalando...)</span>';
+            if (titleEl && !titleEl.textContent.includes('(En cola...)')) {
+              titleEl.innerHTML += ' <span style="font-size:10px; color:#ef4444; font-weight:700;">(En cola...)</span>';
             }
           }
         });
       });
 
-      startRemoteSyncMonitor(currentDevice.mac, 'uninstall', appsToUninstall);
-      showToast(`✅ Órdenes de desinstalación despachadas. Sincronizando con TV Box...`);
+      showToast(`✅ Cola secuencial iniciada (1 a la vez, sin cortes por tiempo).`);
       selectedInstalledApps.clear();
       updateInstalledSelectionUI();
     }
@@ -6809,37 +7392,23 @@
         return;
       }
 
-      const confirmMsg = `¿Confirmas la instalación remota de ${count} aplicación(es) (${totalMb.toFixed(1)} MB) en el TV Box de "${currentDevice.client || currentDevice.mac}"?`;
+      const confirmMsg = `¿Confirmas la instalación remota secuencial de ${count} aplicación(es) (${totalMb.toFixed(1)} MB) en el TV Box de "${currentDevice.client || currentDevice.mac}"?`;
       if (!confirm(confirmMsg)) return;
 
-      showToast(`⚡ Enviando orden remota para instalar ${count} app(s)...`);
+      showToast(`⚡ Encolando ${count} instalación(es) en orden secuencial estricto...`);
 
-      const pkgsToInstall = selectedItems.map(item => {
+      const queueItems = selectedItems.map(item => {
         const meta = getCatalogAppMeta(item);
-        return item.packageName || meta.packageName || '';
-      }).filter(Boolean);
+        return {
+          action: 'install',
+          fileName: item.fileName,
+          packageName: item.packageName || meta.packageName || '',
+          downloadUrl: item.directDownloadUrl || item.downloadUrl || ''
+        };
+      });
+      enqueueDeviceCommandsSequentially(currentDevice.mac, queueItems, { isCampaign: false });
 
-      if (selectedItems.length === 1) {
-        const item = selectedItems[0];
-        const dlUrl = item.directDownloadUrl || item.downloadUrl || '';
-        const meta = getCatalogAppMeta(item);
-        const pkg = item.packageName || meta.packageName || '';
-        dispatchRemoteCommand(currentDevice.mac, 'install', item.fileName, pkg, dlUrl);
-      } else {
-        const batch = selectedItems.map(item => {
-          const meta = getCatalogAppMeta(item);
-          return {
-            action: 'install',
-            fileName: item.fileName,
-            packageName: item.packageName || meta.packageName || '',
-            downloadUrl: item.directDownloadUrl || item.downloadUrl || ''
-          };
-        });
-        dispatchRemoteCommand(currentDevice.mac, 'install', '', '', '', batch);
-      }
-
-      startRemoteSyncMonitor(currentDevice.mac, 'install', pkgsToInstall);
-      showToast(`✅ Órdenes de instalación despachadas. Sincronizando con TV Box...`);
+      showToast(`✅ Cola secuencial iniciada (1 a la vez, esperando confirmación real del TV Box).`);
       selectedCatalogApps.clear();
       updateStorageMetrics();
       renderCatalogAppsList(catList);
@@ -6906,6 +7475,166 @@
       if (sp) sp.style.display = 'none';
     }
 
+    window._remoteDeviceQueues = window._remoteDeviceQueues || new Map();
+    let _remoteQueuePollerId = null;
+
+    function parseDeviceAppsList(dev) {
+      if (!dev || !dev.installedApps) return [];
+      try {
+        const arr = typeof dev.installedApps === 'string' ? JSON.parse(dev.installedApps) : dev.installedApps;
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+
+    function updateQueueUiStatus(mac) {
+      const q = window._remoteDeviceQueues.get(mac);
+      const ind = document.getElementById('remoteSyncIndicator');
+      const sp = document.getElementById('remoteSyncSpinner');
+      const txt = document.getElementById('remoteSyncText');
+
+      if (currentDevice && currentDevice.mac === mac && ind && txt) {
+        if (q && q.active) {
+          const cur = q.items[q.index];
+          const label = (cur && (cur.fileName || cur.packageName)) || 'aplicación';
+          const actTxt = cur && cur.action === 'uninstall' ? 'Desinstalando' : 'Instalando';
+          ind.style.display = 'inline-flex';
+          if (sp) sp.style.display = 'inline-block';
+          txt.style.color = '#38bdf8';
+          txt.textContent = `⏳ Cola (${q.index + 1}/${q.items.length}): ${actTxt} ${label}...`;
+        }
+      }
+
+      const campText = document.getElementById('campaignSummaryText');
+      if (campText) {
+        const activeCampaignQueues = Array.from(window._remoteDeviceQueues.values()).filter(x => x.active && x.isCampaign);
+        if (activeCampaignQueues.length > 0) {
+          const totalOps = activeCampaignQueues.reduce((s, x) => s + x.items.length, 0);
+          const doneOps = activeCampaignQueues.reduce((s, x) => s + x.index, 0);
+          campText.textContent = `⏳ Campaña secuencial en curso: ${activeCampaignQueues.length} TV Box(es) activos — ${doneOps}/${totalOps} operaciones confirmadas (sin corte por tiempo).`;
+        }
+      }
+    }
+
+    function enqueueDeviceCommandsSequentially(mac, items, opts) {
+      if (!mac || !Array.isArray(items) || items.length === 0) return;
+      const existing = window._remoteDeviceQueues.get(mac);
+      if (existing && existing.active) {
+        existing.items.push(...items);
+        if (opts && opts.isCampaign) existing.isCampaign = true;
+        updateQueueUiStatus(mac);
+        ensureRemoteQueuePoller();
+        return;
+      }
+
+      const dev = (devicesData || []).find(d => d.mac === mac);
+      const baseline = JSON.stringify(parseDeviceAppsList(dev));
+      const q = {
+        mac: mac,
+        items: items.slice(),
+        index: 0,
+        active: true,
+        baselineAppsJson: baseline,
+        isCampaign: !!(opts && opts.isCampaign)
+      };
+      window._remoteDeviceQueues.set(mac, q);
+
+      const first = q.items[0];
+      dispatchRemoteCommand(mac, first.action, first.fileName, first.packageName, first.downloadUrl);
+      updateQueueUiStatus(mac);
+      ensureRemoteQueuePoller();
+    }
+
+    function ensureRemoteQueuePoller() {
+      if (_remoteQueuePollerId) return;
+      _remoteQueuePollerId = setInterval(() => {
+        const activeQueues = Array.from(window._remoteDeviceQueues.values()).filter(q => q.active);
+        if (activeQueues.length === 0) {
+          clearInterval(_remoteQueuePollerId);
+          _remoteQueuePollerId = null;
+          return;
+        }
+        if (typeof GAS_URL === 'undefined' || !GAS_URL) return;
+
+        fetch(GAS_URL + '?action=macList&pwd=' + encodeURIComponent(savedPwd || '') + '&_t=' + Date.now())
+          .then(r => r.json())
+          .then(res => {
+            if (!res || !res.success || !Array.isArray(res.devices)) return;
+            devicesData = res.devices;
+            updateDeviceStats();
+            renderDevices();
+
+            activeQueues.forEach(q => {
+              if (!q.active) return;
+              const fresh = devicesData.find(d => d.mac === q.mac);
+              if (!fresh) return;
+              const freshApps = parseDeviceAppsList(fresh);
+              const freshJson = JSON.stringify(freshApps);
+              const cur = q.items[q.index];
+              if (!cur) return;
+
+              let confirmed = false;
+              const pkg = (cur.packageName || '').trim();
+              if (cur.action === 'uninstall') {
+                if (pkg) {
+                  confirmed = !freshApps.some(a => (typeof a === 'string' ? a === pkg : (a.pkg === pkg || a.packageName === pkg)));
+                } else {
+                  confirmed = (freshJson !== q.baselineAppsJson);
+                }
+              } else {
+                if (pkg) {
+                  confirmed = freshApps.some(a => (typeof a === 'string' ? a === pkg : (a.pkg === pkg || a.packageName === pkg)));
+                } else {
+                  confirmed = (freshJson !== q.baselineAppsJson);
+                }
+              }
+
+              if (!confirmed) return;
+
+              q.baselineAppsJson = freshJson;
+              q.index++;
+
+              if (currentDevice && currentDevice.mac === q.mac) {
+                currentDevice = fresh;
+                currentDeviceApps = freshApps;
+                renderDeviceAppsList(currentDeviceApps);
+                filterCatalogApps();
+                updateStorageMetrics();
+              }
+
+              if (q.index < q.items.length) {
+                const next = q.items[q.index];
+                dispatchRemoteCommand(q.mac, next.action, next.fileName, next.packageName, next.downloadUrl);
+                updateQueueUiStatus(q.mac);
+              } else {
+                q.active = false;
+                window._remoteDeviceQueues.delete(q.mac);
+                if (currentDevice && currentDevice.mac === q.mac) {
+                  const ind = document.getElementById('remoteSyncIndicator');
+                  const sp = document.getElementById('remoteSyncSpinner');
+                  const txt = document.getElementById('remoteSyncText');
+                  if (sp) sp.style.display = 'none';
+                  if (txt) {
+                    txt.style.color = '#4ade80';
+                    txt.textContent = `✅ Cola completada (${q.items.length}/${q.items.length} órdenes confirmadas).`;
+                  }
+                  if (ind) setTimeout(() => { if (!window._remoteDeviceQueues.has(q.mac)) ind.style.display = 'none'; }, 5000);
+                }
+                const remainingCamp = Array.from(window._remoteDeviceQueues.values()).filter(x => x.active && x.isCampaign);
+                if (q.isCampaign && remainingCamp.length === 0) {
+                  const campText = document.getElementById('campaignSummaryText');
+                  if (campText) campText.textContent = '✅ Campaña masiva secuencial completada y confirmada en todos los TV Boxes.';
+                  showToast('✅ Campaña masiva secuencial completada en toda la selección.');
+                } else {
+                  updateQueueUiStatus(q.mac);
+                  if (!q.isCampaign) showToast(`✅ Cola completada en ${fresh.client || q.mac}.`);
+                }
+              }
+            });
+          })
+          .catch(() => {});
+      }, 4000);
+    }
+
     function startRemoteSyncMonitor(mac, action, targetPkgs) {
       stopRemoteSyncMonitor();
       const ind = document.getElementById('remoteSyncIndicator');
@@ -6922,17 +7651,6 @@
 
       const startTime = Date.now();
       const expectedList = (Array.isArray(targetPkgs) ? targetPkgs : [targetPkgs]).filter(Boolean);
-
-      remoteSyncTimeoutTimer = setTimeout(() => {
-        stopRemoteSyncMonitor();
-        if (txt) {
-          txt.style.color = '#94a3b8';
-          txt.textContent = 'ℹ️ Orden enviada. El TV Box actualizará los datos en su próximo reporte.';
-        }
-        setTimeout(() => {
-          if (ind && !remoteSyncTimer) ind.style.display = 'none';
-        }, 5000);
-      }, 45000);
 
       remoteSyncTimer = setInterval(() => {
         if (!currentDevice || currentDevice.mac !== mac) {
@@ -7276,6 +7994,9 @@
       let html = '';
       filtered.forEach(d => {
         const isChecked = selectedCampaignDevices.has(d.mac);
+        const rawMac = String(d.mac || '');
+        const cleanMac = rawMac.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+        const dispMac = (cleanMac.length === 12) ? (cleanMac.match(/.{1,2}/g) || []).join(':') : rawMac;
         html += `
           <label style="display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; cursor:pointer; font-size:12px; background:${isChecked ? 'rgba(56,189,248,0.12)' : 'rgba(255,255,255,0.02)'}; border:1px solid ${isChecked ? 'rgba(56,189,248,0.3)' : 'rgba(255,255,255,0.06)'}; margin-bottom:3px;">
             <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCampaignDevice('${d.mac}', this.checked)" style="width:16px; height:16px; accent-color:#00e5ff; cursor:pointer;">
@@ -7284,7 +8005,7 @@
                 <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(d.client || 'Sin Cliente')}</span>
                 <span style="font-size:10px; color:#38bdf8; font-weight:normal; margin-left:6px;">${escapeHtml(d.model || 'TV Box')}</span>
               </div>
-              <div style="font-size:10.5px; color:#94a3b8; font-family:monospace;">${d.mac}</div>
+              <div style="font-size:10.5px; color:#94a3b8; font-family:monospace;">${escapeHtml(dispMac)}</div>
             </div>
           </label>
         `;
@@ -7327,6 +8048,26 @@
     }
 
     function openMassCampaignModal() {
+      setTab('campaigns');
+    }
+    function closeMassCampaignModal() {
+      setTab('devices');
+    }
+    function initCampaignsSection() {
+      const devs = (typeof devicesData !== 'undefined' && Array.isArray(devicesData)) ? devicesData : (Array.isArray(deviceList) ? deviceList : []);
+      const activeDevs = devs.filter(d => (d.status || '').toUpperCase() === 'ACTIVO');
+      const elAct = document.getElementById('campStatActive');
+      if (elAct) elAct.textContent = activeDevs.length;
+      const elApps = document.getElementById('campStatFleetApps');
+      const fleetApps = getFleetInstalledApps();
+      if (elApps) elApps.textContent = fleetApps.length;
+      try {
+        const hist = JSON.parse(localStorage.getItem('arida_campaign_history') || '[]');
+        const elExec = document.getElementById('campStatExecuted');
+        const elLast = document.getElementById('campStatLast');
+        if (elExec) elExec.textContent = hist.length;
+        if (elLast) elLast.textContent = hist.length ? (hist[0].date || 'Reciente') : 'Sin registros';
+      } catch (e) {}
       const modal = document.getElementById('massCampaignModal');
       if (!modal) return;
 
@@ -7335,13 +8076,6 @@
         <option value="ALL">🌐 Toda la Flota (Todos los dispositivos ACTIVOS)</option>
         <option value="CUSTOM">🎯 Selección Manual de Equipos (Elegir del listado)</option>
       `;
-      const devs = (typeof devicesData !== 'undefined' && Array.isArray(devicesData)) ? devicesData : (Array.isArray(deviceList) ? deviceList : []);
-      devs.filter(d => (d.status || '').toUpperCase() === 'ACTIVO').forEach(d => {
-        const opt = document.createElement('option');
-        opt.value = d.mac;
-        opt.textContent = `📱 ${d.client || 'Sin Cliente'} (${d.mac}) - ${d.model || 'TV Box'}`;
-        targetSel.appendChild(opt);
-      });
 
       selectedCampaignDevices.clear();
       const customDevContainer = document.getElementById('campaignCustomDevicesContainer');
@@ -7633,7 +8367,7 @@
         return;
       }
 
-      const confirmMsg = `¿Confirmas el lanzamiento de ${batchCommands.length} operaciones masivas para ${targetLabel}?`;
+      const confirmMsg = `¿Confirmas el lanzamiento secuencial de ${batchCommands.length} operación(es) para ${targetLabel}?\n\nCada TV Box ejecutará 1 orden a la vez y no recibirá la siguiente hasta confirmar que la anterior terminó.`;
       if (!confirm(confirmMsg)) {
         return;
       }
@@ -7641,17 +8375,35 @@
       const btn = document.getElementById('btnSubmitCampaign');
       if (btn) { btn.disabled = true; btn.textContent = 'Encolando...'; }
 
+      const devs = (typeof devicesData !== 'undefined' && Array.isArray(devicesData)) ? devicesData : (Array.isArray(deviceList) ? deviceList : []);
+      let targetMacs = [];
       if (target === 'CUSTOM') {
-        selectedCampaignDevices.forEach(mac => {
-          dispatchRemoteCommand(mac, batchCommands[0].action, batchCommands[0].fileName, batchCommands[0].packageName, batchCommands[0].downloadUrl, batchCommands);
-        });
-        showToast(`🚀 Campaña de ${batchCommands.length} operaciones despachada a ${selectedCampaignDevices.size} equipos seleccionados.`, 'success');
+        targetMacs = Array.from(selectedCampaignDevices);
+      } else if (target === 'ALL') {
+        targetMacs = devs.filter(d => (d.status || '').toUpperCase() === 'ACTIVO').map(d => d.mac).filter(Boolean);
       } else {
-        dispatchRemoteCommand(target, batchCommands[0].action, batchCommands[0].fileName, batchCommands[0].packageName, batchCommands[0].downloadUrl, batchCommands);
-        showToast(`🚀 Campaña de ${batchCommands.length} operaciones encolada para ${target === 'ALL' ? 'toda la flota' : target}.`, 'success');
+        targetMacs = [target];
       }
 
-      closeMassCampaignModal();
+      targetMacs.forEach(mac => {
+        enqueueDeviceCommandsSequentially(mac, batchCommands.slice(), { isCampaign: true });
+      });
+
+      try {
+        const hist = JSON.parse(localStorage.getItem('arida_campaign_history') || '[]');
+        hist.unshift({
+          date: new Date().toLocaleString('es-CO', { hour12: true }),
+          ops: batchCommands.length,
+          targets: targetMacs.length
+        });
+        localStorage.setItem('arida_campaign_history', JSON.stringify(hist.slice(0, 30)));
+        const elExec = document.getElementById('campStatExecuted');
+        const elLast = document.getElementById('campStatLast');
+        if (elExec) elExec.textContent = hist.length;
+        if (elLast) elLast.textContent = hist[0].date;
+      } catch (eHist) {}
+
+      showToast(`🚀 Campaña secuencial iniciada: ${batchCommands.length} orden(es) en cola por equipo para ${targetMacs.length} TV Box(es).`, 'success');
       if (btn) { btn.disabled = false; btn.innerHTML = '<span>🚀</span> <span id="btnSubmitCampaignText">Ejecutar Campaña Masiva</span>'; }
     }
 
