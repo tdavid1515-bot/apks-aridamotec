@@ -2665,21 +2665,175 @@
       #campaignsSection {
         padding: 6px 10px 24px !important;
       }
-      #campaignsSection > .devices-stats-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 6px !important;
-        margin-bottom: 8px !important;
+      .device-stats-grid,
+      #campaignsSection > .devices-stats-grid,
+      #devicesSection .device-toolbar-left,
+      #devicesSection .device-toolbar-right,
+      #campaignsSection .campaign-op-cards,
+      .batch-toolbar {
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
       }
+      .device-stats-grid::-webkit-scrollbar,
+      #campaignsSection > .devices-stats-grid::-webkit-scrollbar,
+      #devicesSection .device-toolbar-left::-webkit-scrollbar,
+      #devicesSection .device-toolbar-right::-webkit-scrollbar,
+      #campaignsSection .campaign-op-cards::-webkit-scrollbar,
+      .batch-toolbar::-webkit-scrollbar {
+        display: none !important;
+      }
+      .hide-on-mobile {
+        display: none !important;
+      }
+      main,
+      #campaignsSection,
+      .sticky-header-container .header-top,
+      .sticky-header-container .controls-nav,
+      .sticky-header-container .categories-bar,
+      .sticky-header-container .catalog-status-batch-row {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+      .device-stats-grid,
+      #campaignsSection > .devices-stats-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        gap: 4px !important;
+        margin-bottom: 8px !important;
+        padding-bottom: 0 !important;
+        overflow: visible !important;
+      }
+      .device-stats-grid .device-stat-card,
       #campaignsSection > .devices-stats-grid .device-stat-card {
-        padding: 8px 10px !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 4px !important;
+        padding: 5px 5px !important;
+        min-height: 0 !important;
+        white-space: nowrap !important;
+      }
+      .device-stats-grid .device-stat-title,
+      #campaignsSection > .devices-stats-grid .device-stat-title {
+        margin: 0 !important;
+        font-size: 9px !important;
+      }
+      .device-stats-grid .device-stat-value,
+      #campaignsSection > .devices-stats-grid .device-stat-value {
+        margin: 0 !important;
+        font-size: 11px !important;
+        line-height: 1 !important;
+      }
+      #campaignsSection #campStatLast {
+        font-size: 9.5px !important;
+        max-width: 44px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #devicesSection .device-toolbar {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+      }
+      #devicesSection .device-toolbar-left {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+        width: 100% !important;
+        overflow: visible !important;
+      }
+      #devicesSection .device-search-wrapper {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+      #devicesSection .device-search-input {
+        font-size: 11.5px !important;
+      }
+      #devicesSection .device-filter-select {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        font-size: 11px !important;
+        padding: 7px 22px 7px 8px !important;
+      }
+      #devicesSection .device-toolbar-right {
+        display: grid !important;
+        grid-template-columns: 1.25fr 1fr !important;
+        gap: 6px !important;
+        width: 100% !important;
+        overflow: visible !important;
+      }
+      #devicesSection .device-toolbar-right .btn-dev-action {
+        grid-column: auto !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        white-space: nowrap !important;
+        font-size: 11px !important;
+        padding: 8px 6px !important;
+        justify-content: center !important;
+      }
+      #campaignsSection .campaign-custom-row {
+        padding: 6px 8px !important;
+        gap: 6px !important;
+      }
+      #campaignsSection #campaignCustomPackageInput {
+        min-width: 0 !important;
+        width: 0 !important;
+        flex: 1 1 0 !important;
+        min-height: 32px !important;
+        height: 32px !important;
+        padding: 4px 8px !important;
+        font-size: 11px !important;
+      }
+      #campaignsSection .campaign-custom-row button {
+        flex: 0 0 auto !important;
+        min-height: 32px !important;
+        height: 32px !important;
+        padding: 4px 10px !important;
+        font-size: 11px !important;
+        white-space: nowrap !important;
+      }
+      #campaignsSection {
+        padding: 6px 6px 24px !important;
+      }
+      #campaignsSection .campaign-modal-body {
+        padding: 10px 8px !important;
+      }
+      #campaignsSection #campaignTargetSelect {
+        font-size: 11px !important;
+        padding: 7px 24px 7px 8px !important;
       }
       #campaignsSection .campaign-op-cards {
         display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 6px !important;
+        grid-template-columns: auto auto auto !important;
+        gap: 4px !important;
+        overflow: visible !important;
       }
       #campaignsSection .campaign-op-card {
-        padding: 8px 4px !important;
+        flex: none !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 3px !important;
+        padding: 7px 6px !important;
+        min-height: 0 !important;
+        min-width: 0 !important;
+        white-space: nowrap !important;
+      }
+      #campaignsSection .campaign-op-card span:first-child {
+        font-size: 12px !important;
+      }
+      #campaignsSection .campaign-op-card span:nth-child(2) {
+        margin-top: 0 !important;
+        font-size: 10px !important;
       }
       #campaignsSection .campaign-op-card span:last-child {
         display: none !important;
@@ -2692,21 +2846,36 @@
       }
       #campaignsSection .campaign-footer-btns {
         display: grid !important;
-        grid-template-columns: 1fr 1.6fr !important;
-        gap: 8px !important;
+        grid-template-columns: auto 1fr !important;
+        gap: 6px !important;
         width: 100% !important;
+      }
+      #campaignsSection .campaign-footer-btns button {
+        min-height: 36px !important;
+        padding: 7px 10px !important;
+        font-size: 11.5px !important;
+        white-space: nowrap !important;
       }
       .batch-toolbar {
-        flex-direction: column !important;
-        align-items: stretch !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        align-items: center !important;
         gap: 6px !important;
-        padding: 2px 12px 8px !important;
+        padding: 2px 0 6px !important;
+        width: 100% !important;
       }
       .batch-toolbar-left, .batch-toolbar-right {
-        width: 100% !important;
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 6px !important;
+        display: contents !important;
+      }
+      .batch-toolbar .btn-batch {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        white-space: nowrap !important;
+        padding: 6px 10px !important;
+        font-size: 11px !important;
       }
       .batch-toolbar-right.hidden-empty {
         display: none !important;
@@ -3512,19 +3681,19 @@
       <div class="module-sticky-bar">
       <div class="device-stats-grid">
         <div class="device-stat-card">
-          <div class="device-stat-title">🖥️ Total Dispositivos</div>
+          <div class="device-stat-title">🖥️ Total<span class="hide-on-mobile"> Dispositivos</span></div>
           <div class="device-stat-value" id="statDevTotal">0</div>
         </div>
         <div class="device-stat-card">
-          <div class="device-stat-title">✅ Activos (Autorizados)</div>
+          <div class="device-stat-title">✅ Activos<span class="hide-on-mobile"> (Autorizados)</span></div>
           <div class="device-stat-value text-green" id="statDevActive">0</div>
         </div>
         <div class="device-stat-card">
-          <div class="device-stat-title">⏳ Pendientes de Activar</div>
+          <div class="device-stat-title">⏳ Pend.<span class="hide-on-mobile">ientes de Activar</span></div>
           <div class="device-stat-value text-amber" id="statDevPending">0</div>
         </div>
         <div class="device-stat-card">
-          <div class="device-stat-title">🚫 Bloqueados / Inactivos</div>
+          <div class="device-stat-title">🚫 Bloq.<span class="hide-on-mobile">ueados / Inactivos</span></div>
           <div class="device-stat-value text-red" id="statDevBlocked">0</div>
         </div>
       </div>
@@ -3637,20 +3806,20 @@
     <!-- Indicadores de Campañas (una sola fila compacta) -->
     <div class="devices-stats-grid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-bottom:10px;">
       <div class="device-stat-card" style="padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <span class="device-stat-title" style="margin:0; font-size:11px;">🚀 Flota Activa</span>
+        <span class="device-stat-title" style="margin:0; font-size:11px;">🚀 Flota<span class="hide-on-mobile"> Activa</span></span>
         <span class="device-stat-value" id="campStatActive" style="color:#00e5ff; font-size:16px; margin:0;">0</span>
       </div>
       <div class="device-stat-card" style="padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <span class="device-stat-title" style="margin:0; font-size:11px;">📦 Apps en Flota</span>
+        <span class="device-stat-title" style="margin:0; font-size:11px;">📦 Apps<span class="hide-on-mobile"> en Flota</span></span>
         <span class="device-stat-value" id="campStatFleetApps" style="color:#fb923c; font-size:16px; margin:0;">0</span>
       </div>
       <div class="device-stat-card" style="padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <span class="device-stat-title" style="margin:0; font-size:11px;">📜 Ejecutadas</span>
+        <span class="device-stat-title" style="margin:0; font-size:11px;">📜 Envíos<span class="hide-on-mobile"> (Ejecutadas)</span></span>
         <span class="device-stat-value" id="campStatExecuted" style="color:#10b981; font-size:16px; margin:0;">0</span>
       </div>
       <div class="device-stat-card" style="padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
         <span class="device-stat-title" style="margin:0; font-size:11px;">🕒 Última</span>
-        <span class="device-stat-value" id="campStatLast" style="font-size:12px; color:#cbd5e1; margin:0;">Sin registros</span>
+        <span class="device-stat-value" id="campStatLast" style="font-size:12px; color:#cbd5e1; margin:0;">--</span>
       </div>
     </div>
 
@@ -8066,7 +8235,7 @@
         const elExec = document.getElementById('campStatExecuted');
         const elLast = document.getElementById('campStatLast');
         if (elExec) elExec.textContent = hist.length;
-        if (elLast) elLast.textContent = hist.length ? (hist[0].date || 'Reciente') : 'Sin registros';
+        if (elLast) elLast.textContent = hist.length ? (hist[0].date || 'Reciente') : '--';
       } catch (e) {}
       const modal = document.getElementById('massCampaignModal');
       if (!modal) return;
