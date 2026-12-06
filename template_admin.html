@@ -2724,17 +2724,22 @@
         display: inline !important;
       }
       .device-stat-card-active {
-        flex-wrap: wrap !important;
-        row-gap: 1px !important;
+        flex-wrap: nowrap !important;
         overflow: hidden !important;
       }
       .device-sub-traffic {
-        flex-basis: 100% !important;
-        text-align: center !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 3px !important;
+        flex-basis: auto !important;
         font-size: 8.5px !important;
-        line-height: 1.1 !important;
-        margin-top: 1px !important;
+        line-height: 1 !important;
+        margin-top: 0 !important;
         white-space: nowrap !important;
+      }
+      .sub-dot-mob {
+        width: 5px !important;
+        height: 5px !important;
       }
       main,
       #campaignsSection,
@@ -6798,7 +6803,7 @@
       if (elPen) elPen.textContent = pending;
       if (elBlo) elBlo.textContent = blocked;
       if (elSubT) {
-        elSubT.innerHTML = `<span style="color:#4ade80;">🟢${subGreen}</span> <span style="color:#fbbf24;">🟡${subYellow}</span> <span style="color:#f87171;">🔴${subRed}</span>`;
+        elSubT.innerHTML = `<span style="display:inline-flex;align-items:center;gap:2px;color:#4ade80;"><span class="sub-dot-mob" style="width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;"></span>${subGreen}</span><span style="display:inline-flex;align-items:center;gap:2px;color:#fbbf24;margin-left:3px;"><span class="sub-dot-mob" style="width:7px;height:7px;border-radius:50%;background:#fbbf24;display:inline-block;"></span>${subYellow}</span><span style="display:inline-flex;align-items:center;gap:2px;color:#f87171;margin-left:3px;"><span class="sub-dot-mob" style="width:7px;height:7px;border-radius:50%;background:#f87171;display:inline-block;"></span>${subRed}</span>`;
       }
       if (countDev) countDev.textContent = total;
     }
