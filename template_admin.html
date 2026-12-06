@@ -696,6 +696,9 @@
       gap: 12px;
       margin-bottom: 18px;
     }
+    .show-on-mobile-inline {
+      display: none;
+    }
     .device-stat-card {
       background: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -2181,7 +2184,10 @@
         gap: 8px;
         margin-bottom: 10px;
       }
-      .device-stat-card {
+      .show-on-mobile-inline {
+      display: none;
+    }
+    .device-stat-card {
         padding: 8px 10px;
         display: flex;
         align-items: center;
@@ -2713,6 +2719,22 @@
       }
       .hide-on-mobile {
         display: none !important;
+      }
+      .show-on-mobile-inline {
+        display: inline !important;
+      }
+      .device-stat-card-active {
+        flex-wrap: wrap !important;
+        row-gap: 1px !important;
+        overflow: hidden !important;
+      }
+      .device-sub-traffic {
+        flex-basis: 100% !important;
+        text-align: center !important;
+        font-size: 8.5px !important;
+        line-height: 1.1 !important;
+        margin-top: 1px !important;
+        white-space: nowrap !important;
       }
       main,
       #campaignsSection,
@@ -3750,10 +3772,10 @@
           <div class="device-stat-title">🖥️ Total<span class="hide-on-mobile"> Dispositivos</span></div>
           <div class="device-stat-value" id="statDevTotal">0</div>
         </div>
-        <div class="device-stat-card">
-          <div class="device-stat-title">✅ Activos<span class="hide-on-mobile"> (Autorizados)</span></div>
+        <div class="device-stat-card device-stat-card-active">
+          <div class="device-stat-title">✅ <span class="hide-on-mobile">Activos (Autorizados)</span><span class="show-on-mobile-inline">ACT</span></div>
           <div class="device-stat-value text-green" id="statDevActive">0</div>
-          <div id="statDevSubTraffic" style="font-size:10px; font-weight:700; margin-top:2px; letter-spacing:0.3px;"></div>
+          <div id="statDevSubTraffic" class="device-sub-traffic" style="font-size:10px; font-weight:700; margin-top:2px; letter-spacing:0.2px;"></div>
         </div>
         <div class="device-stat-card">
           <div class="device-stat-title">⏳ Pend.<span class="hide-on-mobile">ientes de Activar</span></div>
@@ -6776,7 +6798,7 @@
       if (elPen) elPen.textContent = pending;
       if (elBlo) elBlo.textContent = blocked;
       if (elSubT) {
-        elSubT.innerHTML = `<span style="color:#4ade80;">🟢${subGreen}</span> · <span style="color:#fbbf24;">🟡${subYellow}</span> · <span style="color:#f87171;">🔴${subRed}</span>`;
+        elSubT.innerHTML = `<span style="color:#4ade80;">🟢${subGreen}</span> <span style="color:#fbbf24;">🟡${subYellow}</span> <span style="color:#f87171;">🔴${subRed}</span>`;
       }
       if (countDev) countDev.textContent = total;
     }
