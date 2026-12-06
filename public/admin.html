@@ -181,7 +181,7 @@
 
       <div id="adminHeaderBtns" class="header-btns">
         <button onclick="downloadLatestTvApp()" id="btnDownloadTvApp" class="btn-header" style="border-color:rgba(0,229,255,0.45); background:rgba(0,229,255,0.12); color:#00e5ff;" title="Descargar última versión oficial de ARIDAMOTEC TV APK (para ADB / TV Box)">
-          📺 App TV <span id="headerTvAppVer">v1.5.6</span> ⬇️
+          📺 App TV <span id="headerTvAppVer">v1.5.5</span> ⬇️
         </button>
         <button onclick="triggerSync()" id="syncBtn" class="btn-header" title="Sincronizar con Repositorio GitHub">
           <span id="syncIconText">🔄</span> Sincronizar
@@ -279,6 +279,7 @@
         <div class="device-stat-card">
           <div class="device-stat-title">✅ Activos<span class="hide-on-mobile"> (Autorizados)</span></div>
           <div class="device-stat-value text-green" id="statDevActive">0</div>
+          <div id="statDevSubTraffic" style="font-size:10px; font-weight:700; margin-top:2px; letter-spacing:0.3px;"></div>
         </div>
         <div class="device-stat-card">
           <div class="device-stat-title">⏳ Pend.<span class="hide-on-mobile">ientes de Activar</span></div>
@@ -2312,7 +2313,7 @@
 
     let latestTvAppInfo = {
       version: '1.5.1',
-      downloadUrl: 'https://aridamotec-edge.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_1.5.6.apk'
+      downloadUrl: 'https://aridamotec-cdn.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_1.5.5.apk'
     };
 
     function refreshLatestTvAppInfo() {
@@ -2345,7 +2346,7 @@
         .catch(() => {})
         .finally(() => {
           if (btn) btn.disabled = false;
-          const url = latestTvAppInfo.downloadUrl || 'https://aridamotec-edge.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_1.5.6.apk';
+          const url = latestTvAppInfo.downloadUrl || 'https://aridamotec-cdn.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_1.5.5.apk';
           showToast('⬇️ Descargando ARIDAMOTEC TV v' + latestTvAppInfo.version + '...');
           const a = document.createElement('a');
           a.href = url;
@@ -3241,21 +3242,40 @@
     function updateDeviceStats() {
       const total = devicesData.length;
       let active = 0, pending = 0, blocked = 0;
+      let subGreen = 0, subYellow = 0, subRed = 0;
       devicesData.forEach(d => {
         const s = (d.status || '').toUpperCase();
-        if (s === 'ACTIVO' || s === 'ACTIVE') active++;
-        else if (s === 'PENDIENTE') pending++;
-        else blocked++;
+        if (s === 'ACTIVO' || s === 'ACTIVE') {
+          active++;
+          if (d.expiresAt) {
+            const expTs = new Date(String(d.expiresAt).replace(' ', 'T') + (String(d.expiresAt).length <= 10 ? 'T23:59:59' : '')).getTime();
+            const diffDays = isNaN(expTs) ? null : Math.ceil((expTs - Date.now()) / 86400000);
+            if (diffDays !== null && diffDays <= 7) subRed++;
+            else if (diffDays !== null && diffDays <= 30) subYellow++;
+            else subGreen++;
+          } else {
+            subGreen++;
+          }
+        } else if (s === 'PENDIENTE') {
+          pending++;
+        } else {
+          if (s === 'EXPIRADO') subRed++;
+          blocked++;
+        }
       });
       const elTot = document.getElementById('statDevTotal');
       const elAct = document.getElementById('statDevActive');
       const elPen = document.getElementById('statDevPending');
       const elBlo = document.getElementById('statDevBlocked');
+      const elSubT = document.getElementById('statDevSubTraffic');
       const countDev = document.getElementById('countDevices');
       if (elTot) elTot.textContent = total;
       if (elAct) elAct.textContent = active;
       if (elPen) elPen.textContent = pending;
       if (elBlo) elBlo.textContent = blocked;
+      if (elSubT) {
+        elSubT.innerHTML = `<span style="color:#4ade80;">🟢${subGreen}</span> · <span style="color:#fbbf24;">🟡${subYellow}</span> · <span style="color:#f87171;">🔴${subRed}</span>`;
+      }
       if (countDev) countDev.textContent = total;
     }
 
@@ -3420,25 +3440,39 @@
 
         let statusBadge = '';
         const isExp = (s === 'EXPIRADO');
-        let subInfoHtml = '';
+        let subTrafficPill = '';
         if (d.expiresAt) {
+          const expStr = String(d.expiresAt).slice(0, 10);
           const expTs = new Date(String(d.expiresAt).replace(' ', 'T') + (String(d.expiresAt).length <= 10 ? 'T23:59:59' : '')).getTime();
           const diffDays = isNaN(expTs) ? null : Math.ceil((expTs - Date.now()) / 86400000);
-          if (diffDays !== null && diffDays <= 0) {
-            subInfoHtml = `<div style="font-size:10px; color:#f87171; font-weight:700; margin-top:2px;">⌛ Venció: ${escapeHtml(String(d.expiresAt).slice(0,10))}</div>`;
-          } else if (diffDays !== null) {
-            const subColor = diffDays <= 15 ? '#fbbf24' : '#38bdf8';
-            subInfoHtml = `<div style="font-size:10px; color:${subColor}; font-weight:700; margin-top:2px;">🗓️ Vence en ${diffDays}d (${escapeHtml(String(d.expiresAt).slice(0,10))})</div>`;
+          let totalPlanTxt = '';
+          if (d.registerDate) {
+            const regTs = new Date(String(d.registerDate).replace(' ', 'T')).getTime();
+            if (!isNaN(regTs) && !isNaN(expTs) && expTs > regTs) {
+              const totalD = Math.round((expTs - regTs) / 86400000);
+              if (totalD > 0) totalPlanTxt = `Plan ${totalD}d · `;
+            }
           }
+          if (diffDays !== null && diffDays <= 0) {
+            subTrafficPill = `<div style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(239,68,68,0.18);color:#f87171;border:1px solid rgba(239,68,68,0.4);">🔴 Vencido (${escapeHtml(expStr)})</div>`;
+          } else if (diffDays !== null && diffDays <= 7) {
+            subTrafficPill = `<div style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(239,68,68,0.18);color:#f87171;border:1px solid rgba(239,68,68,0.4);">🔴 ${totalPlanTxt}Faltan ${diffDays}d (${escapeHtml(expStr)})</div>`;
+          } else if (diffDays !== null && diffDays <= 30) {
+            subTrafficPill = `<div style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(245,158,11,0.18);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);">🟡 ${totalPlanTxt}Faltan ${diffDays}d (${escapeHtml(expStr)})</div>`;
+          } else if (diffDays !== null) {
+            subTrafficPill = `<div style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(34,197,94,0.14);color:#4ade80;border:1px solid rgba(34,197,94,0.35);">🟢 ${totalPlanTxt}Faltan ${diffDays}d (${escapeHtml(expStr)})</div>`;
+          }
+        } else if (isAct) {
+          subTrafficPill = `<div style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(34,197,94,0.12);color:#4ade80;border:1px solid rgba(34,197,94,0.3);">🟢 Sin vencimiento (∞)</div>`;
         }
         if (isAct) {
-          statusBadge = '<span class="status-badge-active">✅ ACTIVO</span>' + subInfoHtml;
+          statusBadge = '<span class="status-badge-active">✅ ACTIVO</span>';
         } else if (isPen) {
-          statusBadge = '<span class="status-badge-pending">⏳ PENDIENTE</span>' + subInfoHtml;
+          statusBadge = '<span class="status-badge-pending">⏳ PENDIENTE</span>';
         } else if (isExp) {
-          statusBadge = '<span class="status-badge-blocked" style="background:rgba(245,158,11,0.2);color:#fbbf24;border-color:rgba(245,158,11,0.45);">⌛ EXPIRADO</span>' + subInfoHtml;
+          statusBadge = '<span class="status-badge-blocked" style="background:rgba(245,158,11,0.2);color:#fbbf24;border-color:rgba(245,158,11,0.45);">⌛ EXPIRADO</span>';
         } else {
-          statusBadge = '<span class="status-badge-blocked">🚫 BLOQUEADO</span>' + subInfoHtml;
+          statusBadge = '<span class="status-badge-blocked">🚫 BLOQUEADO</span>';
         }
 
         let appsCount = 0;
@@ -3486,7 +3520,10 @@
           </td>
           <td data-label="Estado">${statusBadge}</td>
           <td data-label="Último Acceso"><span style="font-size:11px; color:#94a3b8;">${escapeHtml(d.lastCheck || d.registerDate || '--')}</span></td>
-          <td data-label="Notas"><span style="font-size:11px; color:#94a3b8;">${escapeHtml(d.notes || '--')}</span></td>
+          <td data-label="Notas">
+            ${subTrafficPill}
+            ${(d.notes && String(d.notes).trim() && String(d.notes).trim() !== '--') ? `<div style="font-size:11px; color:#94a3b8; margin-top:3px;">${escapeHtml(d.notes)}</div>` : (!subTrafficPill ? '<span style="font-size:11px; color:#94a3b8;">--</span>' : '')}
+          </td>
           <td data-label="Acciones">
             <div class="dev-actions-cluster">
               <button class="dev-act-apps" onclick="openDeviceAppsModal('${escapeJs(d.mac)}')" title="Ver aplicaciones instaladas y catálogo">
