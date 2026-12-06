@@ -83,25 +83,6 @@
       "author": "Oficial"
     },
     {
-      "id": "841788919",
-      "cleanName": "BIXPLUS 1 59",
-      "fileName": "BIXPLUS_1.59.apk",
-      "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/bixplus_1_59.png",
-      "browsyCode": "3050",
-      "shortUrl": "https://browsy.app/3050",
-      "browsyShortUrl": "https://browsy.app/3050",
-      "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/BIXPLUS_1.59.apk",
-      "directDownloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/BIXPLUS_1.59.apk",
-      "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/BIXPLUS_1.59.apk",
-      "size": 81606227,
-      "sizeFormatted": "77.8 MB",
-      "status": "active",
-      "createdAt": "2026-12-06T17:03:31Z",
-      "aiDescription": "Aplicación podrás ver tus películas y series favoritas sin perderte nada se actualiza constantemente",
-      "category": "🎬 Películas y Series",
-      "author": "BixPlus Dev"
-    },
-    {
       "id": "753559487",
       "fileName": "BIXPLUS_V2.apk",
       "cleanName": "BixPlus V2 (IPTV)",
@@ -510,25 +491,6 @@
       "author": "Oficial"
     },
     {
-      "id": "841759729",
-      "cleanName": "Kawaii Animes",
-      "fileName": "Kawaii.Animes.apk",
-      "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/kawaii_animes.png",
-      "browsyCode": "8882",
-      "shortUrl": "https://browsy.app/8882",
-      "browsyShortUrl": "https://browsy.app/8882",
-      "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Kawaii.Animes.apk",
-      "directDownloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Kawaii.Animes.apk",
-      "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Kawaii.Animes.apk",
-      "size": 35465219,
-      "sizeFormatted": "33.8 MB",
-      "status": "active",
-      "createdAt": "2026-12-06T16:55:01Z",
-      "aiDescription": "En esta aplicación podrás ver tus películas y series de anime favoritas sin perderte de ningún estreno",
-      "category": "🎬 Películas y Series",
-      "author": "Oficial"
-    },
-    {
       "id": "841758182",
       "cleanName": "KawaiiAnimes FCZ",
       "fileName": "KawaiiAnimes_FCZ.apk",
@@ -831,6 +793,25 @@
       "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/RetroJuegos.v1.apk"
     },
     {
+      "id": "842079504",
+      "cleanName": "SK Tech 2 8",
+      "fileName": "SK.Tech_2.8.apk",
+      "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/sk_tech_2_8.png",
+      "browsyCode": "5076",
+      "shortUrl": "https://browsy.app/5076",
+      "browsyShortUrl": "https://browsy.app/5076",
+      "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/SK.Tech_2.8.apk",
+      "directDownloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/SK.Tech_2.8.apk",
+      "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/SK.Tech_2.8.apk",
+      "size": 13667747,
+      "sizeFormatted": "13 MB",
+      "status": "active",
+      "createdAt": "2026-12-06T18:32:56Z",
+      "aiDescription": "SK Tech 2 8 (v2.8) por Oficial: Aplicación prémium de tv en vivo optimizada para Android TV con navegación ágil mediante control remoto y reproducción fluida.",
+      "category": "📺 TV en Vivo",
+      "author": "Oficial"
+    },
+    {
       "id": "777858048",
       "cleanName": "SmartTube beta 32 80 universal",
       "fileName": "SmartTube_beta_32.80_universal.apk",
@@ -910,6 +891,25 @@
       "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Surfshark.apk",
       "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/surfshark.png",
       "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/Surfshark.apk"
+    },
+    {
+      "id": "842079684",
+      "cleanName": "TELELATINO MOD 1 0 0",
+      "fileName": "TELELATINO.MOD_1.0.0.apk",
+      "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/telelatino_mod_1_0_0.png",
+      "browsyCode": "6056",
+      "shortUrl": "https://browsy.app/6056",
+      "browsyShortUrl": "https://browsy.app/6056",
+      "directUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/TELELATINO.MOD_1.0.0.apk",
+      "directDownloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/TELELATINO.MOD_1.0.0.apk",
+      "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/TELELATINO.MOD_1.0.0.apk",
+      "size": 46798639,
+      "sizeFormatted": "44.6 MB",
+      "status": "active",
+      "createdAt": "2026-12-06T18:33:00Z",
+      "aiDescription": "TELELATINO MOD 1 0 0 (v1.0.0) por Oficial: Aplicación prémium de tv en vivo optimizada para Android TV con navegación ágil mediante control remoto y reproducción fluida.",
+      "category": "📺 TV en Vivo",
+      "author": "Oficial"
     },
     {
       "id": "760356323",

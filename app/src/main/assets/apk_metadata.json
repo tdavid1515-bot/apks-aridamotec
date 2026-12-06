@@ -492,5 +492,19 @@
     "versionName": "2.1.4",
     "versionCode": "30",
     "iconAsset": "icons/kawaiianimes_fcz.png"
+  },
+  "SK.Tech_2.8.apk": {
+    "cleanName": "SK Tech 2 8",
+    "packageName": "com.live.sktechtv",
+    "versionName": "2.8",
+    "versionCode": "18",
+    "iconAsset": "icons/sk_tech_2_8.png"
+  },
+  "TELELATINO.MOD_1.0.0.apk": {
+    "cleanName": "TELELATINO MOD 1 0 0",
+    "packageName": "com.netxxus.vip",
+    "versionName": "1.0.0",
+    "versionCode": "49984",
+    "iconAsset": "icons/telelatino_mod_1_0_0.png"
   }
 }
