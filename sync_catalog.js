@@ -229,9 +229,18 @@ async function runSync() {
   let latestTvUrl = null;
   let latestTvCreatedAt = null;
 
+  function compareSemverStr(a, b) {
+    const pa = String(a || '0.0.0').split('.').map(n => parseInt(n, 10) || 0);
+    const pb = String(b || '0.0.0').split('.').map(n => parseInt(n, 10) || 0);
+    for (let i = 0; i < 3; i++) {
+      if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+    }
+    return 0;
+  }
+
   for (const a of allUniqueAssets) {
     const m = (a.name || '').match(/ARIDAMOTEC_TV_(\d+\.\d+\.\d+)\.apk/i);
-    if (m) {
+    if (m && (!latestTvName || compareSemverStr(m[1], latestTvName) > 0)) {
       latestTvName = m[1];
       latestTvUrl = a.browser_download_url;
       latestTvCreatedAt = a.created_at;
@@ -242,13 +251,11 @@ async function runSync() {
     const rootFiles = fs.readdirSync(__dirname);
     const localTvApks = rootFiles.filter(f => f.startsWith('ARIDAMOTEC_TV_') && f.endsWith('.apk')).sort();
     if (localTvApks.length > 0) {
-      const localLatest = localTvApks[localTvApks.length - 1];
-      const mLocal = localLatest.match(/ARIDAMOTEC_TV_(\d+\.\d+\.\d+)\.apk/i);
-      if (mLocal) {
-        // Si no había en release o si el local es igual o superior
-        if (!latestTvName || localLatest >= (latestTvName || '')) {
+      for (const localApk of localTvApks) {
+        const mLocal = localApk.match(/ARIDAMOTEC_TV_(\d+\.\d+\.\d+)\.apk/i);
+        if (mLocal && (!latestTvName || compareSemverStr(mLocal[1], latestTvName) > 0)) {
           latestTvName = mLocal[1];
-          latestTvUrl = `https://${GITHUB_OWNER}.github.io/${GITHUB_REPO}/${localLatest}`;
+          latestTvUrl = `https://${GITHUB_OWNER}.github.io/${GITHUB_REPO}/${localApk}`;
         }
       }
     }
@@ -280,7 +287,8 @@ async function runSync() {
   let codesGenerated = 0;
   const updatedCatalog = [];
 
-  const CDN_HOST = 'https://aridamotec-cdn.aridamotec.workers.dev';
+  const CDN_HOST = 'https://aridamotec-edge.aridamotec.workers.dev';
+  const STATIC_HOST = 'https://aridamotec.aridamotec.workers.dev';
 
   for (const asset of apkAssets) {
     const fnLower = asset.name.toLowerCase();
@@ -289,7 +297,7 @@ async function runSync() {
     const maskedDownloadUrl = `${CDN_HOST}/apk/${encodeURIComponent(asset.name)}`;
 
     const sanitizedFn = asset.name.replace(/\.apk$/i, '').replace(/[^a-zA-Z0-9_]/g, '_').toLowerCase().replace(/_+/g, '_').replace(/^_+|_+$/g, '');
-    const defaultIconUrl = `${CDN_HOST}/icons/${sanitizedFn}.png`;
+    const defaultIconUrl = `${STATIC_HOST}/icons/${sanitizedFn}.png`;
 
     if (existing && existing.browsyCode && existing.browsyCode !== 'Pendiente') {
       // Ya tiene código válido
@@ -411,10 +419,14 @@ async function runSync() {
       if (fs.existsSync(verPath)) {
         try { currentVer = JSON.parse(fs.readFileSync(verPath, 'utf8')); } catch (e) {}
       }
-      let vCode = currentVer.latestVersionCode || 9;
-      if (currentVer.latestVersionName && currentVer.latestVersionName !== latestTvName) {
-        vCode = (currentVer.latestVersionCode || 9) + 1;
+      let vCode = currentVer.latestVersionCode || 45;
+      if (currentVer.latestVersionName && compareSemverStr(latestTvName, currentVer.latestVersionName) > 0) {
+        vCode = (currentVer.latestVersionCode || 45) + 1;
       }
+      if (currentVer.latestVersionName && compareSemverStr(currentVer.latestVersionName, latestTvName) > 0) {
+        latestTvName = currentVer.latestVersionName;
+      }
+      const isMandatory = (currentVer && typeof currentVer.mandatory === 'boolean') ? currentVer.mandatory : false;
       const defaultCasualChangelog = "• Mejoras visuales en la pantalla y tarjetas de aplicaciones.\n• Mayor rapidez y fluidez al navegar con tu control remoto.\n• Nuevas aplicaciones y contenidos disponibles en el catálogo.\n• Optimizaciones generales de estabilidad y funcionamiento.";
       let casualChangelog = defaultCasualChangelog;
       if (currentVer && currentVer.changelog) {
@@ -433,7 +445,7 @@ async function runSync() {
         downloadUrl: `${CDN_HOST}/apk/ARIDAMOTEC_TV_${latestTvName}.apk`,
         changelog: casualChangelog,
         minSupportedVersionCode: 1,
-        mandatory: false,
+        mandatory: isMandatory,
         updatedAt: latestTvCreatedAt || new Date().toISOString()
       };
       fs.writeFileSync(verPath, JSON.stringify(versionData, null, 2), 'utf8');
