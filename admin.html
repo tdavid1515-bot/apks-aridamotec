@@ -56,6 +56,13 @@
           </div>
           <p id="loginError" class="login-error">⚠️ Contraseña incorrecta</p>
         </div>
+        <div id="loginStep2fa" style="display:none; margin-top:10px; padding:12px; border-radius:10px; background:rgba(0,229,255,0.06); border:1px solid rgba(0,229,255,0.28);">
+          <label class="form-label" for="totpInput" style="color:#00e5ff;">🛡️ Verificación en 2 Pasos (Google Authenticator / Correo)</label>
+          <input type="text" id="totpInput" class="input-box" inputmode="numeric" maxlength="6" placeholder="Código de 6 dígitos (ej: 123456)" style="text-align:center; letter-spacing:6px; font-size:18px; font-weight:800; margin-bottom:10px;">
+          <button type="button" id="btnVerify2fa" onclick="submit2faLogin()" class="btn-login" style="margin-bottom:8px;">VERIFICAR CÓDIGO 2FA</button>
+          <button type="button" onclick="requestEmail2faBackup()" style="width:100%; background:rgba(255,255,255,0.08); color:#cbd5e1; border:1px solid rgba(255,255,255,0.15); border-radius:8px; padding:8px; font-size:11.5px; cursor:pointer;">📧 No tengo el celular — Enviar código a mi correo</button>
+        </div>
+
         <button type="submit" id="loginBtn" class="btn-login">INGRESAR AL SISTEMA</button>
 
         <div style="margin-top: 12px; text-align: center;">
@@ -66,6 +73,35 @@
 
         
       </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL SEGURIDAD 2FA (GOOGLE AUTHENTICATOR) ================= -->
+  <div id="twoFaModal" class="modal-overlay" style="display:none;">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <div class="modal-title">🛡️ Seguridad en 2 Pasos (2FA)</div>
+        <button type="button" class="modal-close" onclick="close2faModal()">✕</button>
+      </div>
+      <div id="twoFaBody" style="font-size:13px; color:#cbd5e1; line-height:1.5;">
+        <p id="twoFaStatusText" style="margin-top:0; font-weight:700;">Consultando estado de seguridad...</p>
+        <div id="twoFaSetupBox" style="display:none; text-align:center; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:14px; margin:10px 0;">
+          <p style="font-size:12px; margin:0 0 10px 0; color:#94a3b8;">Escanea este código QR con <strong>Google Authenticator</strong>, <strong>Authy</strong> o <strong>Microsoft Authenticator</strong>:</p>
+          <img id="twoFaQrImg" src="" alt="QR 2FA" style="width:180px; height:180px; border-radius:10px; background:#fff; padding:6px; margin-bottom:10px;">
+          <div style="font-size:11px; color:#94a3b8;">O ingresa la clave manual en tu app:</div>
+          <div id="twoFaSecretText" style="font-family:monospace; font-size:13px; font-weight:800; color:#00e5ff; letter-spacing:1.5px; margin:4px 0 12px 0; word-break:break-all;"></div>
+          <input type="text" id="twoFaConfirmInput" class="input-box" inputmode="numeric" maxlength="6" placeholder="Código de 6 dígitos" style="text-align:center; letter-spacing:5px; font-size:17px; font-weight:800; margin-bottom:10px;">
+          <button type="button" onclick="confirmEnable2fa()" class="btn-login" style="width:100%;">✅ ACTIVAR 2FA AHORA</button>
+        </div>
+        <div id="twoFaActiveBox" style="display:none; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.35); border-radius:12px; padding:14px; margin:10px 0;">
+          <p style="margin:0 0 10px 0; color:#34d399; font-weight:700;">✅ Protección en 2 Pasos ACTIVA con Google Authenticator (+ respaldo por correo).</p>
+          <input type="text" id="twoFaDisableInput" class="input-box" inputmode="numeric" maxlength="6" placeholder="Código 6 dígitos para desactivar" style="text-align:center; letter-spacing:4px; margin-bottom:8px;">
+          <button type="button" onclick="confirmDisable2fa()" style="width:100%; background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid rgba(239,68,68,0.45); border-radius:8px; padding:8px; font-weight:700; cursor:pointer;">Desactivar 2FA</button>
+        </div>
+        <div id="twoFaStartBtnWrap" style="display:none;">
+          <button type="button" onclick="startSetup2fa()" class="btn-login" style="width:100%;">📲 Configurar Google Authenticator</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -150,6 +186,7 @@
         <button onclick="triggerSync()" id="syncBtn" class="btn-header" title="Sincronizar con Repositorio GitHub">
           <span id="syncIconText">🔄</span> Sincronizar
         </button>
+        <button onclick="open2faModal()" class="btn-header" title="Seguridad en 2 Pasos (Google Authenticator)" style="border-color:rgba(0,229,255,0.35);">🛡️</button>
         <button onclick="logout()" class="btn-header" title="Cerrar sesión">🚪</button>
       </div>
     </div>
@@ -1211,10 +1248,24 @@
               document.documentElement.classList.remove('has-saved-session');
               document.getElementById('loginScreen').style.display = 'flex';
             }
+          } else if (res && res.require2fa) {
+            window._pending2faPwd = pwd;
+            document.documentElement.classList.remove('has-saved-session');
+            document.getElementById('loginScreen').style.display = 'flex';
+            const step2 = document.getElementById('loginStep2fa');
+            const loginBtnEl = document.getElementById('loginBtn');
+            if (step2) step2.style.display = 'block';
+            if (loginBtnEl) loginBtnEl.style.display = 'none';
+            const totpEl = document.getElementById('totpInput');
+            if (totpEl) { totpEl.value = ''; totpEl.focus(); }
+            err.style.display = 'block';
+            err.style.color = '#38bdf8';
+            err.textContent = '🛡️ ' + (res.error || 'Ingresa el código de 6 dígitos de Google Authenticator.');
           } else {
             document.documentElement.classList.remove('has-saved-session');
             document.getElementById('loginScreen').style.display = 'flex';
             err.style.display = 'block';
+            err.style.color = '';
             err.textContent = res ? res.error : 'Contraseña incorrecta';
           }
         })
@@ -1231,6 +1282,138 @@
           }
         })
         .getApksList(pwd);
+    }
+
+
+    function submit2faLogin() {
+      const pwd = window._pending2faPwd || (document.getElementById('pwdInput') ? document.getElementById('pwdInput').value.trim() : '');
+      const code = (document.getElementById('totpInput') ? document.getElementById('totpInput').value : '').trim();
+      const err = document.getElementById('loginError');
+      const btn = document.getElementById('btnVerify2fa');
+      if (!pwd || !code) {
+        err.style.display = 'block';
+        err.style.color = '#f87171';
+        err.textContent = 'Ingresa el código de 6 dígitos.';
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.textContent = 'VERIFICANDO...'; }
+      fetch(GAS_URL + '?action=verify2faLogin&pwd=' + encodeURIComponent(pwd) + '&code=' + encodeURIComponent(code))
+        .then(r => r.json())
+        .then(res => {
+          if (btn) { btn.disabled = false; btn.textContent = 'VERIFICAR CÓDIGO 2FA'; }
+          if (res && res.success && res.sessionToken) {
+            const step2 = document.getElementById('loginStep2fa');
+            const loginBtnEl = document.getElementById('loginBtn');
+            if (step2) step2.style.display = 'none';
+            if (loginBtnEl) loginBtnEl.style.display = 'block';
+            validateLogin(res.sessionToken);
+          } else {
+            err.style.display = 'block';
+            err.style.color = '#f87171';
+            err.textContent = (res && res.error) ? res.error : 'Código 2FA incorrecto';
+          }
+        })
+        .catch(() => {
+          if (btn) { btn.disabled = false; btn.textContent = 'VERIFICAR CÓDIGO 2FA'; }
+          err.style.display = 'block';
+          err.textContent = 'Error de conexión verificando 2FA';
+        });
+    }
+
+    function requestEmail2faBackup() {
+      const pwd = window._pending2faPwd || (document.getElementById('pwdInput') ? document.getElementById('pwdInput').value.trim() : '');
+      const err = document.getElementById('loginError');
+      if (!pwd) return;
+      err.style.display = 'block';
+      err.style.color = '#38bdf8';
+      err.textContent = 'Enviando código de respaldo a tu correo...';
+      fetch(GAS_URL + '?action=send2faEmail&pwd=' + encodeURIComponent(pwd))
+        .then(r => r.json())
+        .then(res => {
+          if (res && res.success) {
+            err.style.color = '#34d399';
+            err.textContent = '📧 ' + res.message + '. Ingrésalo arriba.';
+          } else {
+            err.style.color = '#f87171';
+            err.textContent = (res && res.error) ? res.error : 'No se pudo enviar el correo.';
+          }
+        })
+        .catch(() => { err.style.color = '#f87171'; err.textContent = 'Error de red enviando respaldo.'; });
+    }
+
+    function open2faModal() {
+      document.getElementById('twoFaModal').style.display = 'flex';
+      document.getElementById('twoFaSetupBox').style.display = 'none';
+      document.getElementById('twoFaActiveBox').style.display = 'none';
+      document.getElementById('twoFaStartBtnWrap').style.display = 'none';
+      document.getElementById('twoFaStatusText').textContent = 'Consultando estado de seguridad...';
+      fetch(GAS_URL + '?action=get2faStatus&pwd=' + encodeURIComponent(savedPwd || ''))
+        .then(r => r.json())
+        .then(res => {
+          if (res && res.success) {
+            if (res.enabled) {
+              document.getElementById('twoFaStatusText').textContent = 'Estado: Protección en 2 Pasos ACTIVA';
+              document.getElementById('twoFaActiveBox').style.display = 'block';
+            } else {
+              document.getElementById('twoFaStatusText').textContent = 'Estado: 2FA aún no configurado (solo contraseña).';
+              document.getElementById('twoFaStartBtnWrap').style.display = 'block';
+            }
+          } else {
+            document.getElementById('twoFaStatusText').textContent = 'Error: ' + (res ? res.error : 'No autorizado');
+          }
+        })
+        .catch(() => { document.getElementById('twoFaStatusText').textContent = 'Error de conexión'; });
+    }
+
+    function close2faModal() {
+      document.getElementById('twoFaModal').style.display = 'none';
+    }
+
+    function startSetup2fa() {
+      document.getElementById('twoFaStartBtnWrap').style.display = 'none';
+      document.getElementById('twoFaStatusText').textContent = 'Generando secreto criptográfico único...';
+      fetch(GAS_URL + '?action=setup2fa&pwd=' + encodeURIComponent(savedPwd || ''))
+        .then(r => r.json())
+        .then(res => {
+          if (res && res.success) {
+            document.getElementById('twoFaStatusText').textContent = 'Vincula tu Google Authenticator y confirma el código:';
+            document.getElementById('twoFaQrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(res.otpauthUrl);
+            document.getElementById('twoFaSecretText').textContent = res.secret;
+            document.getElementById('twoFaSetupBox').style.display = 'block';
+          } else {
+            showToast(res ? res.error : 'Error configurando 2FA', true);
+          }
+        });
+    }
+
+    function confirmEnable2fa() {
+      const code = (document.getElementById('twoFaConfirmInput').value || '').trim();
+      if (!code) { showToast('Ingresa el código de 6 dígitos', true); return; }
+      fetch(GAS_URL + '?action=enable2fa&pwd=' + encodeURIComponent(savedPwd || '') + '&code=' + encodeURIComponent(code))
+        .then(r => r.json())
+        .then(res => {
+          if (res && res.success) {
+            showToast('✅ ¡2FA Activado! En tu próximo ingreso te pedirá Google Authenticator.');
+            open2faModal();
+          } else {
+            showToast(res ? res.error : 'Código incorrecto', true);
+          }
+        });
+    }
+
+    function confirmDisable2fa() {
+      const code = (document.getElementById('twoFaDisableInput').value || '').trim();
+      if (!code) { showToast('Ingresa un código de 6 dígitos válido para desactivar', true); return; }
+      fetch(GAS_URL + '?action=disable2fa&pwd=' + encodeURIComponent(savedPwd || '') + '&code=' + encodeURIComponent(code))
+        .then(r => r.json())
+        .then(res => {
+          if (res && res.success) {
+            showToast('2FA desactivado correctamente.');
+            open2faModal();
+          } else {
+            showToast(res ? res.error : 'Código incorrecto', true);
+          }
+        });
     }
 
     function logout() {

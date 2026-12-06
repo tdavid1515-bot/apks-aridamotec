@@ -841,6 +841,18 @@ function doGet(e) {
       res = verifyRecoveryCode(e.parameter.otp);
     } else if (act === 'recoveryReset') {
       res = resetAdminPassword(e.parameter.token, e.parameter.newPwd);
+    } else if (act === 'verify2faLogin') {
+      res = verify2faLogin(e.parameter.pwd, e.parameter.code);
+    } else if (act === 'send2faEmail') {
+      res = send2faEmailCode(e.parameter.pwd);
+    } else if (act === 'get2faStatus') {
+      res = get2faStatus(e.parameter.pwd);
+    } else if (act === 'setup2fa') {
+      res = setup2fa(e.parameter.pwd);
+    } else if (act === 'enable2fa') {
+      res = enable2fa(e.parameter.pwd, e.parameter.code);
+    } else if (act === 'disable2fa') {
+      res = disable2fa(e.parameter.pwd, e.parameter.code);
     }
 
     if (res !== null) {
@@ -879,11 +891,17 @@ function getAdminPassword() {
   return INTERNAL_EXEC_SECRET;
 }
 
-function verifyAuth(password) {
-  if (!password || typeof password !== 'string') return false;
-  if (password === INTERNAL_EXEC_SECRET) return true;
+function is2faEnabled() {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    return props.getProperty('TOTP_ENABLED') === 'true' && !!(props.getProperty('TOTP_SECRET') || '').trim();
+  } catch (e) {
+    return false;
+  }
+}
 
-  // Protección anti-fuerza bruta: máximo 8 intentos fallidos en 5 minutos
+function verifyRawPassword(password) {
+  if (!password || typeof password !== 'string') return false;
   try {
     const cache = CacheService.getScriptCache();
     const fails = parseInt(cache.get('auth_fail_count') || '0', 10);
@@ -907,6 +925,190 @@ function verifyAuth(password) {
   } catch (e) {
     return sha256Hex(CONFIG.ADMIN_PWD_SALT + password) === CONFIG.ADMIN_PWD_HASH;
   }
+}
+
+function verifyAuth(password) {
+  if (!password || typeof password !== 'string') return false;
+  if (password === INTERNAL_EXEC_SECRET) return true;
+
+  // Validar token de sesión temporal emitido tras completar 2FA (o login)
+  if (password.indexOf('SES_') === 0) {
+    try {
+      const cache = CacheService.getScriptCache();
+      if (cache.get('session_' + password) === '1') {
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  // Si 2FA está activo, no permitir acceso directo con solo la contraseña
+  if (is2faEnabled()) {
+    return false;
+  }
+
+  return verifyRawPassword(password);
+}
+
+// ================= AUTENTICACIÓN EN DOS PASOS (2FA TOTP + RESPALDO EMAIL) =================
+function generateBase32Secret(byteLen) {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  let secret = '';
+  const len = byteLen || 20;
+  for (let i = 0; i < Math.ceil((len * 8) / 5); i++) {
+    const idx = Math.floor(Math.random() * 32);
+    secret += alphabet.charAt(idx);
+  }
+  return secret;
+}
+
+function decodeBase32Bytes(base32) {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const clean = String(base32 || '').toUpperCase().replace(/[^A-Z2-7]/g, '');
+  let bits = 0;
+  let value = 0;
+  const output = [];
+  for (let i = 0; i < clean.length; i++) {
+    const idx = alphabet.indexOf(clean.charAt(i));
+    if (idx === -1) continue;
+    value = (value << 5) | idx;
+    bits += 5;
+    if (bits >= 8) {
+      const byteVal = (value >>> (bits - 8)) & 0xFF;
+      output.push(byteVal > 127 ? byteVal - 256 : byteVal);
+      bits -= 8;
+    }
+  }
+  return output;
+}
+
+function computeTotpAtStep(secretBase32, step) {
+  const keyBytes = decodeBase32Bytes(secretBase32);
+  const msgBytes = [0, 0, 0, 0, 0, 0, 0, 0];
+  let s = Math.floor(step);
+  for (let i = 7; i >= 0; i--) {
+    const b = s & 0xFF;
+    msgBytes[i] = b > 127 ? b - 256 : b;
+    s = Math.floor(s / 256);
+  }
+  const hmac = Utilities.computeHmacSignature(Utilities.MacAlgorithm.HMAC_SHA_1, msgBytes, keyBytes);
+  const offset = (hmac[hmac.length - 1] & 0x0F);
+  const b0 = (hmac[offset] & 0x7F) << 24;
+  const b1 = (hmac[offset + 1] & 0xFF) << 16;
+  const b2 = (hmac[offset + 2] & 0xFF) << 8;
+  const b3 = (hmac[offset + 3] & 0xFF);
+  const code = (b0 | b1 | b2 | b3) % 1000000;
+  return ('000000' + code).slice(-6);
+}
+
+function verifyTotpCode(secretBase32, codeStr) {
+  const cleanCode = String(codeStr || '').replace(/\s+/g, '');
+  if (!/^\d{6}$/.test(cleanCode)) return false;
+  const currentStep = Math.floor(Date.now() / 30000);
+  for (let delta = -1; delta <= 1; delta++) {
+    if (computeTotpAtStep(secretBase32, currentStep + delta) === cleanCode) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function get2faStatus(password) {
+  if (!verifyAuth(password)) return { success: false, error: 'No autorizado' };
+  return { success: true, enabled: is2faEnabled() };
+}
+
+function setup2fa(password) {
+  if (!verifyAuth(password)) return { success: false, error: 'No autorizado' };
+  const props = PropertiesService.getScriptProperties();
+  const secret = generateBase32Secret(20);
+  props.setProperty('TOTP_PENDING_SECRET', secret);
+  const label = encodeURIComponent('ARIDAMOTEC:Admin');
+  const issuer = encodeURIComponent('ARIDAMOTEC');
+  const otpauthUrl = 'otpauth://totp/' + label + '?secret=' + secret + '&issuer=' + issuer + '&algorithm=SHA1&digits=6&period=30';
+  return { success: true, secret: secret, otpauthUrl: otpauthUrl };
+}
+
+function enable2fa(password, code) {
+  if (!verifyAuth(password)) return { success: false, error: 'No autorizado' };
+  const props = PropertiesService.getScriptProperties();
+  const pending = props.getProperty('TOTP_PENDING_SECRET');
+  if (!pending) return { success: false, error: 'Primero genera el código QR de configuración.' };
+  if (!verifyTotpCode(pending, code)) {
+    return { success: false, error: 'Código de 6 dígitos incorrecto. Verifica la hora de tu celular e intenta de nuevo.' };
+  }
+  props.setProperty('TOTP_SECRET', pending);
+  props.setProperty('TOTP_ENABLED', 'true');
+  props.deleteProperty('TOTP_PENDING_SECRET');
+  return { success: true, enabled: true, message: '✅ Autenticación en 2 Pasos (Google Authenticator) activada.' };
+}
+
+function disable2fa(password, code) {
+  if (!verifyAuth(password)) return { success: false, error: 'No autorizado' };
+  const props = PropertiesService.getScriptProperties();
+  const secret = props.getProperty('TOTP_SECRET');
+  if (secret && !verifyTotpCode(secret, code)) {
+    return { success: false, error: 'Código TOTP incorrecto para desactivar 2FA.' };
+  }
+  props.deleteProperty('TOTP_ENABLED');
+  props.deleteProperty('TOTP_SECRET');
+  props.deleteProperty('TOTP_PENDING_SECRET');
+  return { success: true, enabled: false, message: '2FA desactivado.' };
+}
+
+function send2faEmailCode(password) {
+  if (!verifyRawPassword(password)) {
+    return { success: false, error: 'Contraseña maestra incorrecta.' };
+  }
+  const email = getAuthorizedEmail();
+  const otp = String(Math.floor(100000 + Math.random() * 900000));
+  const cache = CacheService.getScriptCache();
+  cache.put('email_2fa_otp', otp, 300); // 5 minutos
+  try {
+    MailApp.sendEmail(
+      email,
+      '🔐 [ARIDAMOTEC] Código de Acceso 2FA: ' + otp,
+      'Tu código de verificación en 2 pasos es: ' + otp + ' (válido por 5 minutos).'
+    );
+    return { success: true, maskedEmail: maskEmail(email), message: 'Código enviado a ' + maskEmail(email) };
+  } catch (e) {
+    return { success: false, error: 'Error enviando correo 2FA: ' + e.message };
+  }
+}
+
+function verify2faLogin(password, code) {
+  if (!verifyRawPassword(password)) {
+    return { success: false, error: 'Contraseña maestra incorrecta o bloqueo temporal por intentos fallidos.' };
+  }
+  const props = PropertiesService.getScriptProperties();
+  const secret = props.getProperty('TOTP_SECRET') || '';
+  const cleanCode = String(code || '').replace(/\s+/g, '');
+  let valid2fa = false;
+
+  if (secret && verifyTotpCode(secret, cleanCode)) {
+    valid2fa = true;
+  } else {
+    const cache = CacheService.getScriptCache();
+    const emailOtp = cache.get('email_2fa_otp');
+    if (emailOtp && cleanCode === emailOtp) {
+      valid2fa = true;
+      cache.remove('email_2fa_otp');
+    }
+  }
+
+  if (!valid2fa) {
+    return { success: false, error: 'Código de verificación de 6 dígitos incorrecto o expirado.' };
+  }
+
+  const sessionToken = 'SES_' + Utilities.getUuid().replace(/-/g, '');
+  const cache = CacheService.getScriptCache();
+  cache.put('session_' + sessionToken, '1', 21600); // 6 horas (máx CacheService GAS)
+
+  return {
+    success: true,
+    sessionToken: sessionToken,
+    message: 'Autenticación en 2 pasos exitosa.'
+  };
 }
 
 function getAuthorizedEmail() {
@@ -1860,6 +2062,9 @@ function syncApks(password, forceRefresh) {
 
 function getApksList(password) {
   if (!verifyAuth(password)) {
+    if (is2faEnabled() && verifyRawPassword(password)) {
+      return { success: false, require2fa: true, error: 'Ingresa tu código de 6 dígitos de Google Authenticator.' };
+    }
     return { success: false, error: 'Contraseña incorrecta' };
   }
   const catalog = getUnifiedCatalogList();
