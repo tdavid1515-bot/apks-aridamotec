@@ -1996,7 +1996,7 @@
     }
   
     function drawCards() {
-      const q = (document.getElementById('searchInput') ? document.getElementById('searchInput').value : '').toLowerCase().trim();
+      const q = normalizeSearchText(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
       const list = activeTab === 'active' ? apksData.active : apksData.deleted;
 
       const isAll = (adminCategory === '⭐ Todas' || adminCategory.toLowerCase().includes('todas'));
@@ -2005,11 +2005,13 @@
         item.category = itemCat;
         if (activeTab === 'active' && !isAll && itemCat !== adminCategory) return false;
 
-        const clean = String(item.cleanName || '').toLowerCase();
-        const file = String(item.fileName || '').toLowerCase();
-        const code = String(item.browsyCode || '').toLowerCase();
         if (currentSort === 'disabled' && String(item.status || '').toLowerCase() !== 'disabled') return false;
-        return clean.includes(q) || file.includes(q) || code.includes(q);
+        if (!q) return true;
+        const clean = normalizeSearchText(item.cleanName);
+        const file = normalizeSearchText(item.fileName);
+        const code = normalizeSearchText(item.browsyCode);
+        const desc = normalizeSearchText(item.aiDescription);
+        return clean.includes(q) || file.includes(q) || code.includes(q) || desc.includes(q);
       });
 
       // Ordenar resultados según selección
@@ -2170,6 +2172,15 @@
       }
       lastRenderedFilteredApks = filtered;
       updateBatchToolbar();
+    }
+
+    function normalizeSearchText(str) {
+      if (!str) return '';
+      return String(str)
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
     }
 
     function escapeHtml(str) {
@@ -2918,13 +2929,14 @@
     }
 
     function drawGuestCards() {
-      const q = (document.getElementById('searchInput') ? document.getElementById('searchInput').value : '').toLowerCase().trim();
+      const q = normalizeSearchText(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
       const list = guestCatalogData || [];
 
       const filtered = list.filter(item => {
-        const clean = String(item.cleanName || '').toLowerCase();
-        const code = String(item.browsyCode || '').toLowerCase();
-        const desc = String(item.aiDescription || '').toLowerCase();
+        if (!q) return true;
+        const clean = normalizeSearchText(item.cleanName);
+        const code = normalizeSearchText(item.browsyCode);
+        const desc = normalizeSearchText(item.aiDescription);
         return clean.includes(q) || code.includes(q) || desc.includes(q);
       });
 
@@ -3306,7 +3318,7 @@
       const empty = document.getElementById('deviceEmptyState');
       if (!tbody) return;
 
-      const q = (document.getElementById('deviceSearchInput') ? document.getElementById('deviceSearchInput').value : '').toLowerCase().trim();
+      const q = normalizeSearchText(document.getElementById('deviceSearchInput') ? document.getElementById('deviceSearchInput').value : '');
       const statusFilter = document.getElementById('deviceStatusFilter') ? document.getElementById('deviceStatusFilter').value : 'all';
 
       const filtered = devicesData.filter(d => {
@@ -3317,10 +3329,10 @@
           if (statusFilter === 'BLOQUEADO' && s !== 'BLOQUEADO' && s !== 'INACTIVO') return false;
         }
         if (q) {
-          const mac = (d.mac || '').toLowerCase();
-          const cli = (d.client || '').toLowerCase();
-          const mod = (d.model || '').toLowerCase();
-          const not = (d.notes || '').toLowerCase();
+          const mac = normalizeSearchText(d.mac);
+          const cli = normalizeSearchText(d.client);
+          const mod = normalizeSearchText(d.model);
+          const not = normalizeSearchText(d.notes);
           return mac.includes(q) || cli.includes(q) || mod.includes(q) || not.includes(q);
         }
         return true;
@@ -3758,15 +3770,15 @@
     }
 
     function filterDeviceApps() {
-      const q = (document.getElementById('devAppsSearchInput').value || '').toLowerCase().trim();
+      const q = normalizeSearchText(document.getElementById('devAppsSearchInput') ? document.getElementById('devAppsSearchInput').value : '');
       if (!q) {
         renderDeviceAppsList(currentDeviceApps);
         return;
       }
       const filtered = currentDeviceApps.filter(a => {
-        const n = (a.name || '').toLowerCase();
-        const p = (a.pkg || '').toLowerCase();
-        const v = (a.ver || '').toLowerCase();
+        const n = normalizeSearchText(a.name);
+        const p = normalizeSearchText(a.pkg);
+        const v = normalizeSearchText(a.ver);
         return n.includes(q) || p.includes(q) || v.includes(q);
       });
       renderDeviceAppsList(filtered);
@@ -4336,7 +4348,7 @@
     }
 
     function filterCatalogApps() {
-      const q = (document.getElementById('catAppsSearchInput').value || '').toLowerCase().trim();
+      const q = normalizeSearchText(document.getElementById('catAppsSearchInput') ? document.getElementById('catAppsSearchInput').value : '');
       const list = apksData.active || [];
 
       const installedPkgMap = new Map();
@@ -4361,12 +4373,12 @@
         }
 
         if (!q) return true;
-        const n = (item.cleanName || '').toLowerCase();
-        const f = (item.fileName || '').toLowerCase();
-        const c = (item.category || '').toLowerCase();
-        const p = (st.meta.packageName || '').toLowerCase();
-        const s = st.status.toLowerCase();
-        const l = st.label.toLowerCase();
+        const n = normalizeSearchText(item.cleanName);
+        const f = normalizeSearchText(item.fileName);
+        const c = normalizeSearchText(item.category);
+        const p = normalizeSearchText(st.meta.packageName);
+        const s = normalizeSearchText(st.status);
+        const l = normalizeSearchText(st.label);
         return n.includes(q) || f.includes(q) || c.includes(q) || p.includes(q) || s.includes(q) || l.includes(q);
       });
 
@@ -5034,15 +5046,15 @@
     function renderCampaignDevicesList() {
       const container = document.getElementById('campaignDevicesListContainer');
       if (!container) return;
-      const filter = (document.getElementById('campaignSearchDeviceInput').value || '').toLowerCase().trim();
+      const filter = normalizeSearchText(document.getElementById('campaignSearchDeviceInput') ? document.getElementById('campaignSearchDeviceInput').value : '');
       const devs = (typeof devicesData !== 'undefined' && Array.isArray(devicesData)) ? devicesData : (Array.isArray(deviceList) ? deviceList : []);
       const activeDevs = devs.filter(d => (d.status || '').toUpperCase() === 'ACTIVO');
 
       const filtered = activeDevs.filter(d => {
         if (!filter) return true;
-        const c = (d.client || '').toLowerCase();
-        const m = (d.mac || '').toLowerCase();
-        const mod = (d.model || '').toLowerCase();
+        const c = normalizeSearchText(d.client);
+        const m = normalizeSearchText(d.mac);
+        const mod = normalizeSearchText(d.model);
         return c.includes(filter) || m.includes(filter) || mod.includes(filter);
       });
 
@@ -5086,11 +5098,11 @@
     }
 
     function selectAllCampaignDevices(check) {
-      const filter = (document.getElementById('campaignSearchDeviceInput').value || '').toLowerCase().trim();
+      const filter = normalizeSearchText(document.getElementById('campaignSearchDeviceInput') ? document.getElementById('campaignSearchDeviceInput').value : '');
       const devs = (typeof devicesData !== 'undefined' && Array.isArray(devicesData)) ? devicesData : (Array.isArray(deviceList) ? deviceList : []);
       const activeDevs = devs.filter(d => (d.status || '').toUpperCase() === 'ACTIVO');
       activeDevs.forEach(d => {
-        if (!filter || (d.client || '').toLowerCase().includes(filter) || (d.mac || '').toLowerCase().includes(filter) || (d.model || '').toLowerCase().includes(filter)) {
+        if (!filter || normalizeSearchText(d.client).includes(filter) || normalizeSearchText(d.mac).includes(filter) || normalizeSearchText(d.model).includes(filter)) {
           if (check) selectedCampaignDevices.add(d.mac);
           else selectedCampaignDevices.delete(d.mac);
         }
@@ -5185,11 +5197,11 @@
     function renderCampaignUninstallList() {
       const container = document.getElementById('campaignUninstallItemsContainer');
       if (!container) return;
-      const filter = (document.getElementById('campaignSearchUninstallInput').value || '').toLowerCase().trim();
+      const filter = normalizeSearchText(document.getElementById('campaignSearchUninstallInput') ? document.getElementById('campaignSearchUninstallInput').value : '');
 
       const items = fleetInstalledAppsList.filter(item => {
         if (!filter) return true;
-        return (item.name || '').toLowerCase().includes(filter) || (item.pkg || '').toLowerCase().includes(filter);
+        return normalizeSearchText(item.name).includes(filter) || normalizeSearchText(item.pkg).includes(filter);
       });
 
       if (items.length === 0) {
@@ -5230,9 +5242,9 @@
     }
 
     function selectAllCampaignUninstall(check) {
-      const filter = (document.getElementById('campaignSearchUninstallInput').value || '').toLowerCase().trim();
+      const filter = normalizeSearchText(document.getElementById('campaignSearchUninstallInput') ? document.getElementById('campaignSearchUninstallInput').value : '');
       fleetInstalledAppsList.forEach(item => {
-        if (!filter || (item.name || '').toLowerCase().includes(filter) || (item.pkg || '').toLowerCase().includes(filter)) {
+        if (!filter || normalizeSearchText(item.name).includes(filter) || normalizeSearchText(item.pkg).includes(filter)) {
           if (check) selectedCampaignUninstalls.add(item.pkg);
           else selectedCampaignUninstalls.delete(item.pkg);
         }
@@ -5270,15 +5282,15 @@
     function renderCampaignInstallList() {
       const container = document.getElementById('campaignInstallItemsContainer');
       if (!container) return;
-      const filter = (document.getElementById('campaignSearchInstallInput').value || '').toLowerCase().trim();
+      const filter = normalizeSearchText(document.getElementById('campaignSearchInstallInput') ? document.getElementById('campaignSearchInstallInput').value : '');
       const cat = getActiveCatalogList();
 
       const items = cat.filter(item => {
         if ((item.status || '').toLowerCase() === 'disabled') return false;
         if (!filter) return true;
-        return (item.cleanName || '').toLowerCase().includes(filter) ||
-               (item.fileName || '').toLowerCase().includes(filter) ||
-               (item.category || '').toLowerCase().includes(filter);
+        return normalizeSearchText(item.cleanName).includes(filter) ||
+               normalizeSearchText(item.fileName).includes(filter) ||
+               normalizeSearchText(item.category).includes(filter);
       });
 
       if (items.length === 0) {
@@ -5319,10 +5331,10 @@
     }
 
     function selectAllCampaignInstall(check) {
-      const filter = (document.getElementById('campaignSearchInstallInput').value || '').toLowerCase().trim();
+      const filter = normalizeSearchText(document.getElementById('campaignSearchInstallInput') ? document.getElementById('campaignSearchInstallInput').value : '');
       const cat = getActiveCatalogList();
       cat.filter(item => (item.status || '').toLowerCase() !== 'disabled').forEach(item => {
-        if (!filter || (item.cleanName || '').toLowerCase().includes(filter) || (item.fileName || '').toLowerCase().includes(filter)) {
+        if (!filter || normalizeSearchText(item.cleanName).includes(filter) || normalizeSearchText(item.fileName).includes(filter) || normalizeSearchText(item.category).includes(filter)) {
           if (check) selectedCampaignInstalls.add(item.fileName);
           else selectedCampaignInstalls.delete(item.fileName);
         }
@@ -5794,11 +5806,11 @@
     function renderSupportMsgPresets() {
       const listEl = document.getElementById('supportMsgPresetList');
       if (!listEl) return;
-      const q = (document.getElementById('supportMsgSearchInput')?.value || '').trim().toLowerCase();
+      const q = normalizeSearchText(document.getElementById('supportMsgSearchInput') ? document.getElementById('supportMsgSearchInput').value : '');
       const filtered = SUPPORT_MSG_PRESETS.filter(p => {
         if (currentSupportMsgCat !== 'all' && p.cat !== currentSupportMsgCat) return false;
         if (!q) return true;
-        return p.title.toLowerCase().includes(q) || p.text.toLowerCase().includes(q) || p.catLabel.toLowerCase().includes(q);
+        return normalizeSearchText(p.title).includes(q) || normalizeSearchText(p.text).includes(q) || normalizeSearchText(p.catLabel).includes(q);
       });
       if (filtered.length === 0) {
         listEl.innerHTML = '<div style="padding:18px; text-align:center; color:#64748b; font-size:12px;">No se encontraron plantillas con ese filtro. Puedes escribir un mensaje personalizado abajo.</div>';
