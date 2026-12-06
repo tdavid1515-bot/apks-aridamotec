@@ -2784,7 +2784,7 @@ function checkDeviceMac(mac, model, storageFree, storageTotal, telemetryObj) {
         }
         const client = String(data[primaryIndex][1] || 'Cliente Aridamotec').trim();
         let status = String(data[primaryIndex][3] || 'PENDIENTE').trim().toUpperCase();
-        const expiresAtStr = String(data[primaryIndex][13] || '').trim();
+        const expiresAtStr = formatSheetDateString(data[primaryIndex][13]);
         let remainingDays = -1;
         if (expiresAtStr && (status === 'ACTIVO' || status === 'ACTIVE')) {
           const expDate = parseSubscriptionDate(expiresAtStr);
@@ -3039,7 +3039,7 @@ function getMacDevicesList(password) {
         } catch (eSub) {}
       }
 
-      let expiresAt = String(row[13] || '').trim();
+      let expiresAt = formatSheetDateString(row[13]);
       let effectiveStatus = status;
       if (expiresAt && (effectiveStatus === 'ACTIVO' || effectiveStatus === 'ACTIVE')) {
         const expD = parseSubscriptionDate(expiresAt);
@@ -3133,12 +3133,22 @@ function saveOrUpdateMac(password, data) {
     sheet.getRange(foundRow, 6).setValue(nowStr);
     sheet.getRange(foundRow, 7).setValue(notes);
     if (hasExpiresParam) {
-      sheet.getRange(foundRow, 14).setValue(expiresAt);
+      const expCell = sheet.getRange(foundRow, 14);
+      expCell.setNumberFormat('@');
+      expCell.setValue(expiresAt);
     }
   } else {
     sheet.appendRow([mac, client, model, status, nowStr, nowStr, notes, '[]', 0, 0, '', '[]', '', expiresAt, '{}']);
   }
   return { success: true, message: 'Dispositivo guardado correctamente', mac: mac, status: status, expiresAt: expiresAt };
+}
+
+function formatSheetDateString(val) {
+  if (!val) return '';
+  if (val instanceof Date) {
+    return Utilities.formatDate(val, 'GMT-5', 'yyyy-MM-dd HH:mm:ss');
+  }
+  return String(val).trim();
 }
 
 function parseSubscriptionDate(str) {

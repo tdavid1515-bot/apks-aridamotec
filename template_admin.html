@@ -6713,6 +6713,30 @@
         });
     }
 
+    function parseSubDateFlexible(raw) {
+      if (!raw) return null;
+      const s = String(raw).trim();
+      if (!s) return null;
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
+        const d = new Date(s.slice(0, 10) + 'T23:59:59-05:00');
+        return isNaN(d.getTime()) ? null : d;
+      }
+      const d = new Date(s);
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    function formatSubDateYmd(raw) {
+      if (!raw) return '';
+      const s = String(raw).trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+      const d = parseSubDateFlexible(s);
+      if (!d) return '';
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
     function updateDeviceStats() {
       const total = devicesData.length;
       let active = 0, pending = 0, blocked = 0;
@@ -6722,8 +6746,8 @@
         if (s === 'ACTIVO' || s === 'ACTIVE') {
           active++;
           if (d.expiresAt) {
-            const expTs = new Date(String(d.expiresAt).replace(' ', 'T') + (String(d.expiresAt).length <= 10 ? 'T23:59:59' : '')).getTime();
-            const diffDays = isNaN(expTs) ? null : Math.ceil((expTs - Date.now()) / 86400000);
+            const expD = parseSubDateFlexible(d.expiresAt);
+            const diffDays = expD ? Math.ceil((expD.getTime() - Date.now()) / 86400000) : null;
             if (diffDays !== null && diffDays <= 7) subRed++;
             else if (diffDays !== null && diffDays <= 30) subYellow++;
             else subGreen++;
@@ -6916,8 +6940,9 @@
         const isExp = (s === 'EXPIRADO');
         let subTrafficPill = '';
         if (d.expiresAt) {
-          const expStr = String(d.expiresAt).slice(0, 10);
-          const expTs = new Date(String(d.expiresAt).replace(' ', 'T') + (String(d.expiresAt).length <= 10 ? 'T23:59:59' : '')).getTime();
+          const expStr = formatSubDateYmd(d.expiresAt) || String(d.expiresAt).slice(0, 10);
+          const expD = parseSubDateFlexible(d.expiresAt);
+          const expTs = expD ? expD.getTime() : NaN;
           const diffDays = isNaN(expTs) ? null : Math.ceil((expTs - Date.now()) / 86400000);
           let totalPlanTxt = '';
           if (d.registerDate) {
@@ -8486,7 +8511,7 @@
       document.getElementById('devModalModel').value = dev.model || '';
       document.getElementById('devModalStatus').value = (dev.status || 'ACTIVO').toUpperCase();
       document.getElementById('devModalNotes').value = dev.notes || '';
-      const expVal = dev.expiresAt ? String(dev.expiresAt).slice(0, 10) : '';
+      const expVal = formatSubDateYmd(dev.expiresAt);
       const subPresetEl = document.getElementById('devModalSubPreset');
       const expInputEl = document.getElementById('devModalExpiresAt');
       if (expInputEl) expInputEl.value = expVal;
@@ -9039,6 +9064,16 @@
 
       const onSaveResult = (res) => {
         if (res && res.success) {
+          const localMatch = (devicesData || []).find(d => d.mac === mac);
+          if (localMatch) {
+            localMatch.client = client;
+            localMatch.model = model;
+            localMatch.status = status;
+            localMatch.notes = notes;
+            localMatch.expiresAt = expiresAt;
+          }
+          updateDeviceStats();
+          renderDevices();
           showToast('Dispositivo ' + mac + ' guardado exitosamente');
           closeDeviceModal();
           loadDevices();
