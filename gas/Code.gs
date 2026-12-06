@@ -16,7 +16,9 @@ const CONFIG = {
   GITHUB_RELEASE_TAG: 'v1.0.0',
   GITHUB_API_RELEASE: 'https://api.github.com/repos/tdavid1515-bot/apks-aridamotec/releases/latest',
   GITHUB_REPO_URL: 'https://github.com/tdavid1515-bot/apks-aridamotec',
-  ADMIN_PASSWORD: 'Ariadna1528.',
+  ADMIN_PASSWORD: '__HASHED_PROTECTED__',
+  ADMIN_PWD_SALT: '19ffc60136b21063d765844a768e9a30',
+  ADMIN_PWD_HASH: '6a06d4b7f396e19af6f9c3d68475cadcd6daefe1fd59a61adb72225acac39cdf',
   SHEET_NAME: 'Control APKs y Códigos Browsy',
   APP_TITLE: 'ARIDAMOTEC - Gestor de APKs',
   GEMINI_API_KEY: '',
@@ -701,7 +703,7 @@ function doPost(e) {
     Logger.log('GitHub Webhook recibido en doPost. Acción: ' + (postData.action || 'evento'));
     try {
       // 1. Ejecutar sincronización instantánea con GitHub Releases y actualizar la hoja
-      const syncResult = syncApks(CONFIG.ADMIN_PASSWORD, true);
+      const syncResult = syncApks(INTERNAL_EXEC_SECRET, true);
 
       // 2. Invalidar cachés para que las próximas consultas entreguen los datos frescos en el acto
       const cache = CacheService.getScriptCache();
@@ -856,6 +858,16 @@ function doGet(e) {
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
+const INTERNAL_EXEC_SECRET = Utilities.getUuid();
+
+function sha256Hex(str) {
+  const raw = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(str || ''), Utilities.Charset.UTF_8);
+  return raw.map(function(b) {
+    const v = (b < 0 ? b + 256 : b).toString(16);
+    return v.length === 1 ? '0' + v : v;
+  }).join('');
+}
+
 function getAdminPassword() {
   try {
     const props = PropertiesService.getScriptProperties();
@@ -864,11 +876,37 @@ function getAdminPassword() {
   } catch (e) {
     Logger.log('Error leyendo PropertiesService para ADMIN_PASSWORD: ' + e);
   }
-  return CONFIG.ADMIN_PASSWORD;
+  return INTERNAL_EXEC_SECRET;
 }
 
 function verifyAuth(password) {
-  return password === getAdminPassword();
+  if (!password || typeof password !== 'string') return false;
+  if (password === INTERNAL_EXEC_SECRET) return true;
+
+  // Protección anti-fuerza bruta: máximo 8 intentos fallidos en 5 minutos
+  try {
+    const cache = CacheService.getScriptCache();
+    const fails = parseInt(cache.get('auth_fail_count') || '0', 10);
+    if (fails >= 8) return false;
+
+    const props = PropertiesService.getScriptProperties();
+    const custom = props.getProperty('ADMIN_PASSWORD');
+    let ok = false;
+    if (custom && custom.trim() !== '') {
+      ok = (password === custom.trim());
+    } else {
+      ok = (sha256Hex(CONFIG.ADMIN_PWD_SALT + password) === CONFIG.ADMIN_PWD_HASH);
+    }
+
+    if (!ok) {
+      cache.put('auth_fail_count', String(fails + 1), 300);
+    } else if (fails > 0) {
+      cache.remove('auth_fail_count');
+    }
+    return ok;
+  } catch (e) {
+    return sha256Hex(CONFIG.ADMIN_PWD_SALT + password) === CONFIG.ADMIN_PWD_HASH;
+  }
 }
 
 function getAuthorizedEmail() {
@@ -1038,13 +1076,10 @@ function verifyRecoveryCode(otpInput) {
   props.deleteProperty('RECOVERY_EXPIRY');
   props.deleteProperty('RECOVERY_ATTEMPTS');
 
-  const currentPassword = getAdminPassword();
-
   return {
     success: true,
     resetToken: resetToken,
-    currentPassword: currentPassword,
-    message: 'Código verificado con éxito.'
+    message: 'Código verificado con éxito. Ingresa tu nueva contraseña.'
   };
 }
 
@@ -2240,13 +2275,13 @@ function getSyncInterval() {
   return 5;
 }
 
-function setup5MinuteTrigger() { setSyncInterval(CONFIG.ADMIN_PASSWORD, 5); }
-function setup10MinuteTrigger() { setSyncInterval(CONFIG.ADMIN_PASSWORD, 10); }
-function setup15MinuteTrigger() { setSyncInterval(CONFIG.ADMIN_PASSWORD, 15); }
-function setup30MinuteTrigger() { setSyncInterval(CONFIG.ADMIN_PASSWORD, 30); }
-function setup1HourTrigger() { setSyncInterval(CONFIG.ADMIN_PASSWORD, 60); }
-function setup6HourTrigger() { setSyncInterval(CONFIG.ADMIN_PASSWORD, 360); }
-function setup12HourTrigger() { setSyncInterval(CONFIG.ADMIN_PASSWORD, 720); }
+function setup5MinuteTrigger() { setSyncInterval(INTERNAL_EXEC_SECRET, 5); }
+function setup10MinuteTrigger() { setSyncInterval(INTERNAL_EXEC_SECRET, 10); }
+function setup15MinuteTrigger() { setSyncInterval(INTERNAL_EXEC_SECRET, 15); }
+function setup30MinuteTrigger() { setSyncInterval(INTERNAL_EXEC_SECRET, 30); }
+function setup1HourTrigger() { setSyncInterval(INTERNAL_EXEC_SECRET, 60); }
+function setup6HourTrigger() { setSyncInterval(INTERNAL_EXEC_SECRET, 360); }
+function setup12HourTrigger() { setSyncInterval(INTERNAL_EXEC_SECRET, 720); }
 
 // ============================================================================
 // CLASIFICADOR INTELIGENTE DE CATEGORÍAS (IDÉNTICO A LA APP ANDROID TV)
