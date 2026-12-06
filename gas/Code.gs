@@ -2589,12 +2589,15 @@ function getOrCreateMacSheet() {
       'Espacio_Libre_MB',
       'Espacio_Total_MB',
       'Comando_Pendiente',
-      'Apks_Deshabilitadas_JSON'
+      'Apks_Deshabilitadas_JSON',
+      'Telemetria_JSON',
+      'Suscripcion_Expira',
+      'Apps_Suscripciones_JSON'
     ]);
-    sheet.getRange(1, 1, 1, 12).setFontWeight('bold').setBackground('#0f172a').setFontColor('#00e5ff');
+    sheet.getRange(1, 1, 1, 15).setFontWeight('bold').setBackground('#0f172a').setFontColor('#00e5ff');
     sheet.setFrozenRows(1);
   } else {
-    // Si la hoja ya existe, asegurar cabeceras de columnas 8 a 12
+    // Si la hoja ya existe, asegurar cabeceras de columnas 8 a 15
     if (sheet.getLastColumn() < 8) {
       sheet.getRange(1, 8).setValue('Apps_Instaladas').setFontWeight('bold').setBackground('#0f172a').setFontColor('#00e5ff');
     }
@@ -2609,6 +2612,15 @@ function getOrCreateMacSheet() {
     }
     if (sheet.getLastColumn() < 12) {
       sheet.getRange(1, 12).setValue('Apks_Deshabilitadas_JSON').setFontWeight('bold').setBackground('#0f172a').setFontColor('#00e5ff');
+    }
+    if (sheet.getLastColumn() < 13) {
+      sheet.getRange(1, 13).setValue('Telemetria_JSON').setFontWeight('bold').setBackground('#0f172a').setFontColor('#00e5ff');
+    }
+    if (sheet.getLastColumn() < 14) {
+      sheet.getRange(1, 14).setValue('Suscripcion_Expira').setFontWeight('bold').setBackground('#0f172a').setFontColor('#00e5ff');
+    }
+    if (sheet.getLastColumn() < 15) {
+      sheet.getRange(1, 15).setValue('Apps_Suscripciones_JSON').setFontWeight('bold').setBackground('#0f172a').setFontColor('#00e5ff');
     }
   }
   return sheet;
@@ -2741,13 +2753,33 @@ function checkDeviceMac(mac, model, storageFree, storageTotal, telemetryObj) {
       }
 
       // Si hay registros duplicados para esta misma MAC, conservar solo el principal (preferir ACTIVO si existe)
-      const primaryIndex = (activeIndex !== -1) ? activeIndex : (matchedIndices.length > 0 ? matchedIndices[0] : -1);
-      if (matchedIndices.length > 1) {
+      let primaryIndex = (activeIndex !== -1) ? activeIndex : (matchedIndices.length > 0 ? matchedIndices[0] : -1);
+      if (matchedIndices.length > 1 && primaryIndex !== -1) {
         let toDelete = matchedIndices.filter(function(idx) { return idx !== primaryIndex; });
-        toDelete.sort(function(a, b) { return b - a; });
+        let mergedExp = formatSheetDateString(data[primaryIndex][13]);
+        let mergedAppSubs = String(data[primaryIndex][14] || '').trim();
         for (let d = 0; d < toDelete.length; d++) {
+          const dupIdx = toDelete[d];
+          if (!mergedExp && data[dupIdx][13]) mergedExp = formatSheetDateString(data[dupIdx][13]);
+          if ((!mergedAppSubs || mergedAppSubs === '{}') && data[dupIdx][14]) mergedAppSubs = String(data[dupIdx][14]).trim();
+        }
+        if (mergedExp) {
+          const c14 = sheet.getRange(primaryIndex + 1, 14);
+          c14.setNumberFormat('@');
+          c14.setValue(mergedExp);
+          data[primaryIndex][13] = mergedExp;
+        }
+        if (mergedAppSubs && mergedAppSubs !== '{}') {
+          sheet.getRange(primaryIndex + 1, 15).setValue(mergedAppSubs);
+          data[primaryIndex][14] = mergedAppSubs;
+        }
+        toDelete.sort(function(a, b) { return b - a; });
+        let deletedAbove = 0;
+        for (let d = 0; d < toDelete.length; d++) {
+          if (toDelete[d] < primaryIndex) deletedAbove++;
           sheet.deleteRow(toDelete[d] + 1);
         }
+        primaryIndex = primaryIndex - deletedAbove;
       }
       if (primaryIndex !== -1) {
         const row = primaryIndex + 1;
@@ -3067,15 +3099,35 @@ function getMacDevicesList(password) {
       };
 
       if (!macMap[norm]) {
-        macMap[norm] = { item: item, rowIndex: i + 1 };
+        macMap[norm] = { item: item, rowIndex: i + 1, rawExp: formatSheetDateString(row[13]), rawSubs: String(row[14] || '').trim() };
       } else {
         // Si ya existía un registro para esta MAC:
         // Si el actual es ACTIVO y el guardado era PENDIENTE, conservamos el ACTIVO y marcamos el anterior para borrar
-        const prevStatus = macMap[norm].item.status;
+        const prev = macMap[norm];
+        const prevStatus = prev.item.status;
+        const currExp = formatSheetDateString(row[13]);
+        const currSubs = String(row[14] || '').trim();
         if ((status === 'ACTIVO' || status === 'ACTIVE') && prevStatus !== 'ACTIVO' && prevStatus !== 'ACTIVE') {
-          duplicateRowsToDelete.push(macMap[norm].rowIndex);
-          macMap[norm] = { item: item, rowIndex: i + 1 };
+          if (!item.expiresAt && prev.item.expiresAt) {
+            item.expiresAt = prev.item.expiresAt;
+            const c14 = sheet.getRange(i + 1, 14); c14.setNumberFormat('@'); c14.setValue(item.expiresAt);
+          }
+          if ((!currSubs || currSubs === '{}') && prev.rawSubs && prev.rawSubs !== '{}') {
+            item.appSubscriptions = prev.item.appSubscriptions;
+            const c15 = sheet.getRange(i + 1, 15); c15.setNumberFormat('@'); c15.setValue(prev.rawSubs);
+          }
+          duplicateRowsToDelete.push(prev.rowIndex);
+          macMap[norm] = { item: item, rowIndex: i + 1, rawExp: item.expiresAt, rawSubs: currSubs || prev.rawSubs };
         } else {
+          if (!prev.item.expiresAt && currExp) {
+            prev.item.expiresAt = currExp;
+            const c14 = sheet.getRange(prev.rowIndex, 14); c14.setNumberFormat('@'); c14.setValue(currExp);
+          }
+          if ((!prev.rawSubs || prev.rawSubs === '{}') && currSubs && currSubs !== '{}') {
+            prev.item.appSubscriptions = item.appSubscriptions;
+            prev.rawSubs = currSubs;
+            const c15 = sheet.getRange(prev.rowIndex, 15); c15.setNumberFormat('@'); c15.setValue(currSubs);
+          }
           duplicateRowsToDelete.push(i + 1);
         }
       }
@@ -3111,36 +3163,51 @@ function saveOrUpdateMac(password, data) {
   const nowStr = Utilities.formatDate(new Date(), 'GMT-5', 'yyyy-MM-dd HH:mm:ss');
 
   const sheet = getOrCreateMacSheet();
-  let foundRow = -1;
-  const targetNormMac = normalizeMac(mac);
-  if (status === 'ACTIVO') {
-    unblacklistMac(targetNormMac);
-  }
-  if (sheet.getLastRow() > 1) {
-    const values = sheet.getDataRange().getValues();
-    for (let i = 1; i < values.length; i++) {
-      if (normalizeMac(values[i][0]) === targetNormMac) {
-        foundRow = i + 1;
-        break;
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(12000);
+  } catch (eLock) {}
+
+  try {
+    const matchedRows = [];
+    const targetNormMac = normalizeMac(mac);
+    if (status === 'ACTIVO') {
+      unblacklistMac(targetNormMac);
+    }
+    if (sheet.getLastRow() > 1) {
+      const values = sheet.getDataRange().getValues();
+      for (let i = 1; i < values.length; i++) {
+        if (normalizeMac(values[i][0]) === targetNormMac) {
+          matchedRows.push(i + 1);
+        }
       }
     }
-  }
 
-  if (foundRow > 0) {
-    sheet.getRange(foundRow, 2).setValue(client);
-    if (model) sheet.getRange(foundRow, 3).setValue(model);
-    sheet.getRange(foundRow, 4).setValue(status);
-    sheet.getRange(foundRow, 6).setValue(nowStr);
-    sheet.getRange(foundRow, 7).setValue(notes);
-    if (hasExpiresParam) {
-      const expCell = sheet.getRange(foundRow, 14);
-      expCell.setNumberFormat('@');
-      expCell.setValue(expiresAt);
+    if (matchedRows.length > 0) {
+      // Actualizar todas las filas coincidentes para que ninguna duplicada sobrescriba después
+      for (let m = 0; m < matchedRows.length; m++) {
+        const foundRow = matchedRows[m];
+        sheet.getRange(foundRow, 2).setValue(client);
+        if (model) sheet.getRange(foundRow, 3).setValue(model);
+        sheet.getRange(foundRow, 4).setValue(status);
+        sheet.getRange(foundRow, 6).setValue(nowStr);
+        sheet.getRange(foundRow, 7).setValue(notes);
+        if (hasExpiresParam) {
+          const expCell = sheet.getRange(foundRow, 14);
+          expCell.setNumberFormat('@');
+          expCell.setValue(expiresAt);
+        }
+      }
+    } else {
+      sheet.appendRow([mac, client, model, status, nowStr, nowStr, notes, '[]', 0, 0, '', '[]', '', expiresAt, '{}']);
+      const lastR = sheet.getLastRow();
+      sheet.getRange(lastR, 14).setNumberFormat('@').setValue(expiresAt);
     }
-  } else {
-    sheet.appendRow([mac, client, model, status, nowStr, nowStr, notes, '[]', 0, 0, '', '[]', '', expiresAt, '{}']);
+    SpreadsheetApp.flush();
+    return { success: true, message: 'Dispositivo guardado correctamente', mac: mac, status: status, expiresAt: expiresAt };
+  } finally {
+    try { lock.releaseLock(); } catch (eRel) {}
   }
-  return { success: true, message: 'Dispositivo guardado correctamente', mac: mac, status: status, expiresAt: expiresAt };
 }
 
 function formatSheetDateString(val) {
@@ -3177,36 +3244,52 @@ function setDeviceAppSubscription(password, mac, fileName, packageName, expiresA
   }
   const cleanExp = String(expiresAt || '').trim();
   const sheet = getOrCreateMacSheet();
-  if (sheet.getLastRow() > 1) {
-    const values = sheet.getDataRange().getValues();
-    for (let i = 1; i < values.length; i++) {
-      if (normalizeMac(values[i][0]) === targetNormMac) {
-        let subs = {};
-        const raw = values[i][14];
-        if (raw && String(raw).trim().length > 0) {
-          try {
-            const p = (typeof raw === 'string') ? JSON.parse(raw) : raw;
-            if (p && typeof p === 'object') subs = p;
-          } catch (e) {}
-        }
-        if (!cleanExp) {
-          delete subs[key];
-          if (packageName && String(packageName).trim()) {
-            delete subs[String(packageName).trim().toLowerCase()];
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(12000);
+  } catch (eLock) {}
+
+  try {
+    if (sheet.getLastRow() > 1) {
+      const values = sheet.getDataRange().getValues();
+      let updatedSubs = null;
+      for (let i = 1; i < values.length; i++) {
+        if (normalizeMac(values[i][0]) === targetNormMac) {
+          let subs = {};
+          const raw = values[i][14];
+          if (raw && String(raw).trim().length > 0) {
+            try {
+              const p = (typeof raw === 'string') ? JSON.parse(raw) : raw;
+              if (p && typeof p === 'object') subs = p;
+            } catch (e) {}
           }
-        } else {
-          subs[key] = cleanExp;
-          if (packageName && String(packageName).trim()) {
-            subs[String(packageName).trim().toLowerCase()] = cleanExp;
+          if (!cleanExp) {
+            delete subs[key];
+            if (packageName && String(packageName).trim()) {
+              delete subs[String(packageName).trim().toLowerCase()];
+            }
+          } else {
+            subs[key] = cleanExp;
+            if (packageName && String(packageName).trim()) {
+              subs[String(packageName).trim().toLowerCase()] = cleanExp;
+            }
           }
+          const cell15 = sheet.getRange(i + 1, 15);
+          cell15.setNumberFormat('@');
+          cell15.setValue(JSON.stringify(subs));
+          updatedSubs = subs;
         }
-        sheet.getRange(i + 1, 15).setValue(JSON.stringify(subs));
+      }
+      if (updatedSubs !== null) {
+        SpreadsheetApp.flush();
         sendRemoteCommand(password, cleanMac, { action: 'sync_catalog_restrictions' });
-        return { success: true, mac: cleanMac, key: key, expiresAt: cleanExp, appSubscriptions: subs };
+        return { success: true, mac: cleanMac, key: key, expiresAt: cleanExp, appSubscriptions: updatedSubs };
       }
     }
+    return { success: false, error: 'Dispositivo MAC no encontrado' };
+  } finally {
+    try { lock.releaseLock(); } catch (eRel) {}
   }
-  return { success: false, error: 'Dispositivo MAC no encontrado' };
 }
 
 function toggleMacStatus(password, mac, newStatus) {

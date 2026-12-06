@@ -4357,7 +4357,7 @@
         _call(url, retryCount = 1) {
           const s = this._success;
           const f = this._failure;
-          fetch(url)
+          fetch(url, { cache: 'no-store' })
             .then(r => {
               if (!r.ok) throw new Error('HTTP ' + r.status);
               return r.json();
@@ -4418,10 +4418,10 @@
           this._call(GAS_URL + '?action=recoveryReset&token=' + encodeURIComponent(token) + '&newPwd=' + encodeURIComponent(newPwd));
         }
         getMacList(pwd) {
-          this._call(GAS_URL + '?action=macList&pwd=' + encodeURIComponent(pwd));
+          this._call(GAS_URL + '?action=macList&pwd=' + encodeURIComponent(pwd) + '&_t=' + Date.now());
         }
         getMacDevicesList(pwd) {
-          this._call(GAS_URL + '?action=macList&pwd=' + encodeURIComponent(pwd));
+          this._call(GAS_URL + '?action=macList&pwd=' + encodeURIComponent(pwd) + '&_t=' + Date.now());
         }
         saveMac(pwd, data) {
           let q = '&mac=' + encodeURIComponent(data.mac || '') +
@@ -4429,6 +4429,10 @@
                   '&model=' + encodeURIComponent(data.model || '') +
                   '&status=' + encodeURIComponent(data.status || '') +
                   '&notes=' + encodeURIComponent(data.notes || '');
+          if (data.expiresAt !== undefined) {
+            q += '&expiresAt=' + encodeURIComponent(data.expiresAt || '');
+          }
+          q += '&_t=' + Date.now();
           this._call(GAS_URL + '?action=saveMac&pwd=' + encodeURIComponent(pwd) + q);
         }
         saveOrUpdateMac(pwd, data) {
@@ -6694,8 +6698,8 @@
         console.warn('Error loadDevices via gas handler:', err);
       }
 
-      // Fallback seguro universal vía fetch
-      fetch(GAS_URL + '?action=macList&pwd=' + encodeURIComponent(savedPwd))
+      // Fallback seguro universal vía fetch (siempre fresco sin caché del navegador)
+      fetch(GAS_URL + '?action=macList&pwd=' + encodeURIComponent(savedPwd) + '&_t=' + Date.now(), { cache: 'no-store' })
         .then(r => r.json())
         .then(res => {
           if (res && res.success) {
@@ -7793,15 +7797,18 @@
             '&mac=' + encodeURIComponent(mac) +
             '&fileName=' + encodeURIComponent(fileName) +
             '&packageName=' + encodeURIComponent(pkgName || '') +
-            '&expiresAt=' + encodeURIComponent(finalExp))
+            '&expiresAt=' + encodeURIComponent(finalExp) +
+            '&_t=' + Date.now(), { cache: 'no-store' })
         .then(r => r.json())
         .then(res => {
           if (res && res.success) {
             currentDevice.appSubscriptions = res.appSubscriptions || {};
             const dMatch = devicesData.find(x => x.mac === mac);
             if (dMatch) dMatch.appSubscriptions = currentDevice.appSubscriptions;
+            try { safeStorage.setItem('arida_cache_devices_v1', JSON.stringify(devicesData)); } catch (eCache) {}
             showToast(finalExp ? ('✅ Suscripción activa hasta ' + finalExp.slice(0, 10)) : '✅ Suscripción ilimitada restaurada');
             filterCatalogApps();
+            loadDevices();
           } else {
             showToast('❌ ' + (res && res.error ? res.error : 'Error guardando suscripción'), true);
           }
@@ -9072,11 +9079,12 @@
             localMatch.notes = notes;
             localMatch.expiresAt = expiresAt;
           }
+          try { safeStorage.setItem('arida_cache_devices_v1', JSON.stringify(devicesData)); } catch (eDevCache) {}
           updateDeviceStats();
           renderDevices();
           showToast('Dispositivo ' + mac + ' guardado exitosamente');
           closeDeviceModal();
-          loadDevices();
+          setTimeout(() => loadDevices(), 450);
         } else {
           showToast(res ? res.error : 'Error al guardar dispositivo', true);
         }
