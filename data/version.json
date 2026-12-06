@@ -1,6 +1,6 @@
 {
   "success": true,
-  "latestVersionCode": 42,
+  "latestVersionCode": 44,
   "latestVersionName": "1.5.5",
   "downloadUrl": "https://aridamotec-cdn.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_1.5.5.apk",
   "changelog": "• Nueva categoría independiente Anime y categorías dinámicas.\n• Búsqueda global mejorada en todo el catálogo y navegación D-Pad optimizada.\n• Validación inteligente de almacenamiento previo a descargas y mayor estabilidad.",
