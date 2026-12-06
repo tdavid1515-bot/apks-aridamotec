@@ -464,5 +464,33 @@
     "versionName": "1.2.2",
     "versionCode": "5",
     "iconAsset": "icons/elotv_1_2_2.png"
+  },
+  "ATV.LAUNCHER.v0.1.43-pro.apk": {
+    "cleanName": "ATV LAUNCHER v0 1 43 pro",
+    "packageName": "ca.dstudio.atvlauncher.pro",
+    "versionName": "0.1.43-pro",
+    "versionCode": "30003348",
+    "iconAsset": "icons/atv_launcher_v0_1_43_pro.png"
+  },
+  "BIXPLUS_1.59.apk": {
+    "cleanName": "BIXPLUS 1 59",
+    "packageName": "com.bixmax.global",
+    "versionName": "1.59",
+    "versionCode": "10019",
+    "iconAsset": "icons/bixplus_1_59.png"
+  },
+  "Kawaii.Animes.apk": {
+    "cleanName": "Kawaii Animes",
+    "packageName": "com.darkdeveloper.kawaiianimes",
+    "versionName": "2.1.4",
+    "versionCode": "30",
+    "iconAsset": "icons/kawaii_animes.png"
+  },
+  "KawaiiAnimes_FCZ.apk": {
+    "cleanName": "KawaiiAnimes FCZ",
+    "packageName": "com.darkdeveloper.kawaiianimes",
+    "versionName": "2.1.4",
+    "versionCode": "30",
+    "iconAsset": "icons/kawaiianimes_fcz.png"
   }
 }
