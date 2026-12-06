@@ -169,22 +169,15 @@ export default {
       const uniqueCandidates = Array.from(new Set(candidates));
 
       for (const cand of uniqueCandidates) {
-        const iconUrl = `https://raw.githubusercontent.com/${CONFIG.GITHUB_OWNER}/${CONFIG.GITHUB_REPO}/${CONFIG.DEFAULT_BRANCH}/icons/${encodeURIComponent(cand)}?cv=3`;
+        const iconUrl = `https://raw.githubusercontent.com/${CONFIG.GITHUB_OWNER}/${CONFIG.GITHUB_REPO}/${CONFIG.DEFAULT_BRANCH}/icons/${encodeURIComponent(cand)}`;
         try {
           let iconRes = await fetch(iconUrl, {
             headers: { 'User-Agent': 'Aridamotec-CDN-Client/1.1', 'Accept': '*/*' },
             cf: {
               cacheEverything: true,
-              cacheTtlByStatus: { '200-299': 300, '404': 0, '500-599': 0 }
+              cacheTtlByStatus: { '200-299': 604800, '404': 60, '500-599': 0 }
             }
           });
-          if (!iconRes.ok) {
-            // Reintento fresco sin caché por si el icono fue recién subido a GitHub
-            iconRes = await fetch(`${iconUrl}?t=${Date.now()}`, {
-              headers: { 'User-Agent': 'Aridamotec-CDN-Client/1.1', 'Accept': '*/*' },
-              cf: { cacheTtl: 0, cacheEverything: false }
-            });
-          }
           if (iconRes.ok) {
             const cleanH = new Headers();
             cleanH.set('Content-Type', iconRes.headers.get('content-type') || 'image/png');
@@ -192,7 +185,7 @@ export default {
             if (cl) cleanH.set('Content-Length', cl);
             cleanH.set('Server', CONFIG.SERVER_HEADER);
             cleanH.set('Access-Control-Allow-Origin', '*');
-            cleanH.set('Cache-Control', 'public, max-age=300');
+            cleanH.set('Cache-Control', 'public, max-age=604800, s-maxage=604800');
             return new Response(iconRes.body, { status: 200, headers: cleanH });
           }
         } catch (e) {}
@@ -429,19 +422,28 @@ async function fetchGitHubReleasesReliable() {
  */
 async function handleSanitizedCatalog(request, currentUrl) {
   const hostBase = `${currentUrl.protocol}//${currentUrl.host}`;
+  const pagesBase = 'https://aridamotec.aridamotec.workers.dev';
   const now = Date.now();
-
-  // Si la caché perimetral está fresca (menos de 30 segundos) y no se pide ?fresh=1, retornarla de inmediato (0ms de latencia)
   const forceFresh = currentUrl && currentUrl.searchParams && currentUrl.searchParams.get('fresh') === '1';
-  if (!forceFresh && edgeCatalogCache.data && (now - edgeCatalogCache.timestamp < 30000)) {
-    return new Response(JSON.stringify(edgeCatalogCache.data, null, 2), {
-      headers: {
-        'Content-Type': 'application/json',
-        'Server': CONFIG.SERVER_HEADER,
-        'Access-Control-Allow-Origin': '*',
-        'Cache-Control': 'no-cache, no-store, must-revalidate, max-age=0'
-      }
-    });
+
+  // 1. Verificar Edge Cache real de Cloudflare (caches.default) salvo ?fresh=1
+  const edgeCacheKey = new Request(`${hostBase}/catalog`, { method: 'GET' });
+  if (!forceFresh) {
+    try {
+      const cachedResp = await caches.default.match(edgeCacheKey);
+      if (cachedResp) return cachedResp;
+    } catch (eCache) {}
+
+    if (edgeCatalogCache.data && (now - edgeCatalogCache.timestamp < 60000)) {
+      return new Response(JSON.stringify(edgeCatalogCache.data, null, 2), {
+        headers: {
+          'Content-Type': 'application/json',
+          'Server': CONFIG.SERVER_HEADER,
+          'Access-Control-Allow-Origin': '*',
+          'Cache-Control': 'public, max-age=60, s-maxage=60'
+        }
+      });
+    }
   }
 
   const originGasUrl = `${CONFIG.GAS_API_URL}?action=guest&_t=${now}`;
@@ -503,17 +505,29 @@ async function handleSanitizedCatalog(request, currentUrl) {
       cleanItem.directDownloadUrl = directUrl;
 
       const rawIcon = cleanItem.iconUrl || cleanItem.icon || '';
-      if (rawIcon && String(rawIcon).includes('github')) {
+      if (rawIcon && (String(rawIcon).includes('github') || String(rawIcon).includes('workers.dev'))) {
         const parts = String(rawIcon).split('/');
-        cleanItem.iconUrl = `${hostBase}/icons/${parts[parts.length - 1]}`;
+        const iconFile = parts[parts.length - 1].split('?')[0];
+        cleanItem.iconUrl = `${pagesBase}/icons/${iconFile}`;
         if (cleanItem.icon) cleanItem.icon = cleanItem.iconUrl;
       } else if (!cleanItem.iconUrl) {
         const iconName = lower.replace(/\.(apk|xapk)$/i, '').replace(/[^a-z0-9_]/g, '_') + '.png';
-        cleanItem.iconUrl = `${hostBase}/icons/${iconName}`;
+        cleanItem.iconUrl = `${pagesBase}/icons/${iconName}`;
       }
       if (cleanItem.iconUrl && !String(cleanItem.iconUrl).includes('?')) {
-        cleanItem.iconUrl = `${cleanItem.iconUrl}?v=3`;
+        cleanItem.iconUrl = `${cleanItem.iconUrl}?v=4`;
         if (cleanItem.icon) cleanItem.icon = cleanItem.iconUrl;
+      }
+
+      // Gate estricto "Lista para publicar": exigir código Browsy, descripción real y categoría
+      const codeStr = String(cleanItem.browsyCode || '').trim();
+      const descStr = String(cleanItem.aiDescription || '').trim();
+      const catStr = String(cleanItem.category || '').trim();
+      const hasValidCode = codeStr.length > 0 && !codeStr.toLowerCase().includes('pend');
+      const hasValidDesc = descStr.length >= 15 && !descStr.includes('Aplicación oficial disponible en catálogo');
+      const hasValidCat = catStr.length > 0;
+      if (!hasValidCode || !hasValidDesc || !hasValidCat) {
+        continue;
       }
 
       catalogMap.set(lower, cleanItem);
@@ -533,26 +547,8 @@ async function handleSanitizedCatalog(request, currentUrl) {
                 liveReleaseSet.add(lower);
 
                 if (!catalogMap.has(lower)) {
-                  // Nueva APK en Releases que aún no estaba en el catálogo: incorporarla de inmediato
-                  const cleanName = fname.replace(/\.(apk|xapk)$/i, '').replace(/[-_.]+/g, ' ').replace(/\b(v?\d+(\.\d+)+)\b/gi, '').trim() || fname;
-                  const directUrl = `${hostBase}/apk/${encodeURIComponent(fname)}`;
-                  const iconName = lower.replace(/\.(apk|xapk)$/i, '').replace(/[^a-z0-9_]/g, '_') + '.png';
-                  catalogMap.set(lower, {
-                    id: String(a.id || Date.now()),
-                    cleanName: cleanName,
-                    fileName: fname,
-                    iconUrl: `${hostBase}/icons/${iconName}`,
-                    downloadUrl: directUrl,
-                    directUrl: directUrl,
-                    directDownloadUrl: directUrl,
-                    size: a.size || 0,
-                    sizeFormatted: a.size ? (a.size / 1048576).toFixed(1) + ' MB' : '0 MB',
-                    status: 'active',
-                    createdAt: a.updated_at || new Date().toISOString(),
-                    aiDescription: `${cleanName}: Aplicación oficial disponible en catálogo.`,
-                    category: '🎮 Juegos',
-                    author: 'Oficial'
-                  });
+                  // Gate estricto: NO publicar en TV APKs recién subidas sin completar en Web Admin
+                  continue;
                 } else {
                   // Actualizar tamaño exacto de bytes desde GitHub Releases
                   const existing = catalogMap.get(lower);
@@ -607,14 +603,18 @@ async function handleSanitizedCatalog(request, currentUrl) {
       timestamp: Date.now()
     };
 
-    return new Response(JSON.stringify(finalData, null, 2), {
+    const catalogResp = new Response(JSON.stringify(finalData, null, 2), {
       headers: {
         'Content-Type': 'application/json',
         'Server': CONFIG.SERVER_HEADER,
         'Access-Control-Allow-Origin': '*',
-        'Cache-Control': 'no-cache, no-store, must-revalidate, max-age=0'
+        'Cache-Control': 'public, max-age=60, s-maxage=60'
       }
     });
+    try {
+      await caches.default.put(edgeCacheKey, catalogResp.clone());
+    } catch (ePut) {}
+    return catalogResp;
   } catch (err) {
     if (edgeCatalogCache.data) {
       return new Response(JSON.stringify(edgeCatalogCache.data, null, 2), {

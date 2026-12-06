@@ -4,7 +4,7 @@ const b64 = fs.readFileSync('public/logo_thumb_b64.txt', 'utf8').trim();
 
 // Cargar metadatos dinámicos de versión oficial de la App TV desde version.json
 let tvVersionName = '1.4.6';
-let tvDownloadUrl = `https://aridamotec-cdn.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_${tvVersionName}.apk`;
+let tvDownloadUrl = `https://aridamotec-edge.aridamotec.workers.dev/apk/ARIDAMOTEC_TV_${tvVersionName}.apk`;
 
 try {
   if (fs.existsSync('version.json')) {
@@ -28,8 +28,8 @@ const redirectHtml = `<!DOCTYPE html>
   <meta name="description" content="ARIDAMOTEC: Panel de administración en la nube para gestionar APKs de Android TV, códigos Browsy y control remoto de dispositivos.">
   <meta property="og:title" content="ARIDAMOTEC | Panel de Administración">
   <meta property="og:description" content="ARIDAMOTEC: Panel de administración en la nube para gestionar APKs de Android TV, códigos Browsy y control remoto de dispositivos.">
-  <meta property="og:image" content="https://aridamotec-cdn.aridamotec.workers.dev/og.jpg">
-  <meta property="og:url" content="https://aridamotec-cdn.aridamotec.workers.dev/admin">
+  <meta property="og:image" content="https://aridamotec.aridamotec.workers.dev/og.jpg">
+  <meta property="og:url" content="https://aridamotec.aridamotec.workers.dev/admin">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">

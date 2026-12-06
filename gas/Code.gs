@@ -829,6 +829,8 @@ function doGet(e) {
       res = toggleMacStatus(e.parameter.pwd, e.parameter.mac, e.parameter.status);
     } else if (act === 'toggleDeviceCatalogRestriction') {
       res = toggleDeviceCatalogRestriction(e.parameter.pwd, e.parameter.mac, e.parameter.fileName, e.parameter.block);
+    } else if (act === 'setDeviceAppSubscription') {
+      res = setDeviceAppSubscription(e.parameter.pwd, e.parameter.mac, e.parameter.fileName, e.parameter.packageName, e.parameter.expiresAt);
     } else if (act === 'deleteMac') {
       res = deleteMacDevice(e.parameter.pwd, e.parameter.mac);
     } else if (act === 'recoveryRequest') {
@@ -2541,7 +2543,22 @@ function checkDeviceMac(mac, model, storageFree, storageTotal, telemetryObj) {
           } catch (eTel) {}
         }
         const client = String(data[primaryIndex][1] || 'Cliente Aridamotec').trim();
-        const status = String(data[primaryIndex][3] || 'PENDIENTE').trim().toUpperCase();
+        let status = String(data[primaryIndex][3] || 'PENDIENTE').trim().toUpperCase();
+        const expiresAtStr = String(data[primaryIndex][13] || '').trim();
+        let remainingDays = -1;
+        if (expiresAtStr && (status === 'ACTIVO' || status === 'ACTIVE')) {
+          const expDate = parseSubscriptionDate(expiresAtStr);
+          if (expDate) {
+            const diffMs = expDate.getTime() - Date.now();
+            if (diffMs <= 0) {
+              status = 'EXPIRADO';
+              sheet.getRange(row, 4).setValue('EXPIRADO');
+              remainingDays = 0;
+            } else {
+              remainingDays = Math.ceil(diffMs / 86400000);
+            }
+          }
+        }
         const isAuth = (status === 'ACTIVO' || status === 'ACTIVE');
 
         // Consultar si hay orden remota pendiente para este dispositivo
@@ -2567,14 +2584,54 @@ function checkDeviceMac(mac, model, storageFree, storageTotal, telemetryObj) {
           } catch (eD) {}
         }
 
+        // Evaluar suscripciones por aplicación individual (col 15)
+        let appSubscriptions = {};
+        const expiredApks = [];
+        const rawAppSubs = data[primaryIndex][14];
+        if (rawAppSubs && String(rawAppSubs).trim().length > 0) {
+          try {
+            const parsedSubs = (typeof rawAppSubs === 'string') ? JSON.parse(rawAppSubs) : rawAppSubs;
+            if (parsedSubs && typeof parsedSubs === 'object') {
+              Object.keys(parsedSubs).forEach(function(appKey) {
+                const subExpStr = String(parsedSubs[appKey] || '').trim();
+                const subExpDate = parseSubscriptionDate(subExpStr);
+                if (subExpDate) {
+                  const subDiff = subExpDate.getTime() - Date.now();
+                  const subExpired = subDiff <= 0;
+                  appSubscriptions[appKey] = {
+                    expiresAt: subExpStr,
+                    expired: subExpired,
+                    remainingDays: subExpired ? 0 : Math.ceil(subDiff / 86400000)
+                  };
+                  if (subExpired) {
+                    const normKey = String(appKey).trim().toLowerCase();
+                    expiredApks.push(normKey);
+                    if (disabledApks.indexOf(normKey) === -1) {
+                      disabledApks.push(normKey);
+                    }
+                  }
+                }
+              });
+            }
+          } catch (eSub) {}
+        }
+
         const resp = {
           success: true,
           authorized: isAuth,
           status: status,
           client: client,
           mac: cleanMac,
+          expires_at: expiresAtStr,
+          remaining_days: remainingDays,
           disabled_apks: disabledApks,
-          message: isAuth ? 'Dispositivo autorizado' : ('Dispositivo en estado: ' + status)
+          expired_apks: expiredApks,
+          app_subscriptions: appSubscriptions,
+          message: isAuth
+            ? 'Dispositivo autorizado'
+            : (status === 'EXPIRADO'
+              ? 'Tu periodo de suscripción ha vencido. Contacta al administrador para reactivar.'
+              : ('Dispositivo en estado: ' + status))
         };
         if (pendingCommand) {
           resp.remote_command = pendingCommand;
@@ -2734,11 +2791,28 @@ function getMacDevicesList(password) {
         } catch (eT) {}
       }
 
+      let parsedAppSubs = {};
+      const rawAppSubs = row[14];
+      if (rawAppSubs && String(rawAppSubs).trim().length > 0) {
+        try {
+          parsedAppSubs = (typeof rawAppSubs === 'string') ? JSON.parse(rawAppSubs) : rawAppSubs;
+        } catch (eSub) {}
+      }
+
+      let expiresAt = String(row[13] || '').trim();
+      let effectiveStatus = status;
+      if (expiresAt && (effectiveStatus === 'ACTIVO' || effectiveStatus === 'ACTIVE')) {
+        const expD = parseSubscriptionDate(expiresAt);
+        if (expD && expD.getTime() <= Date.now()) {
+          effectiveStatus = 'EXPIRADO';
+        }
+      }
+
       const item = {
         mac: mac,
         client: String(row[1] || ''),
         model: String(row[2] || ''),
-        status: status,
+        status: effectiveStatus,
         registerDate: String(row[4] || ''),
         lastCheck: String(row[5] || ''),
         notes: String(row[6] || ''),
@@ -2747,7 +2821,9 @@ function getMacDevicesList(password) {
         storageTotalMb: Number(row[9]) || 0,
         pendingCommand: String(row[10] || ''),
         disabledApks: disabledApks,
-        telemetry: parsedTelemetry
+        telemetry: parsedTelemetry,
+        expiresAt: expiresAt,
+        appSubscriptions: parsedAppSubs
       };
 
       if (!macMap[norm]) {
@@ -2790,6 +2866,8 @@ function saveOrUpdateMac(password, data) {
   const model = String(data.model || 'Android TV').trim();
   const status = String(data.status || 'ACTIVO').trim().toUpperCase();
   const notes = String(data.notes || '').trim();
+  const hasExpiresParam = (data.expiresAt !== undefined || data.subscriptionExpiresAt !== undefined);
+  const expiresAt = String(data.expiresAt !== undefined ? data.expiresAt : (data.subscriptionExpiresAt || '')).trim();
   const nowStr = Utilities.formatDate(new Date(), 'GMT-5', 'yyyy-MM-dd HH:mm:ss');
 
   const sheet = getOrCreateMacSheet();
@@ -2814,10 +2892,71 @@ function saveOrUpdateMac(password, data) {
     sheet.getRange(foundRow, 4).setValue(status);
     sheet.getRange(foundRow, 6).setValue(nowStr);
     sheet.getRange(foundRow, 7).setValue(notes);
+    if (hasExpiresParam) {
+      sheet.getRange(foundRow, 14).setValue(expiresAt);
+    }
   } else {
-    sheet.appendRow([mac, client, model, status, nowStr, nowStr, notes]);
+    sheet.appendRow([mac, client, model, status, nowStr, nowStr, notes, '[]', 0, 0, '', '[]', '', expiresAt, '{}']);
   }
-  return { success: true, message: 'Dispositivo guardado correctamente', mac: mac, status: status };
+  return { success: true, message: 'Dispositivo guardado correctamente', mac: mac, status: status, expiresAt: expiresAt };
+}
+
+function parseSubscriptionDate(str) {
+  if (!str) return null;
+  const clean = String(str).trim();
+  if (!clean) return null;
+  let iso = clean;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+    iso = clean + 'T23:59:59-05:00';
+  } else if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}(:\d{2})?$/.test(clean)) {
+    iso = clean.replace(/\s+/, 'T') + (clean.length === 16 ? ':00' : '') + '-05:00';
+  }
+  const d = new Date(iso);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function setDeviceAppSubscription(password, mac, fileName, packageName, expiresAt) {
+  if (!verifyAuth(password)) {
+    return { success: false, error: 'No autorizado' };
+  }
+  const cleanMac = String(mac || '').trim().toUpperCase();
+  const targetNormMac = normalizeMac(cleanMac);
+  const key = String(fileName || packageName || '').trim().toLowerCase();
+  if (!cleanMac || !key) {
+    return { success: false, error: 'MAC y aplicación requeridos' };
+  }
+  const cleanExp = String(expiresAt || '').trim();
+  const sheet = getOrCreateMacSheet();
+  if (sheet.getLastRow() > 1) {
+    const values = sheet.getDataRange().getValues();
+    for (let i = 1; i < values.length; i++) {
+      if (normalizeMac(values[i][0]) === targetNormMac) {
+        let subs = {};
+        const raw = values[i][14];
+        if (raw && String(raw).trim().length > 0) {
+          try {
+            const p = (typeof raw === 'string') ? JSON.parse(raw) : raw;
+            if (p && typeof p === 'object') subs = p;
+          } catch (e) {}
+        }
+        if (!cleanExp) {
+          delete subs[key];
+          if (packageName && String(packageName).trim()) {
+            delete subs[String(packageName).trim().toLowerCase()];
+          }
+        } else {
+          subs[key] = cleanExp;
+          if (packageName && String(packageName).trim()) {
+            subs[String(packageName).trim().toLowerCase()] = cleanExp;
+          }
+        }
+        sheet.getRange(i + 1, 15).setValue(JSON.stringify(subs));
+        sendRemoteCommand(password, cleanMac, { action: 'sync_catalog_restrictions' });
+        return { success: true, mac: cleanMac, key: key, expiresAt: cleanExp, appSubscriptions: subs };
+      }
+    }
+  }
+  return { success: false, error: 'Dispositivo MAC no encontrado' };
 }
 
 function toggleMacStatus(password, mac, newStatus) {

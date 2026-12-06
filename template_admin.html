@@ -8,8 +8,8 @@
   <meta name="description" content="ARIDAMOTEC: Panel de administración en la nube para gestionar APKs de Android TV, códigos Browsy y control remoto de dispositivos.">
   <meta property="og:title" content="ARIDAMOTEC | Panel de Administración">
   <meta property="og:description" content="ARIDAMOTEC: Panel de administración en la nube para gestionar APKs de Android TV, códigos Browsy y control remoto de dispositivos.">
-  <meta property="og:image" content="https://aridamotec-cdn.aridamotec.workers.dev/og.jpg">
-  <meta property="og:url" content="https://aridamotec-cdn.aridamotec.workers.dev/admin">
+  <meta property="og:image" content="https://aridamotec.aridamotec.workers.dev/og.jpg">
+  <meta property="og:url" content="https://aridamotec.aridamotec.workers.dev/admin">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -3516,7 +3516,7 @@
   <!-- ================= LOGIN SCREEN ================= -->
   <div id="loginScreen" class="login-overlay">
     <div class="login-card">
-      <img src="/apple-touch-icon.png" onerror="this.onerror=null;this.src='https://aridamotec-cdn.aridamotec.workers.dev/apple-touch-icon.png'" alt="ARIDAMOTEC" class="login-logo">
+      <img src="/apple-touch-icon.png" onerror="this.onerror=null;this.src='https://aridamotec.aridamotec.workers.dev/apple-touch-icon.png'" alt="ARIDAMOTEC" class="login-logo">
       <div class="login-badge">
         <span>⚡</span> GESTOR DE APKS & BROWSY
       </div>
@@ -3608,7 +3608,7 @@
     <!-- Header Superior -->
     <div class="header-top">
       <div class="brand-group">
-        <img src="/apple-touch-icon.png" onerror="this.onerror=null;this.src='https://aridamotec-cdn.aridamotec.workers.dev/apple-touch-icon.png'" alt="ARIDAMOTEC" class="brand-logo-img">
+        <img src="/apple-touch-icon.png" onerror="this.onerror=null;this.src='https://aridamotec.aridamotec.workers.dev/apple-touch-icon.png'" alt="ARIDAMOTEC" class="brand-logo-img">
         <div class="brand-info">
           <div class="brand-badge-row">
             <span id="brandBadge" class="badge-247">● Sincronizado con ARIDAMOTEC Cloud CDN (SSOT)</span>
@@ -3814,8 +3814,23 @@
           <select id="devModalStatus" aria-label="Estado de acceso del dispositivo" style="width:100%; box-sizing:border-box; padding:9px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#0c1220; color:#fff; font-size:13px;">
             <option value="ACTIVO">✅ ACTIVO (Permitir acceso a la app)</option>
             <option value="PENDIENTE">⏳ PENDIENTE (Esperando confirmación)</option>
+            <option value="EXPIRADO">⌛ EXPIRADO (Suscripción vencida)</option>
             <option value="BLOQUEADO">🚫 BLOQUEADO / DESACTIVADO</option>
           </select>
+        </div>
+        <div>
+          <label for="devModalSubPreset" style="font-size:11.5px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:4px;">SUSCRIPCIÓN / TIEMPO DE HABILITACIÓN:</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="devModalSubPreset" onchange="applyDevSubPreset(this.value)" style="flex:1; min-width:160px; box-sizing:border-box; padding:9px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#0c1220; color:#fff; font-size:12.5px;">
+              <option value="custom">📅 Fecha específica / Actual</option>
+              <option value="unlimited">∞ Sin vencimiento (Ilimitado)</option>
+              <option value="30">🗓️ 30 días (1 mes)</option>
+              <option value="90">🗓️ 90 días (3 meses)</option>
+              <option value="180">🗓️ 180 días (6 meses)</option>
+              <option value="365">⭐ 1 año (365 días)</option>
+            </select>
+            <input type="date" id="devModalExpiresAt" style="flex:1; min-width:140px; box-sizing:border-box; padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#0c1220; color:#fff; font-size:12.5px;" title="Fecha de vencimiento de la suscripción">
+          </div>
         </div>
         <div>
           <label style="font-size:11.5px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:4px;">NOTAS / OBSERVACIONES:</label>
@@ -4738,7 +4753,7 @@
       // 3. Fusión en tiempo real con GitHub Releases (a través de Cloudflare CDN enmascarado)
       const mergeLiveReleases = async (res) => {
         try {
-          const relRes = await fetch('https://aridamotec-cdn.aridamotec.workers.dev/releases?t=' + Date.now());
+          const relRes = await fetch('https://aridamotec-edge.aridamotec.workers.dev/releases?t=' + Date.now());
           if (relRes.ok) {
             const releases = await relRes.json();
             const relList = Array.isArray(releases) ? releases : [releases];
@@ -4765,10 +4780,10 @@
                     id: String(asset.id || Date.now()),
                     cleanName: clean,
                     fileName: asset.name,
-                    iconUrl: `https://aridamotec-cdn.aridamotec.workers.dev/icons/${iconName}`,
-                    downloadUrl: `https://aridamotec-cdn.aridamotec.workers.dev/apk/${encodeURIComponent(asset.name)}`,
-                    directUrl: `https://aridamotec-cdn.aridamotec.workers.dev/apk/${encodeURIComponent(asset.name)}`,
-                    directDownloadUrl: `https://aridamotec-cdn.aridamotec.workers.dev/apk/${encodeURIComponent(asset.name)}`,
+                    iconUrl: `https://aridamotec.aridamotec.workers.dev/icons/${iconName}`,
+                    downloadUrl: `https://aridamotec-edge.aridamotec.workers.dev/apk/${encodeURIComponent(asset.name)}`,
+                    directUrl: `https://aridamotec-edge.aridamotec.workers.dev/apk/${encodeURIComponent(asset.name)}`,
+                    directDownloadUrl: `https://aridamotec-edge.aridamotec.workers.dev/apk/${encodeURIComponent(asset.name)}`,
                     size: asset.size || 0,
                     sizeFormatted: asset.size ? (asset.size / 1048576).toFixed(1) + ' MB' : '0 MB',
                     status: 'active',
@@ -4880,9 +4895,9 @@
 
       let cdnDirect = '';
       if (fileName) {
-        cdnDirect = 'https://aridamotec-cdn.aridamotec.workers.dev/apk/' + encodeURIComponent(fileName);
+        cdnDirect = 'https://aridamotec-edge.aridamotec.workers.dev/apk/' + encodeURIComponent(fileName);
       } else if (item.directDownloadUrl || item.directUrl) {
-        cdnDirect = String(item.directDownloadUrl || item.directUrl).replace(/https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\/[^/]+\//, 'https://aridamotec-cdn.aridamotec.workers.dev/apk/');
+        cdnDirect = String(item.directDownloadUrl || item.directUrl).replace(/https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\/[^/]+\//, 'https://aridamotec-edge.aridamotec.workers.dev/apk/');
       }
 
       return {
@@ -5000,6 +5015,43 @@
       return '🛠️ Utilitarios';
     }
 
+    function getAvailableAdminCategories() {
+      const base = [
+        '📺 TV en Vivo',
+        '⚽ Deportes',
+        '🎬 Películas y Series',
+        '⛩️ Anime',
+        '🛠️ Utilitarios',
+        '🎵 Música',
+        '🎮 Juegos',
+        '👶 Infantil'
+      ];
+      const extra = new Set(base);
+      (apksData.active || []).forEach(x => { if (x && x.category) extra.add(x.category); });
+      Object.values(localSavedCategories || {}).forEach(c => { if (c) extra.add(c); });
+      return Array.from(extra);
+    }
+
+    function renderCategorySelectOptions(selectedCat) {
+      const cats = getAvailableAdminCategories();
+      let opts = cats.map(c => `<option value="${escapeHtml(c)}" ${selectedCat === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
+      opts += `<option value="__CREATE_NEW__">➕ Crear nueva categoría...</option>`;
+      return opts;
+    }
+
+    function isApkReadyToPublish(it) {
+      if (!it) return false;
+      const code = String(it.browsyCode || '').trim();
+      const hasCode = code.length > 0 && !code.toLowerCase().includes('pend');
+      const desc = String(it.aiDescription || '').trim();
+      const hasDesc = desc.length >= 15 && !desc.includes('Aplicación oficial disponible en catálogo');
+      const cat = String(it.category || '').trim();
+      const hasCat = cat.length > 0;
+      const icon = String(it.iconUrl || it.icon || '').trim();
+      const hasIcon = icon.length > 0;
+      return hasCode && hasDesc && hasCat && hasIcon;
+    }
+
     function renderAdminCategoryChips() {
       const container = document.getElementById('adminCategoryChips');
       if (!container) return;
@@ -5011,6 +5063,7 @@
         '📺 TV en Vivo',
         '⚽ Deportes',
         '🎬 Películas y Series',
+        '⛩️ Anime',
         '🛠️ Utilitarios',
         '🎵 Música',
         '🎮 Juegos',
@@ -5162,6 +5215,14 @@
         return;
       }
       const selectElem = ev ? ev.target : null;
+      if (newCategory === '__CREATE_NEW__') {
+        const customCat = prompt('Escribe el nombre de la nueva categoría (puedes incluir un emoji al inicio, ej: 📚 Documentales):');
+        if (!customCat || !customCat.trim()) {
+          drawCards();
+          return;
+        }
+        newCategory = customCat.trim();
+      }
       if (selectElem) selectElem.disabled = true;
       showToast('Actualizando categoría a ' + newCategory + '...');
 
@@ -5317,7 +5378,10 @@
                   ${isApkNew(it.createdAt) ? `<span class="badge-new-72h" title="Cargada hace menos de 3 días">✨ NUEVO</span>` : ''}
                 </div>
               </div>
-              <span class="badge-status ${isDisabled ? 'badge-maint' : 'badge-act'}">${isDisabled ? '🔒 Deshabilitada' : 'Activo'}</span>
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+                <span class="badge-status ${isDisabled ? 'badge-maint' : 'badge-act'}">${isDisabled ? '🔒 Deshabilitada' : 'Activo'}</span>
+                ${!isApkReadyToPublish(it) ? `<span class="badge-status" style="background:rgba(245,158,11,0.16); color:#fbbf24; border:1px solid rgba(245,158,11,0.4); font-size:9.5px;" title="Falta completar código Browsy, descripción, icono o categoría para mostrarse en la TV">⏳ Pendiente publicar</span>` : ''}
+              </div>
             </div>
             <div class="apk-sub-meta">
               <div style="display:flex; align-items:center; gap:6px; min-width:0; flex:1; flex-wrap:wrap;">
@@ -5327,14 +5391,8 @@
                   `<span class="apk-author-tag original" title="APK Original Oficial">🛡️ Original</span>`
                 }
               </div>
-              <select class="admin-cat-select" aria-label="Categoría de ${cleanName}" onchange="changeApkCategory('${domSafeId}', this.value, event, '${escapeJs(fileName)}', '${escapeJs(apkId)}')" title="Reasignar categoría">
-                <option value="📺 TV en Vivo" ${(it.category === '📺 TV en Vivo') ? 'selected' : ''}>📺 TV en Vivo</option>
-                <option value="⚽ Deportes" ${(it.category === '⚽ Deportes') ? 'selected' : ''}>⚽ Deportes</option>
-                <option value="🎬 Películas y Series" ${(it.category === '🎬 Películas y Series') ? 'selected' : ''}>🎬 Películas y Series</option>
-                <option value="🛠️ Utilitarios" ${(it.category === '🛠️ Utilitarios') ? 'selected' : ''}>🛠️ Utilitarios</option>
-                <option value="🎵 Música" ${(it.category === '🎵 Música') ? 'selected' : ''}>🎵 Música</option>
-                <option value="🎮 Juegos" ${(it.category === '🎮 Juegos') ? 'selected' : ''}>🎮 Juegos</option>
-                <option value="👶 Infantil" ${(it.category === '👶 Infantil') ? 'selected' : ''}>👶 Infantil</option>
+              <select class="admin-cat-select" aria-label="Categoría de ${cleanName}" onchange="changeApkCategory('${domSafeId}', this.value, event, '${escapeJs(fileName)}', '${escapeJs(apkId)}')" title="Reasignar o crear categoría">
+                ${renderCategorySelectOptions(it.category || '🛠️ Utilitarios')}
               </select>
             </div>
 
@@ -5748,7 +5806,7 @@
 
       try {
         // 1. Consultar a través del Cloudflare Worker enmascarado (sin exponer GitHub)
-        const cdnBase = 'https://aridamotec-cdn.aridamotec.workers.dev';
+        const cdnBase = 'https://aridamotec-edge.aridamotec.workers.dev';
         const ghUrl = cdnBase + '/releases';
         let liveAssets = [];
         try {
@@ -6067,12 +6125,12 @@
       }
     });
 
-    // Auto-actualización periódica en segundo plano cada 60 segundos para administrador con sincronización en vivo
+    // Auto-actualización periódica en segundo plano cada 5 minutos para proteger cuota de Cloudflare
     setInterval(() => {
       if (savedPwd && !document.hidden) {
         triggerSync(true);
       }
-    }, 60000);
+    }, 300000);
 
     function enterGuestMode() {
       isGuestMode = true;
@@ -6640,12 +6698,26 @@
         const isPen = (s === 'PENDIENTE');
 
         let statusBadge = '';
+        const isExp = (s === 'EXPIRADO');
+        let subInfoHtml = '';
+        if (d.expiresAt) {
+          const expTs = new Date(String(d.expiresAt).replace(' ', 'T') + (String(d.expiresAt).length <= 10 ? 'T23:59:59' : '')).getTime();
+          const diffDays = isNaN(expTs) ? null : Math.ceil((expTs - Date.now()) / 86400000);
+          if (diffDays !== null && diffDays <= 0) {
+            subInfoHtml = `<div style="font-size:10px; color:#f87171; font-weight:700; margin-top:2px;">⌛ Venció: ${escapeHtml(String(d.expiresAt).slice(0,10))}</div>`;
+          } else if (diffDays !== null) {
+            const subColor = diffDays <= 15 ? '#fbbf24' : '#38bdf8';
+            subInfoHtml = `<div style="font-size:10px; color:${subColor}; font-weight:700; margin-top:2px;">🗓️ Vence en ${diffDays}d (${escapeHtml(String(d.expiresAt).slice(0,10))})</div>`;
+          }
+        }
         if (isAct) {
-          statusBadge = '<span class="status-badge-active">✅ ACTIVO</span>';
+          statusBadge = '<span class="status-badge-active">✅ ACTIVO</span>' + subInfoHtml;
         } else if (isPen) {
-          statusBadge = '<span class="status-badge-pending">⏳ PENDIENTE</span>';
+          statusBadge = '<span class="status-badge-pending">⏳ PENDIENTE</span>' + subInfoHtml;
+        } else if (isExp) {
+          statusBadge = '<span class="status-badge-blocked" style="background:rgba(245,158,11,0.2);color:#fbbf24;border-color:rgba(245,158,11,0.45);">⌛ EXPIRADO</span>' + subInfoHtml;
         } else {
-          statusBadge = '<span class="status-badge-blocked">🚫 BLOQUEADO</span>';
+          statusBadge = '<span class="status-badge-blocked">🚫 BLOQUEADO</span>' + subInfoHtml;
         }
 
         let appsCount = 0;
@@ -7030,6 +7102,7 @@
             <div style="min-width:0; flex:1;">
               <div style="font-size:13px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${name}</div>
               <div style="font-size:10.5px; color:#94a3b8; font-family:monospace; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${pkg}</div>
+              ${a.lastUsed ? `<div style="font-size:10px; color:#38bdf8; margin-top:2px;">🕒 Último uso: ${escapeHtml(String(a.lastUsed))}</div>` : ''}
             </div>
             <div class="dev-app-meta-actions">
               <div class="dev-app-badge-row">
@@ -7388,13 +7461,27 @@
           : [];
         const isDeviceBlocked = devDisabled.includes(fLower);
 
-        let devRestrictionBadge = '';
+        const appSubsMap = (currentDevice && currentDevice.appSubscriptions && typeof currentDevice.appSubscriptions === 'object') ? currentDevice.appSubscriptions : {};
+        const appSubExp = appSubsMap[fLower] || (st && st.matched && st.matched.pkg ? appSubsMap[String(st.matched.pkg).toLowerCase()] : '') || '';
+        let appSubBadge = '';
+        if (appSubExp) {
+          const expTs = new Date(String(appSubExp).replace(' ', 'T') + (String(appSubExp).length <= 10 ? 'T23:59:59' : '')).getTime();
+          const dLeft = isNaN(expTs) ? null : Math.ceil((expTs - Date.now()) / 86400000);
+          if (dLeft !== null && dLeft <= 0) {
+            appSubBadge = `<span style="font-size:10px; font-weight:800; padding:2px 7px; border-radius:6px; background:rgba(245,158,11,0.2); color:#fbbf24; border:1px solid rgba(245,158,11,0.4);">⌛ Suscripción vencida</span>`;
+          } else if (dLeft !== null) {
+            appSubBadge = `<span style="font-size:10px; font-weight:700; padding:2px 7px; border-radius:6px; background:rgba(56,189,248,0.16); color:#38bdf8; border:1px solid rgba(56,189,248,0.35);">🗓️ ${dLeft}d (${escapeHtml(String(appSubExp).slice(0,10))})</span>`;
+          }
+        }
+        const appSubBtn = `<button type="button" onclick="event.preventDefault(); event.stopPropagation(); promptDeviceAppSubscription('${escapeJs(item.fileName)}', '${escapeJs((st && st.matched && st.matched.pkg) ? st.matched.pkg : '')}', '${escapeJs(appSubExp)}');" style="background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.35); border-radius:6px; font-size:11px; font-weight:700; padding:4px 8px; cursor:pointer; flex-shrink:0;" title="Definir tiempo de suscripción para esta aplicación">⏱️ Tiempo</button>`;
+
+        let devRestrictionBadge = appSubBadge;
         let devRestrictionBtn = '';
         if (isDeviceBlocked) {
-          devRestrictionBadge = `<span style="font-size:10px; font-weight:800; padding:2px 7px; border-radius:6px; background:rgba(239,68,68,0.2); color:#f87171; border:1px solid rgba(239,68,68,0.4); white-space:nowrap; display:inline-flex; align-items:center; gap:4px;">🔒 Bloqueada en esta TV</span>`;
-          devRestrictionBtn = `<button type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleDeviceCatalogAppRestriction('${escapeJs(item.fileName)}', false, this);" style="background:#10b981; color:#fff; border:none; border-radius:6px; font-size:11px; font-weight:700; padding:4px 8px; cursor:pointer; flex-shrink:0; transition:all 0.2s;" title="Permitir en la tienda de este TV Box">✅ Permitir</button>`;
+          devRestrictionBadge += `<span style="font-size:10px; font-weight:800; padding:2px 7px; border-radius:6px; background:rgba(239,68,68,0.2); color:#f87171; border:1px solid rgba(239,68,68,0.4); white-space:nowrap; display:inline-flex; align-items:center; gap:4px;">🔒 Bloqueada en esta TV</span>`;
+          devRestrictionBtn = `${appSubBtn} <button type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleDeviceCatalogAppRestriction('${escapeJs(item.fileName)}', false, this);" style="background:#10b981; color:#fff; border:none; border-radius:6px; font-size:11px; font-weight:700; padding:4px 8px; cursor:pointer; flex-shrink:0; transition:all 0.2s;" title="Permitir en la tienda de este TV Box">✅ Permitir</button>`;
         } else {
-          devRestrictionBtn = `<button type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleDeviceCatalogAppRestriction('${escapeJs(item.fileName)}', true, this);" style="background:rgba(239,68,68,0.15); color:#fca5a5; border:1px solid rgba(239,68,68,0.35); border-radius:6px; font-size:11px; font-weight:700; padding:4px 8px; cursor:pointer; flex-shrink:0; transition:all 0.2s;" title="Bloquear solo en este TV Box (En Mantenimiento)">🔒 Bloquear en TV</button>`;
+          devRestrictionBtn = `${appSubBtn} <button type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleDeviceCatalogAppRestriction('${escapeJs(item.fileName)}', true, this);" style="background:rgba(239,68,68,0.15); color:#fca5a5; border:1px solid rgba(239,68,68,0.35); border-radius:6px; font-size:11px; font-weight:700; padding:4px 8px; cursor:pointer; flex-shrink:0; transition:all 0.2s;" title="Bloquear solo en este TV Box (En Mantenimiento)">🔒 Bloquear en TV</button>`;
         }
 
         html += `
@@ -7419,6 +7506,50 @@
       });
       container.innerHTML = html;
       updateStorageMetrics();
+    }
+
+    function promptDeviceAppSubscription(fileName, pkgName, currentExp) {
+      if (!currentDevice || !currentDevice.mac || !fileName) return;
+      const mac = currentDevice.mac;
+      const msg = 'Suscripción para ' + fileName + ' en ' + mac + '\n' +
+                  'Escribe:\n' +
+                  '• Número de días (ej: 30, 90, 365)\n' +
+                  '• Fecha exacta YYYY-MM-DD (ej: 2027-12-06)\n' +
+                  '• Vacío (o "0") para quitar límite / ilimitado';
+      const ans = prompt(msg, currentExp ? String(currentExp).slice(0, 10) : '365');
+      if (ans === null) return;
+      const clean = ans.trim();
+      let finalExp = '';
+      if (clean && clean !== '0') {
+        if (/^\d+$/.test(clean)) {
+          const dt = new Date(Date.now() + parseInt(clean, 10) * 86400000);
+          finalExp = dt.toISOString().slice(0, 10) + ' 23:59:59';
+        } else if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+          finalExp = clean + ' 23:59:59';
+        } else {
+          showToast('Formato inválido. Usa días (ej: 365) o YYYY-MM-DD', true);
+          return;
+        }
+      }
+      showToast('Guardando tiempo de suscripción...');
+      fetch(GAS_URL + '?action=setDeviceAppSubscription&pwd=' + encodeURIComponent(savedPwd || '') +
+            '&mac=' + encodeURIComponent(mac) +
+            '&fileName=' + encodeURIComponent(fileName) +
+            '&packageName=' + encodeURIComponent(pkgName || '') +
+            '&expiresAt=' + encodeURIComponent(finalExp))
+        .then(r => r.json())
+        .then(res => {
+          if (res && res.success) {
+            currentDevice.appSubscriptions = res.appSubscriptions || {};
+            const dMatch = devicesData.find(x => x.mac === mac);
+            if (dMatch) dMatch.appSubscriptions = currentDevice.appSubscriptions;
+            showToast(finalExp ? ('✅ Suscripción activa hasta ' + finalExp.slice(0, 10)) : '✅ Suscripción ilimitada restaurada');
+            filterCatalogApps();
+          } else {
+            showToast('❌ ' + (res && res.error ? res.error : 'Error guardando suscripción'), true);
+          }
+        })
+        .catch(() => showToast('❌ Error de conexión', true));
     }
 
     function toggleDeviceCatalogAppRestriction(fileName, shouldBlock, btnEl) {
@@ -8092,7 +8223,25 @@
       document.getElementById('devModalModel').value = '';
       document.getElementById('devModalStatus').value = 'ACTIVO';
       document.getElementById('devModalNotes').value = '';
+      const subPresetEl = document.getElementById('devModalSubPreset');
+      const expInputEl = document.getElementById('devModalExpiresAt');
+      if (subPresetEl) subPresetEl.value = '365';
+      if (expInputEl) applyDevSubPreset('365');
       document.getElementById('deviceModal').style.display = 'flex';
+    }
+
+    function applyDevSubPreset(val) {
+      const expInput = document.getElementById('devModalExpiresAt');
+      if (!expInput) return;
+      if (val === 'unlimited') {
+        expInput.value = '';
+      } else if (val !== 'custom') {
+        const days = parseInt(val, 10);
+        if (!isNaN(days) && days > 0) {
+          const dt = new Date(Date.now() + days * 86400000);
+          expInput.value = dt.toISOString().slice(0, 10);
+        }
+      }
     }
 
     function openEditDeviceModal(mac) {
@@ -8105,6 +8254,11 @@
       document.getElementById('devModalModel').value = dev.model || '';
       document.getElementById('devModalStatus').value = (dev.status || 'ACTIVO').toUpperCase();
       document.getElementById('devModalNotes').value = dev.notes || '';
+      const expVal = dev.expiresAt ? String(dev.expiresAt).slice(0, 10) : '';
+      const subPresetEl = document.getElementById('devModalSubPreset');
+      const expInputEl = document.getElementById('devModalExpiresAt');
+      if (expInputEl) expInputEl.value = expVal;
+      if (subPresetEl) subPresetEl.value = expVal ? 'custom' : 'unlimited';
       document.getElementById('deviceModal').style.display = 'flex';
     }
 
@@ -8645,6 +8799,8 @@
       const model = document.getElementById('devModalModel').value.trim();
       const status = document.getElementById('devModalStatus').value;
       const notes = document.getElementById('devModalNotes').value.trim();
+      const rawExpDate = (document.getElementById('devModalExpiresAt') ? document.getElementById('devModalExpiresAt').value.trim() : '');
+      const expiresAt = rawExpDate ? (rawExpDate + ' 23:59:59') : '';
 
       showToast('Guardando dispositivo...');
       const gas = getGas();
@@ -8663,10 +8819,10 @@
         if (gas && typeof gas.withSuccessHandler === 'function') {
           const handler = gas.withSuccessHandler(onSaveResult).withFailureHandler(err => showToast('Error: ' + (err.message || err), true));
           if (handler && typeof handler.saveMac === 'function') {
-            handler.saveMac(savedPwd, { mac, client, model, status, notes });
+            handler.saveMac(savedPwd, { mac, client, model, status, notes, expiresAt });
             return;
           } else if (handler && typeof handler.saveOrUpdateMac === 'function') {
-            handler.saveOrUpdateMac(savedPwd, { mac, client, model, status, notes });
+            handler.saveOrUpdateMac(savedPwd, { mac, client, model, status, notes, expiresAt });
             return;
           }
         }
@@ -8678,7 +8834,8 @@
                 '&client=' + encodeURIComponent(client) +
                 '&model=' + encodeURIComponent(model) +
                 '&status=' + encodeURIComponent(status) +
-                '&notes=' + encodeURIComponent(notes);
+                '&notes=' + encodeURIComponent(notes) +
+                '&expiresAt=' + encodeURIComponent(expiresAt);
       fetch(GAS_URL + '?action=saveMac&pwd=' + encodeURIComponent(savedPwd) + q)
         .then(r => r.json())
         .then(onSaveResult)
