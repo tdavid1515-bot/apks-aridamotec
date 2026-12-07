@@ -720,7 +720,7 @@ async function handleServeHtml(request, filename) {
     let res = await fetch(originHtmlUrl, {
       headers: { 'User-Agent': 'Aridamotec-CDN/1.0' },
       cf: {
-        cacheTtl: 15,
+        cacheTtl: 60,
         cacheEverything: true
       }
     });
@@ -734,7 +734,7 @@ async function handleServeHtml(request, filename) {
         'Content-Type': 'text/html; charset=utf-8',
         'Server': CONFIG.SERVER_HEADER,
         'Access-Control-Allow-Origin': '*',
-        'Cache-Control': 'public, max-age=0, must-revalidate',
+        'Cache-Control': 'public, max-age=60, stale-while-revalidate=300',
         'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
         'X-Content-Type-Options': 'nosniff',
         'X-Frame-Options': 'SAMEORIGIN',

@@ -385,7 +385,7 @@
         <div>
           <label for="devModalSubPreset" style="font-size:11.5px; color:var(--text-muted); font-weight:bold; display:block; margin-bottom:4px;">SUSCRIPCIÓN / TIEMPO DE HABILITACIÓN:</label>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <select id="devModalSubPreset" onchange="applyDevSubPreset(this.value)" style="flex:1; min-width:160px; box-sizing:border-box; padding:9px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#0c1220; color:#fff; font-size:12.5px;">
+            <select id="devModalSubPreset" aria-label="Duración predefinida de suscripción" onchange="applyDevSubPreset(this.value)" style="flex:1; min-width:160px; box-sizing:border-box; padding:9px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#0c1220; color:#fff; font-size:12.5px;">
               <option value="custom">📅 Fecha específica / Actual</option>
               <option value="unlimited">∞ Sin vencimiento (Ilimitado)</option>
               <option value="30">🗓️ 30 días (1 mes)</option>
@@ -1036,7 +1036,7 @@
     };
     let savedPwd = safeStorage.getItem('arida_pwd') || '';
     let currentSort = safeStorage.getItem('arida_sort') || 'newest';
-    let currentDeviceSort = safeStorage.getItem('arida_device_sort') || 'connection-desc';
+    let currentDeviceSort = 'client-asc';
 
     function handleSortChange() {
       currentSort = document.getElementById('sortSelect').value;
@@ -1245,8 +1245,6 @@
                     }
                   })
                   .catch(() => renderApp(res));
-              } else {
-                try { loadDevices(false); } catch (eDev) {}
               }
             } catch (renderErr) {
               console.error('Error renderApp:', renderErr);
@@ -1423,16 +1421,33 @@
         });
     }
 
-    function logout() {
-      safeStorage.removeItem('arida_pwd');
+    function logout(msg) {
+      try { safeStorage.removeItem('arida_pwd'); } catch (e) {}
+      try { localStorage.removeItem('arida_pwd'); } catch (e) {}
+      try { sessionStorage.removeItem('arida_pwd'); } catch (e) {}
       try {
         safeStorage.removeItem('arida_cache_catalog_v1');
         safeStorage.removeItem('arida_cache_devices_v1');
       } catch (e) {}
       savedPwd = '';
+      if (typeof _devicesAutoRefreshId !== 'undefined' && _devicesAutoRefreshId) {
+        clearInterval(_devicesAutoRefreshId);
+        _devicesAutoRefreshId = null;
+      }
       document.documentElement.classList.remove('has-saved-session');
-      document.getElementById('pwdInput').value = '';
-      document.getElementById('loginScreen').style.display = 'flex';
+      // Eliminar la regla <style>#loginScreen{display:none !important}</style> inyectada en <head>
+      try {
+        document.querySelectorAll('head style').forEach(st => {
+          if ((st.textContent || '').includes('#loginScreen') && (st.textContent || '').includes('display:none')) {
+            st.remove();
+          }
+        });
+      } catch (eSt) {}
+      const pwdIn = document.getElementById('pwdInput');
+      if (pwdIn) pwdIn.value = '';
+      const ls = document.getElementById('loginScreen');
+      if (ls) ls.style.setProperty('display', 'flex', 'important');
+      if (msg && typeof showToast === 'function') showToast(msg, true);
     }
 
     let localSavedDescriptions = {};
@@ -2848,19 +2863,9 @@
     // Al regresar a la pestaña activa del panel de administrador, sincronizar silenciosamente de inmediato
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && savedPwd) {
-        if (activeTab === 'devices') {
-          try { loadDevices(false); } catch (e) {}
-        }
         triggerSync(true);
       }
     });
-
-    // Auto-actualización en vivo de dispositivos cada 20s mientras la pestaña Dispositivos está visible
-    setInterval(() => {
-      if (savedPwd && !document.hidden && activeTab === 'devices') {
-        try { loadDevices(false); } catch (e) {}
-      }
-    }, 20000);
 
     // Auto-actualización periódica en segundo plano cada 5 minutos para proteger cuota de Cloudflare
     setInterval(() => {
@@ -3202,46 +3207,44 @@
       document.body.removeChild(ta);
     }
 
-    function handleExpiredSession() {
-      try {
-        savedPwd = '';
-        safeStorage.removeItem('arida_pwd');
-        safeStorage.removeItem('arida_cache_devices_v1');
-      } catch (e) {}
-      document.documentElement.classList.remove('has-saved-session');
-      const ls = document.getElementById('loginScreen');
-      const err = document.getElementById('loginError');
-      if (ls) ls.style.display = 'flex';
-      if (err) {
-        err.style.display = 'block';
-        err.style.color = '#fbbf24';
-        err.textContent = '🔒 Tu sesión expiró. Ingresa nuevamente para sincronizar en vivo.';
-      }
+    let _devicesAutoRefreshId = null;
+    function ensureDevicesAutoRefresh() {
+      if (_devicesAutoRefreshId) return;
+      _devicesAutoRefreshId = setInterval(() => {
+        if (!savedPwd || document.hidden) return;
+        if (activeTab === 'devices' || activeTab === 'campaigns') {
+          loadDevices(false);
+        }
+      }, 15000);
     }
 
     function loadDevices(isManual) {
       if (!savedPwd) return;
+      ensureDevicesAutoRefresh();
       if (isManual) showToast('Consultando dispositivos...');
       const gas = getGas();
 
+      const handleMacRes = (res) => {
+        if (res && res.success) {
+          devicesData = res.devices || [];
+          try { safeStorage.setItem('arida_cache_devices_v1', JSON.stringify(devicesData)); } catch (eDevCache) {}
+          updateDeviceStats();
+          renderDevices();
+          if (activeTab === 'campaigns' && typeof initCampaignsSection === 'function') initCampaignsSection();
+          if (isManual) showToast('Lista de dispositivos actualizada (' + devicesData.length + ')');
+        } else {
+          const errMsg = res && res.error ? String(res.error) : 'Error al cargar dispositivos';
+          if (errMsg.toLowerCase().includes('autorizado')) {
+            logout('Sesión expirada. Inicia sesión nuevamente para ver datos en vivo.');
+            return;
+          }
+          if (isManual) showToast(errMsg, true);
+        }
+      };
+
       try {
         if (gas && typeof gas.withSuccessHandler === 'function') {
-          const handler = gas.withSuccessHandler(res => {
-            if (res && res.success) {
-              devicesData = res.devices || [];
-              try { safeStorage.setItem('arida_cache_devices_v1', JSON.stringify(devicesData)); } catch (eDevCache) {}
-              updateDeviceStats();
-              renderDevices();
-              if (activeTab === 'campaigns' && typeof initCampaignsSection === 'function') initCampaignsSection();
-              if (isManual) showToast('Lista de dispositivos actualizada (' + devicesData.length + ')');
-            } else {
-              if (res && /no autorizado/i.test(res.error || '')) {
-                handleExpiredSession();
-                return;
-              }
-              if (isManual) showToast(res ? res.error : 'Error al cargar dispositivos', true);
-            }
-          }).withFailureHandler(err => {
+          const handler = gas.withSuccessHandler(handleMacRes).withFailureHandler(err => {
             if (isManual) showToast('Error al conectar: ' + (err.message || err), true);
           });
 
@@ -3260,19 +3263,7 @@
       // Fallback seguro universal vía fetch (siempre fresco sin caché del navegador)
       fetch(GAS_URL + '?action=macList&pwd=' + encodeURIComponent(savedPwd) + '&_t=' + Date.now(), { cache: 'no-store' })
         .then(r => r.json())
-        .then(res => {
-          if (res && res.success) {
-            devicesData = res.devices || [];
-            try { safeStorage.setItem('arida_cache_devices_v1', JSON.stringify(devicesData)); } catch (eDevCache) {}
-            updateDeviceStats();
-            renderDevices();
-            if (isManual) showToast('Lista de dispositivos actualizada (' + devicesData.length + ')');
-          } else if (res && /no autorizado/i.test(res.error || '')) {
-            handleExpiredSession();
-          } else if (isManual) {
-            showToast(res ? res.error : 'Error al cargar dispositivos', true);
-          }
-        })
+        .then(handleMacRes)
         .catch(err => {
           if (isManual) showToast('Error al conectar: ' + (err.message || err), true);
         });
