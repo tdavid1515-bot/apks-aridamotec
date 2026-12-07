@@ -9118,34 +9118,72 @@
       const notes = document.getElementById('devModalNotes').value.trim();
       const rawExpDate = (document.getElementById('devModalExpiresAt') ? document.getElementById('devModalExpiresAt').value.trim() : '');
       const expiresAt = rawExpDate ? (rawExpDate + ' 23:59:59') : '';
+      const normTarget = mac.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
 
-      showToast('Guardando dispositivo...');
+      // Actualización optimista inmediata en interfaz (<50ms) con respaldo para rollback
+      if (!Array.isArray(devicesData)) devicesData = [];
+      const existingIdx = devicesData.findIndex(d => String(d.mac || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase() === normTarget);
+      const wasNew = (existingIdx === -1);
+      const prevSnapshot = wasNew ? null : JSON.parse(JSON.stringify(devicesData[existingIdx]));
+
+      if (wasNew) {
+        devicesData.unshift({
+          mac: mac,
+          client: client || 'Cliente Aridamotec',
+          model: model || 'Android TV',
+          status: status,
+          registerDate: new Date().toLocaleString('es-CO'),
+          lastCheck: new Date().toLocaleString('es-CO'),
+          notes: notes,
+          installedApps: '[]',
+          storageFreeMb: 0,
+          storageTotalMb: 0,
+          expiresAt: expiresAt
+        });
+      } else {
+        devicesData[existingIdx].client = client;
+        devicesData[existingIdx].model = model;
+        devicesData[existingIdx].status = status;
+        devicesData[existingIdx].notes = notes;
+        devicesData[existingIdx].expiresAt = expiresAt;
+      }
+
+      try { safeStorage.setItem('arida_cache_devices_v1', JSON.stringify(devicesData)); } catch (eDevCache) {}
+      updateDeviceStats();
+      renderDevices();
+      closeDeviceModal();
+      showToast('⚡ Guardando ' + mac + ' en la nube...');
+
       const gas = getGas();
+      const rollbackLocal = (errMsg) => {
+        if (wasNew) {
+          devicesData = devicesData.filter(d => String(d.mac || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase() !== normTarget);
+        } else if (prevSnapshot) {
+          const idx = devicesData.findIndex(d => String(d.mac || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase() === normTarget);
+          if (idx !== -1) devicesData[idx] = prevSnapshot;
+        }
+        try { safeStorage.setItem('arida_cache_devices_v1', JSON.stringify(devicesData)); } catch (eDevCache) {}
+        updateDeviceStats();
+        renderDevices();
+        if (errMsg && errMsg.toLowerCase().includes('autorizado')) {
+          logout('Sesión expirada. Inicia sesión nuevamente.');
+        } else {
+          showToast(errMsg || 'Error al guardar dispositivo', true);
+        }
+      };
 
       const onSaveResult = (res) => {
         if (res && res.success) {
-          const localMatch = (devicesData || []).find(d => d.mac === mac);
-          if (localMatch) {
-            localMatch.client = client;
-            localMatch.model = model;
-            localMatch.status = status;
-            localMatch.notes = notes;
-            localMatch.expiresAt = expiresAt;
-          }
-          try { safeStorage.setItem('arida_cache_devices_v1', JSON.stringify(devicesData)); } catch (eDevCache) {}
-          updateDeviceStats();
-          renderDevices();
-          showToast('Dispositivo ' + mac + ' guardado exitosamente');
-          closeDeviceModal();
-          setTimeout(() => loadDevices(), 450);
+          showToast('✅ ' + mac + ' guardado y sincronizado');
+          setTimeout(() => loadDevices(false), 600);
         } else {
-          showToast(res ? res.error : 'Error al guardar dispositivo', true);
+          rollbackLocal(res ? res.error : 'Error al guardar dispositivo');
         }
       };
 
       try {
         if (gas && typeof gas.withSuccessHandler === 'function') {
-          const handler = gas.withSuccessHandler(onSaveResult).withFailureHandler(err => showToast('Error: ' + (err.message || err), true));
+          const handler = gas.withSuccessHandler(onSaveResult).withFailureHandler(err => rollbackLocal('Error: ' + (err.message || err)));
           if (handler && typeof handler.saveMac === 'function') {
             handler.saveMac(savedPwd, { mac, client, model, status, notes, expiresAt });
             return;
@@ -9164,10 +9202,10 @@
                 '&status=' + encodeURIComponent(status) +
                 '&notes=' + encodeURIComponent(notes) +
                 '&expiresAt=' + encodeURIComponent(expiresAt);
-      fetch(GAS_URL + '?action=saveMac&pwd=' + encodeURIComponent(savedPwd) + q)
+      fetch(GAS_URL + '?action=saveMac&pwd=' + encodeURIComponent(savedPwd) + q, { cache: 'no-store' })
         .then(r => r.json())
         .then(onSaveResult)
-        .catch(err => showToast('Error: ' + (err.message || err), true));
+        .catch(err => rollbackLocal('Error: ' + (err.message || err)));
     }
 
     function switchDevAppsMobileTab(tab) {
