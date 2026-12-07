@@ -918,6 +918,20 @@
       gap: 4px;
       white-space: nowrap;
     }
+    .status-badge-unlock {
+      background: rgba(220, 38, 38, 0.24);
+      color: #fca5a5;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid rgba(239, 68, 68, 0.65);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.28);
+    }
     .dev-btn-toggle {
       padding: 4px 10px;
       border-radius: 6px;
@@ -6811,7 +6825,7 @@
           } else {
             subGreen++;
           }
-        } else if (s === 'PENDIENTE') {
+        } else if (s === 'PENDIENTE' || s === 'SOLICITUD_DESBLOQUEO') {
           pending++;
         } else {
           if (s === 'EXPIRADO') subRed++;
@@ -6900,7 +6914,7 @@
         const s = (d.status || '').toUpperCase();
         if (statusFilter !== 'all') {
           if (statusFilter === 'ACTIVO' && s !== 'ACTIVO' && s !== 'ACTIVE') return false;
-          if (statusFilter === 'PENDIENTE' && s !== 'PENDIENTE') return false;
+          if (statusFilter === 'PENDIENTE' && s !== 'PENDIENTE' && s !== 'SOLICITUD_DESBLOQUEO') return false;
           if (statusFilter === 'BLOQUEADO' && s !== 'BLOQUEADO' && s !== 'INACTIVO') return false;
         }
         if (q) {
@@ -6992,6 +7006,7 @@
         const s = (d.status || 'PENDIENTE').toUpperCase();
         const isAct = (s === 'ACTIVO' || s === 'ACTIVE');
         const isPen = (s === 'PENDIENTE');
+        const isUnlockReq = (s === 'SOLICITUD_DESBLOQUEO');
 
         let statusBadge = '';
         const isExp = (s === 'EXPIRADO');
@@ -7023,6 +7038,8 @@
         }
         if (isAct) {
           statusBadge = '<span class="status-badge-active">✅ ACTIVO</span>';
+        } else if (isUnlockReq) {
+          statusBadge = '<span class="status-badge-unlock">🔴 Solicitud Desbloqueo</span>';
         } else if (isPen) {
           statusBadge = '<span class="status-badge-pending">⏳ PENDIENTE</span>';
         } else if (isExp) {
@@ -7092,8 +7109,13 @@
                   </button>
                 ` : `
                   <button class="dev-act-btn dev-act-unblock" onclick="promptActionConfirm('${escapeJs(d.mac)}', 'activate')" title="Activar y autorizar TV Box">
-                    <span>✅ Activar</span>
+                    <span>${isUnlockReq ? '✅ Reactivar' : '✅ Activar'}</span>
                   </button>
+                  ${isUnlockReq ? `
+                    <button class="dev-act-btn dev-act-block" onclick="promptActionConfirm('${escapeJs(d.mac)}', 'block')" title="Rechazar solicitud y silenciar definitivamente en lista negra">
+                      <span>🚫 Bloq. Definitivo</span>
+                    </button>
+                  ` : ''}
                 `}
                 <button class="dev-act-btn dev-act-edit" onclick="promptActionConfirm('${escapeJs(d.mac)}', 'edit')" title="Editar datos del dispositivo">
                   <span>✏️ Editar</span>

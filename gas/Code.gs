@@ -2664,6 +2664,33 @@ function isMacBlacklisted(normMac) {
   return list.indexOf(normMac) !== -1;
 }
 
+function getSilencedMacs() {
+  try {
+    const raw = PropertiesService.getScriptProperties().getProperty('SILENCED_MACS');
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) { return []; }
+}
+
+function silenceMac(normMac) {
+  if (!normMac) return;
+  const list = getSilencedMacs();
+  if (list.indexOf(normMac) === -1) {
+    list.push(normMac);
+    PropertiesService.getScriptProperties().setProperty('SILENCED_MACS', JSON.stringify(list));
+  }
+}
+
+function unsilenceMac(normMac) {
+  if (!normMac) return;
+  const list = getSilencedMacs().filter(function(m) { return m !== normMac; });
+  PropertiesService.getScriptProperties().setProperty('SILENCED_MACS', JSON.stringify(list));
+}
+
+function isMacSilenced(normMac) {
+  if (!normMac) return false;
+  return getSilencedMacs().indexOf(normMac) !== -1;
+}
+
 function saveInstalledApps(mac, appsJson, storageFree, storageTotal) {
   if (!mac) return { success: false, error: 'MAC requerida' };
   const cleanMac = String(mac).trim().toUpperCase();
@@ -2714,15 +2741,15 @@ function checkDeviceMac(mac, model, storageFree, storageTotal, telemetryObj) {
   const targetNormMac = normalizeMac(cleanMac);
   const cleanModel = String(model || 'Android TV').trim();
 
-  // Si la MAC ha sido eliminada por el Administrador, no permitir su auto-registro ni acceso
-  if (isMacBlacklisted(targetNormMac)) {
+  // Si la MAC está en lista negra y ya fue silenciada definitivamente, rechazar sin volver a Pendientes
+  if (isMacBlacklisted(targetNormMac) && isMacSilenced(targetNormMac)) {
     return {
       success: true,
       authorized: false,
       status: 'BLOQUEADO',
       client: 'Dispositivo Restringido',
       mac: cleanMac,
-      message: 'Este dispositivo ha sido eliminado o no está autorizado por el Administrador.'
+      message: 'Este dispositivo ha sido bloqueado definitivamente por el Administrador.'
     };
   }
 
@@ -2736,6 +2763,35 @@ function checkDeviceMac(mac, model, storageFree, storageTotal, telemetryObj) {
   try {
     const sheet = getOrCreateMacSheet();
     const nowStr = Utilities.formatDate(new Date(), 'GMT-5', 'yyyy-MM-dd HH:mm:ss');
+
+    if (isMacBlacklisted(targetNormMac)) {
+      // Re-solicitud desde Lista Negra: registrar/actualizar en la hoja como SOLICITUD_DESBLOQUEO (sigue bloqueado en TV)
+      let foundIdx = -1;
+      if (sheet.getLastRow() > 1) {
+        const bData = sheet.getDataRange().getValues();
+        for (let i = 1; i < bData.length; i++) {
+          if (normalizeMac(bData[i][0]) === targetNormMac) { foundIdx = i; break; }
+        }
+      }
+      if (foundIdx !== -1) {
+        const bRow = foundIdx + 1;
+        sheet.getRange(bRow, 4).setValue('SOLICITUD_DESBLOQUEO');
+        sheet.getRange(bRow, 6).setValue(nowStr);
+        if (cleanModel) sheet.getRange(bRow, 3).setValue(cleanModel);
+        if (storageFree !== undefined && storageFree !== null && storageFree !== '') sheet.getRange(bRow, 9).setValue(Number(storageFree));
+        if (storageTotal !== undefined && storageTotal !== null && storageTotal !== '') sheet.getRange(bRow, 10).setValue(Number(storageTotal));
+      } else {
+        sheet.appendRow([cleanMac, 'Re-solicitud (Lista Negra)', cleanModel, 'SOLICITUD_DESBLOQUEO', nowStr, nowStr, 'Re-solicitud desde Lista Negra', '[]', Number(storageFree) || 0, Number(storageTotal) || 0, '', '[]']);
+      }
+      return {
+        success: true,
+        authorized: false,
+        status: 'BLOQUEADO',
+        client: 'Dispositivo Restringido',
+        mac: cleanMac,
+        message: 'Dispositivo en revisión. Solicitud de desbloqueo enviada al Administrador.'
+      };
+    }
 
     if (sheet.getLastRow() > 1) {
       const data = sheet.getDataRange().getValues();
@@ -2817,6 +2873,10 @@ function checkDeviceMac(mac, model, storageFree, storageTotal, telemetryObj) {
         }
         const client = String(data[primaryIndex][1] || 'Cliente Aridamotec').trim();
         let status = String(data[primaryIndex][3] || 'PENDIENTE').trim().toUpperCase();
+        if (status === 'BLOQUEADO' && !isMacSilenced(targetNormMac)) {
+          status = 'SOLICITUD_DESBLOQUEO';
+          sheet.getRange(row, 4).setValue('SOLICITUD_DESBLOQUEO');
+        }
         const expiresAtStr = formatSheetDateString(data[primaryIndex][13]);
         let remainingDays = -1;
         if (expiresAtStr && (status === 'ACTIVO' || status === 'ACTIVE')) {
@@ -3336,6 +3396,9 @@ function toggleMacStatus(password, mac, newStatus) {
   const status = String(newStatus || 'ACTIVO').trim().toUpperCase();
   if (status === 'ACTIVO') {
     unblacklistMac(targetNormMac);
+    unsilenceMac(targetNormMac);
+  } else if (status === 'BLOQUEADO') {
+    silenceMac(targetNormMac);
   }
   const sheet = getOrCreateMacSheet();
   const nowStr = Utilities.formatDate(new Date(), 'GMT-5', 'yyyy-MM-dd HH:mm:ss');
@@ -3363,8 +3426,9 @@ function deleteMacDevice(password, mac) {
   }
   const cleanMac = String(mac || '').trim().toUpperCase();
   const targetNormMac = normalizeMac(cleanMac);
-  // Bloquear de forma permanente para que no vuelva a auto-registrarse
+  // Bloquear en lista negra (sin silenciar aún para detectar si vuelve a solicitar)
   blacklistMac(targetNormMac);
+  unsilenceMac(targetNormMac);
 
   const sheet = getOrCreateMacSheet();
   const lock = LockService.getScriptLock();
