@@ -2713,16 +2713,45 @@ function checkDeviceMac(mac, model, storageFree, storageTotal, telemetryObj) {
   const targetNormMac = normalizeMac(cleanMac);
   const cleanModel = String(model || 'Android TV').trim();
 
-  // Si la MAC ha sido eliminada por el Administrador, no permitir su auto-registro ni acceso
+  // Si la MAC estaba en lista negra, registrarla en la hoja como BLOQUEADO (visible y reactivable desde Web Admin)
   if (isMacBlacklisted(targetNormMac)) {
-    return {
-      success: true,
-      authorized: false,
-      status: 'BLOQUEADO',
-      client: 'Dispositivo Restringido',
-      mac: cleanMac,
-      message: 'Este dispositivo ha sido eliminado o no está autorizado por el Administrador.'
-    };
+    const sheetBl = getOrCreateMacSheet();
+    const nowBl = Utilities.formatDate(new Date(), 'GMT-5', 'yyyy-MM-dd HH:mm:ss');
+    let existsInSheet = false;
+    if (sheetBl.getLastRow() > 1) {
+      const valsBl = sheetBl.getDataRange().getValues();
+      for (let i = 1; i < valsBl.length; i++) {
+        if (normalizeMac(valsBl[i][0]) === targetNormMac) {
+          existsInSheet = true;
+          break;
+        }
+      }
+    }
+    if (!existsInSheet) {
+      sheetBl.appendRow([
+        cleanMac,
+        'Cliente (Lista Negra)',
+        cleanModel,
+        'BLOQUEADO',
+        nowBl,
+        nowBl,
+        'En lista negra (Bloqueado previamente)',
+        '[]',
+        Number(storageFree) || 0,
+        Number(storageTotal) || 0,
+        '',
+        '[]'
+      ]);
+      unblacklistMac(targetNormMac);
+      return {
+        success: true,
+        authorized: false,
+        status: 'BLOQUEADO',
+        client: 'Cliente (Lista Negra)',
+        mac: cleanMac,
+        message: 'Este dispositivo se encuentra bloqueado. Contacta al Administrador para reactivarlo.'
+      };
+    }
   }
 
   const lock = LockService.getScriptLock();
@@ -3145,6 +3174,29 @@ function getMacDevicesList(password) {
       list.push(macMap[k].item);
     }
   }
+  const blacklisted = getBlacklistedMacs();
+  for (let b = 0; b < blacklisted.length; b++) {
+    const bNorm = normalizeMac(blacklisted[b]);
+    if (bNorm && !macMap[bNorm]) {
+      list.push({
+        mac: bNorm,
+        client: 'Cliente (Lista Negra)',
+        model: 'Android TV',
+        status: 'BLOQUEADO',
+        registerDate: '',
+        lastCheck: '',
+        notes: 'En lista negra (Reactivable tras acuerdo/pago)',
+        installedApps: '[]',
+        storageFreeMb: 0,
+        storageTotalMb: 0,
+        pendingCommand: '',
+        disabledApks: [],
+        telemetry: null,
+        expiresAt: '',
+        appSubscriptions: {}
+      });
+    }
+  }
   return { success: true, total: list.length, devices: list };
 }
 
@@ -3314,6 +3366,12 @@ function toggleMacStatus(password, mac, newStatus) {
       }
     }
   }
+  if (isMacBlacklisted(targetNormMac)) {
+    unblacklistMac(targetNormMac);
+    const nowStr = Utilities.formatDate(new Date(), 'GMT-5', 'yyyy-MM-dd HH:mm:ss');
+    sheet.appendRow([cleanMac, 'Cliente Reactivado', 'Android TV', status, nowStr, nowStr, 'Reactivado desde lista negra', '[]', 0, 0, '', '[]']);
+    return { success: true, mac: cleanMac, status: status };
+  }
   return { success: false, error: 'MAC no encontrada' };
 }
 
@@ -3346,7 +3404,13 @@ function deleteMacDevice(password, mac) {
         return { success: true, mac: cleanMac };
       }
     }
-    return { success: false, error: 'MAC no encontrada' };
+    if (isMacBlacklisted(targetNormMac)) {
+    unblacklistMac(targetNormMac);
+    const nowStr = Utilities.formatDate(new Date(), 'GMT-5', 'yyyy-MM-dd HH:mm:ss');
+    sheet.appendRow([cleanMac, 'Cliente Reactivado', 'Android TV', status, nowStr, nowStr, 'Reactivado desde lista negra', '[]', 0, 0, '', '[]']);
+    return { success: true, mac: cleanMac, status: status };
+  }
+  return { success: false, error: 'MAC no encontrada' };
   } finally {
     try { lock.releaseLock(); } catch (eRel) {}
   }
