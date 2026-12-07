@@ -4537,7 +4537,7 @@
     };
     let savedPwd = safeStorage.getItem('arida_pwd') || '';
     let currentSort = safeStorage.getItem('arida_sort') || 'newest';
-    let currentDeviceSort = 'client-asc';
+    let currentDeviceSort = safeStorage.getItem('arida_device_sort') || 'connection-desc';
 
     function handleSortChange() {
       currentSort = document.getElementById('sortSelect').value;
@@ -4746,6 +4746,8 @@
                     }
                   })
                   .catch(() => renderApp(res));
+              } else {
+                try { loadDevices(false); } catch (eDev) {}
               }
             } catch (renderErr) {
               console.error('Error renderApp:', renderErr);
@@ -6347,9 +6349,19 @@
     // Al regresar a la pestaña activa del panel de administrador, sincronizar silenciosamente de inmediato
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && savedPwd) {
+        if (activeTab === 'devices') {
+          try { loadDevices(false); } catch (e) {}
+        }
         triggerSync(true);
       }
     });
+
+    // Auto-actualización en vivo de dispositivos cada 20s mientras la pestaña Dispositivos está visible
+    setInterval(() => {
+      if (savedPwd && !document.hidden && activeTab === 'devices') {
+        try { loadDevices(false); } catch (e) {}
+      }
+    }, 20000);
 
     // Auto-actualización periódica en segundo plano cada 5 minutos para proteger cuota de Cloudflare
     setInterval(() => {
