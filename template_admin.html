@@ -6703,6 +6703,23 @@
       document.body.removeChild(ta);
     }
 
+    function handleExpiredSession() {
+      try {
+        savedPwd = '';
+        safeStorage.removeItem('arida_pwd');
+        safeStorage.removeItem('arida_cache_devices_v1');
+      } catch (e) {}
+      document.documentElement.classList.remove('has-saved-session');
+      const ls = document.getElementById('loginScreen');
+      const err = document.getElementById('loginError');
+      if (ls) ls.style.display = 'flex';
+      if (err) {
+        err.style.display = 'block';
+        err.style.color = '#fbbf24';
+        err.textContent = '🔒 Tu sesión expiró. Ingresa nuevamente para sincronizar en vivo.';
+      }
+    }
+
     function loadDevices(isManual) {
       if (!savedPwd) return;
       if (isManual) showToast('Consultando dispositivos...');
@@ -6719,6 +6736,10 @@
               if (activeTab === 'campaigns' && typeof initCampaignsSection === 'function') initCampaignsSection();
               if (isManual) showToast('Lista de dispositivos actualizada (' + devicesData.length + ')');
             } else {
+              if (res && /no autorizado/i.test(res.error || '')) {
+                handleExpiredSession();
+                return;
+              }
               if (isManual) showToast(res ? res.error : 'Error al cargar dispositivos', true);
             }
           }).withFailureHandler(err => {
@@ -6747,6 +6768,8 @@
             updateDeviceStats();
             renderDevices();
             if (isManual) showToast('Lista de dispositivos actualizada (' + devicesData.length + ')');
+          } else if (res && /no autorizado/i.test(res.error || '')) {
+            handleExpiredSession();
           } else if (isManual) {
             showToast(res ? res.error : 'Error al cargar dispositivos', true);
           }
