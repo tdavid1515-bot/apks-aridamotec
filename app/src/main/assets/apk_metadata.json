@@ -506,5 +506,12 @@
     "versionName": "1.0.0",
     "versionCode": "49984",
     "iconAsset": "icons/telelatino_mod_1_0_0.png"
+  },
+  "GoPlusTV+-4.5.0-Vip-ModByNF.apk": {
+    "cleanName": "GoPlusTV+ 4 5 0 Vip ModByNF",
+    "packageName": "com.golite.gnulatv",
+    "versionName": "4.5.0.Plus",
+    "versionCode": "45",
+    "iconAsset": "icons/goplustv_4_5_0_vip_modbynf.png"
   }
 }
