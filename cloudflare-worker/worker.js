@@ -422,7 +422,6 @@ async function fetchGitHubReleasesReliable() {
  */
 async function handleSanitizedCatalog(request, currentUrl) {
   const hostBase = `${currentUrl.protocol}//${currentUrl.host}`;
-  const pagesBase = 'https://aridamotec.aridamotec.workers.dev';
   const now = Date.now();
   const forceFresh = currentUrl && currentUrl.searchParams && currentUrl.searchParams.get('fresh') === '1';
 
@@ -508,11 +507,11 @@ async function handleSanitizedCatalog(request, currentUrl) {
       if (rawIcon && (String(rawIcon).includes('github') || String(rawIcon).includes('workers.dev'))) {
         const parts = String(rawIcon).split('/');
         const iconFile = parts[parts.length - 1].split('?')[0];
-        cleanItem.iconUrl = `${pagesBase}/icons/${iconFile}`;
+        cleanItem.iconUrl = `${hostBase}/icons/${iconFile}`;
         if (cleanItem.icon) cleanItem.icon = cleanItem.iconUrl;
       } else if (!cleanItem.iconUrl) {
         const iconName = lower.replace(/\.(apk|xapk)$/i, '').replace(/[^a-z0-9_]/g, '_') + '.png';
-        cleanItem.iconUrl = `${pagesBase}/icons/${iconName}`;
+        cleanItem.iconUrl = `${hostBase}/icons/${iconName}`;
       }
       if (cleanItem.iconUrl && !String(cleanItem.iconUrl).includes('?')) {
         cleanItem.iconUrl = `${cleanItem.iconUrl}?v=4`;
