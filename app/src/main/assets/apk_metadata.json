@@ -513,5 +513,12 @@
     "versionName": "4.5.0.Plus",
     "versionCode": "45",
     "iconAsset": "icons/goplustv_4_5_0_vip_modbynf.png"
+  },
+  "EloTv_1.3.0.apk": {
+    "cleanName": "EloTv 1 3 0",
+    "packageName": "com.aridamotec.dramastv",
+    "versionName": "1.3.0",
+    "versionCode": "6",
+    "iconAsset": "icons/elotv_1_3_0.png"
   }
 }
