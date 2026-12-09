@@ -21,7 +21,6 @@
         var pwd = localStorage.getItem('arida_pwd') || sessionStorage.getItem('arida_pwd');
         if (pwd) {
           document.documentElement.classList.add('has-saved-session');
-          document.write('<style>#loginScreen{display:none !important}</style>');
         }
         var h = (window.location.hash || '').toLowerCase();
         var savedTab = localStorage.getItem('arida_admin_active_tab') || sessionStorage.getItem('arida_admin_active_tab');
