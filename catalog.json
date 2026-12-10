@@ -1,7 +1,7 @@
 {
   "success": true,
-  "count": 56,
-  "total": 56,
+  "count": 55,
+  "total": 55,
   "catalog": [
     {
       "id": "862211379",
@@ -425,25 +425,6 @@
       "aiDescription": "Plataforma de canales de televisión en vivo con amplia programación de entretenimiento, cine y eventos en directo con señal estable.",
       "category": "📺 TV en Vivo",
       "author": "ModByNF"
-    },
-    {
-      "id": "810421971",
-      "cleanName": "Hot Movies 4 0 VIP",
-      "fileName": "Hot.Movies_4.0.VIP.apk",
-      "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/hot_movies_4_0_vip.png",
-      "browsyCode": "6950",
-      "shortUrl": "https://browsy.app/6950",
-      "browsyShortUrl": "https://browsy.app/6950",
-      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Hot.Movies_4.0.VIP.apk",
-      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Hot.Movies_4.0.VIP.apk",
-      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Hot.Movies_4.0.VIP.apk",
-      "size": 5447217,
-      "sizeFormatted": "5.2 MB",
-      "status": "active",
-      "createdAt": "2026-11-30T00:17:55Z",
-      "aiDescription": "Hot Movie es una plataforma de entretenimiento y transmisión de video enfocada exclusivamente en contenido audiovisual para adultos (+18)",
-      "category": "🎬 Películas y Series",
-      "author": "Oficial"
     },
     {
       "id": "789051030",
