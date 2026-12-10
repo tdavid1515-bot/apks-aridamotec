@@ -527,5 +527,12 @@
     "versionName": "7.4",
     "versionCode": "11",
     "iconAsset": "icons/cricz_tv_v7_4.png"
+  },
+  "AK47SPORTSv1.7.apk": {
+    "cleanName": "AK47SPORTSv1 7",
+    "packageName": "app.aksports.live",
+    "versionName": "1.7",
+    "versionCode": "8",
+    "iconAsset": "icons/ak47sportsv1_7.png"
   }
 }
