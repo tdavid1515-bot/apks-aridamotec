@@ -1,7 +1,7 @@
 {
   "success": true,
-  "count": 56,
-  "total": 56,
+  "count": 57,
+  "total": 57,
   "catalog": [
     {
       "id": "759604072",
@@ -247,6 +247,25 @@
       "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/CricZ.TV.v7.3.apk",
       "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/cricz_tv_v7_3.png",
       "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/CricZ.TV.v7.3.apk"
+    },
+    {
+      "id": "862200751",
+      "cleanName": "CricZ TV v7 4",
+      "fileName": "CricZ.TV.v7.4.apk",
+      "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/cricz_tv_v7_4.png",
+      "browsyCode": "5525",
+      "shortUrl": "https://browsy.app/5525",
+      "browsyShortUrl": "https://browsy.app/5525",
+      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/CricZ.TV.v7.4.apk",
+      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/CricZ.TV.v7.4.apk",
+      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/CricZ.TV.v7.4.apk",
+      "size": 13705923,
+      "sizeFormatted": "13.1 MB",
+      "status": "active",
+      "createdAt": "2026-12-10T20:29:52Z",
+      "aiDescription": "Transmisiones deportivas en directo de ligas internacionales y eventos deportivos globales en alta calidad.",
+      "category": "⚽ Deportes",
+      "author": "Sports Network Live"
     },
     {
       "id": "776984319",
