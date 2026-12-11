@@ -1,13 +1,13 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T13:13:52Z",
+  "updatedAt": "2026-12-11T16:24:05Z",
   "kisskh": {
     "domains": [
       "https://kisskh.do",
+      "https://kisskh.co",
       "https://kisskh.ovh",
       "https://kisskh.id",
-      "https://kisskh.is",
-      "https://kisskh.co"
+      "https://kisskh.is"
     ],
     "listPath": "/api/DramaList/List",
     "searchPath": "/api/DramaList/Search",
