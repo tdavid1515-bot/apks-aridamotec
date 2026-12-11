@@ -3372,8 +3372,7 @@
             }
           }
           devicesData = incoming;
-          recentlySavedDevices.set(normTarget, { client, model, status, notes, expiresAt, until: Date.now() + 15000 });
-      try { safeStorage.setItem('arida_cache_devices_v1', JSON.stringify(devicesData)); } catch (eDevCache) {}
+          try { safeStorage.setItem('arida_cache_devices_v1', JSON.stringify(devicesData)); } catch (eDevCache) {}
           updateDeviceStats();
           renderDevices();
           if (activeTab === 'campaigns' && typeof initCampaignsSection === 'function') initCampaignsSection();
@@ -5826,8 +5825,7 @@
           const idx = devicesData.findIndex(d => String(d.mac || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase() === normTarget);
           if (idx !== -1) devicesData[idx] = prevSnapshot;
         }
-        recentlySavedDevices.set(normTarget, { client, model, status, notes, expiresAt, until: Date.now() + 15000 });
-      try { safeStorage.setItem('arida_cache_devices_v1', JSON.stringify(devicesData)); } catch (eDevCache) {}
+        try { safeStorage.setItem('arida_cache_devices_v1', JSON.stringify(devicesData)); } catch (eDevCache) {}
         updateDeviceStats();
         renderDevices();
         if (errMsg && errMsg.toLowerCase().includes('autorizado')) {
