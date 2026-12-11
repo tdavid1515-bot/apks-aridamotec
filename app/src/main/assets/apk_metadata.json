@@ -534,5 +534,12 @@
     "versionName": "1.7",
     "versionCode": "8",
     "iconAsset": "icons/ak47sportsv1_7.png"
+  },
+  "CricZ_TV.apk": {
+    "cleanName": "CricZ TV",
+    "packageName": "com.pro.cricztv",
+    "versionName": "7.4",
+    "versionCode": "11",
+    "iconAsset": "icons/cricz_tv.png"
   }
 }
