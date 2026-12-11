@@ -304,6 +304,9 @@
             <option value="ACTIVO">✅ Solo Activos</option>
             <option value="PENDIENTE">⏳ Solo Pendientes</option>
             <option value="BLOQUEADO">🚫 Solo Bloqueados</option>
+            <option value="SIN_VENCIMIENTO">♾️ Sin vencimiento</option>
+            <option value="CON_VENCIMIENTO">📅 Con vencimiento</option>
+            <option value="VENCIDOS">⌛ Vencidos</option>
           </select>
           <label for="deviceSortFilter" class="sr-only">Ordenar lista de dispositivos</label>
           <select id="deviceSortFilter" class="device-filter-select" aria-label="Ordenar lista de dispositivos" onchange="onDeviceSortChange()" title="Ordenar dispositivos">
@@ -1447,14 +1450,6 @@
         _devicesAutoRefreshId = null;
       }
       document.documentElement.classList.remove('has-saved-session');
-      // Eliminar la regla <style>#loginScreen{display:none !important}</style> inyectada en <head>
-      try {
-        document.querySelectorAll('head style').forEach(st => {
-          if ((st.textContent || '').includes('#loginScreen') && (st.textContent || '').includes('display:none')) {
-            st.remove();
-          }
-        });
-      } catch (eSt) {}
       const pwdIn = document.getElementById('pwdInput');
       if (pwdIn) pwdIn.value = '';
       const ls = document.getElementById('loginScreen');
@@ -1972,6 +1967,12 @@
     }
     document.addEventListener('DOMContentLoaded', () => {
       restoreAdminFilters();
+      if (typeof devicesData !== 'undefined' && Array.isArray(devicesData) && devicesData.length > 0 && typeof renderDevices === 'function') {
+        renderDevices();
+      }
+      if (typeof allApks !== 'undefined' && Array.isArray(allApks) && allApks.length > 0 && typeof renderCatalog === 'function') {
+        renderCatalog();
+      }
       const cs = document.getElementById('searchInput');
       const cso = document.getElementById('sortSelect');
       const dso = document.getElementById('deviceSortFilter');
@@ -3291,7 +3292,7 @@
       updateDeviceBulkToolbar();
     }
     function toggleSelectAllDevices(checked) {
-      const chks = document.querySelectorAll('#devicesTableBody .dev-row-chk');
+      const chks = document.querySelectorAll('#deviceTableBody .dev-row-chk');
       chks.forEach(chk => {
         chk.checked = checked;
         const m = chk.getAttribute('data-mac');
@@ -3546,6 +3547,12 @@
           if (statusFilter === 'ACTIVO' && s !== 'ACTIVO' && s !== 'ACTIVE') return false;
           if (statusFilter === 'PENDIENTE' && s !== 'PENDIENTE' && s !== 'SOLICITUD_DESBLOQUEO') return false;
           if (statusFilter === 'BLOQUEADO' && s !== 'BLOQUEADO' && s !== 'INACTIVO') return false;
+          if (statusFilter === 'SIN_VENCIMIENTO' && String(d.expiresAt || '').trim() !== '') return false;
+          if (statusFilter === 'CON_VENCIMIENTO' && String(d.expiresAt || '').trim() === '') return false;
+          if (statusFilter === 'VENCIDOS') {
+            const expD = parseSubDateFlexible(d.expiresAt);
+            if (!expD || expD.getTime() > Date.now()) return false;
+          }
         }
         if (q) {
           const mac = normalizeSearchText(d.mac);
