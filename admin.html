@@ -299,7 +299,7 @@
             <button id="deviceSearchClearBtn" class="search-clear" onclick="clearDeviceSearch()" title="Limpiar búsqueda">✕</button>
           </div>
           <label for="deviceStatusFilter" class="sr-only">Filtrar dispositivos por estado</label>
-          <select id="deviceStatusFilter" class="device-filter-select" aria-label="Filtrar dispositivos por estado" onchange="saveAdminFilters(); renderDevices();">
+          <select id="deviceStatusFilter" class="device-filter-select" aria-label="Filtrar dispositivos por estado" onchange="clearDeviceSelection(); saveAdminFilters(); renderDevices();">
             <option value="all">🛡️ Todos los Estados</option>
             <option value="ACTIVO">✅ Solo Activos</option>
             <option value="PENDIENTE">⏳ Solo Pendientes</option>
@@ -1982,6 +1982,7 @@
     });
 
     function onDeviceSearchInput(input) {
+      clearDeviceSelection();
       saveAdminFilters();
       const clearBtn = document.getElementById('deviceSearchClearBtn');
       if (clearBtn) clearBtn.style.display = input && input.value.trim() ? 'block' : 'none';
@@ -3276,14 +3277,27 @@
     }
 
     const selectedDeviceMacs = new Set();
+    function clearDeviceSelection() {
+      selectedDeviceMacs.clear();
+      const chkAll = document.getElementById('chkSelectAllDevices');
+      if (chkAll) chkAll.checked = false;
+      updateDeviceBulkToolbar();
+    }
     function updateDeviceBulkToolbar() {
+      const visibleChks = Array.from(document.querySelectorAll('#deviceTableBody .dev-row-chk'));
+      const visibleMacs = new Set(visibleChks.map(c => c.getAttribute('data-mac')));
+      for (const m of Array.from(selectedDeviceMacs)) {
+        if (!visibleMacs.has(m)) selectedDeviceMacs.delete(m);
+      }
       const n = selectedDeviceMacs.size;
       const lbl = document.getElementById('lblSelectedDevicesCount');
       const bBlock = document.getElementById('btnBulkBlockDevices');
       const bAct = document.getElementById('btnBulkActivateDevices');
+      const chkAll = document.getElementById('chkSelectAllDevices');
       if (lbl) lbl.textContent = '(' + n + ')';
       if (bBlock) { bBlock.disabled = n === 0; bBlock.style.opacity = n === 0 ? '0.5' : '1'; }
       if (bAct) { bAct.disabled = n === 0; bAct.style.opacity = n === 0 ? '0.5' : '1'; }
+      if (chkAll) chkAll.checked = visibleChks.length > 0 && n === visibleChks.length;
     }
     function toggleSelectDeviceMac(mac, checked) {
       const k = String(mac || '').trim();
@@ -3634,6 +3648,7 @@
       tbody.innerHTML = '';
       if (filtered.length === 0) {
         if (empty) empty.style.display = 'block';
+        updateDeviceBulkToolbar();
         return;
       }
       if (empty) empty.style.display = 'none';
@@ -3768,6 +3783,7 @@
         `;
         tbody.appendChild(tr);
       });
+      updateDeviceBulkToolbar();
     }
 
     let currentDevice = null;
