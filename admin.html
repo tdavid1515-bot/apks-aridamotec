@@ -3560,8 +3560,8 @@
           if (statusFilter === 'ACTIVO' && s !== 'ACTIVO' && s !== 'ACTIVE') return false;
           if (statusFilter === 'PENDIENTE' && s !== 'PENDIENTE' && s !== 'SOLICITUD_DESBLOQUEO') return false;
           if (statusFilter === 'BLOQUEADO' && s !== 'BLOQUEADO' && s !== 'INACTIVO') return false;
-          if (statusFilter === 'SIN_VENCIMIENTO' && String(d.expiresAt || '').trim() !== '') return false;
-          if (statusFilter === 'CON_VENCIMIENTO' && String(d.expiresAt || '').trim() === '') return false;
+          if (statusFilter === 'SIN_VENCIMIENTO' && ((s !== 'ACTIVO' && s !== 'ACTIVE') || String(d.expiresAt || '').trim() !== '')) return false;
+          if (statusFilter === 'CON_VENCIMIENTO' && ((s !== 'ACTIVO' && s !== 'ACTIVE') || String(d.expiresAt || '').trim() === '')) return false;
           if (statusFilter === 'VENCIDOS') {
             const expD = parseSubDateFlexible(d.expiresAt);
             if (!expD || expD.getTime() > Date.now()) return false;
