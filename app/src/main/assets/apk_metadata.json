@@ -548,5 +548,40 @@
     "versionName": "1.3.1",
     "versionCode": "7",
     "iconAsset": "icons/elotv_1_3_1.png"
+  },
+  "BettixPlay.apk": {
+    "cleanName": "BettixPlay",
+    "packageName": "com.betix.play",
+    "versionName": "1.1.12",
+    "versionCode": "31",
+    "iconAsset": "icons/bettixplay.png"
+  },
+  "GoPlusTV+-4.7.0-Vip-ModByNF.apk": {
+    "cleanName": "GoPlusTV+ 4 7 0 Vip ModByNF",
+    "packageName": "com.golite.gnulatvModNF",
+    "versionName": "4.7.0.Plus",
+    "versionCode": "47",
+    "iconAsset": "icons/goplustv_4_7_0_vip_modbynf.png"
+  },
+  "MiHogarTV2-3.apk": {
+    "cleanName": "MiHogarTV2 3",
+    "packageName": "com.android.mgstxNF",
+    "versionName": "4.35.1",
+    "versionCode": "43501",
+    "iconAsset": "icons/mihogartv2_3.png"
+  },
+  "Xuper-Hydra-520-TvBox.apk": {
+    "cleanName": "Xuper Hydra 520 TvBox",
+    "packageName": "com.netxxus.hydra",
+    "versionName": "5.2.0",
+    "versionCode": "50200",
+    "iconAsset": "icons/xuper_hydra_520_tvbox.png"
+  },
+  "Xuper_Tv_GM_v2.3.apk": {
+    "cleanName": "Xuper Tv GM v2 3",
+    "packageName": "com.gm.xupertv",
+    "versionName": "5.2.0",
+    "versionCode": "50200",
+    "iconAsset": "icons/xuper_tv_gm_v2_3.png"
   }
 }

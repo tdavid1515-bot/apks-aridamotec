@@ -1,7 +1,7 @@
 {
   "success": true,
-  "count": 55,
-  "total": 55,
+  "count": 60,
+  "total": 60,
   "catalog": [
     {
       "id": "862211379",
@@ -26,7 +26,7 @@
       "id": "753516957",
       "fileName": "ANIMXL.apk",
       "cleanName": "ANIMXL (Anime)",
-      "category": "🎬 Películas y Series",
+      "category": "⛩️ Anime",
       "author": "AnimXL Team",
       "aiDescription": "Potente reproductor de streaming multimedia para listas M3U, canales en vivo y contenidos bajo demanda.",
       "browsyCode": "2943",
@@ -78,6 +78,25 @@
       "createdAt": "2026-12-06T16:55:36Z",
       "aiDescription": "Con esta aplicación podrás modificar la interfaz de tu dispositivo TV Box o Android TV para personalizarla Y dejarla a tu gusto",
       "category": "🛠️ Utilitarios",
+      "author": "Oficial"
+    },
+    {
+      "id": "872644583",
+      "cleanName": "BettixPlay",
+      "fileName": "BettixPlay.apk",
+      "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/bettixplay.png",
+      "browsyCode": "4791",
+      "shortUrl": "https://browsy.app/4791",
+      "browsyShortUrl": "https://browsy.app/4791",
+      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/BettixPlay.apk",
+      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/BettixPlay.apk",
+      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/BettixPlay.apk",
+      "size": 17440663,
+      "sizeFormatted": "16.6 MB",
+      "status": "active",
+      "createdAt": "2026-12-13T02:09:25Z",
+      "aiDescription": "BettixPlay por Oficial: Aplicación prémium de tv en vivo optimizada para Android TV con navegación ágil mediante control remoto y reproducción fluida.",
+      "category": "📺 TV en Vivo",
       "author": "Oficial"
     },
     {
@@ -408,20 +427,20 @@
       "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/GeeSports_.v3.9.apk"
     },
     {
-      "id": "845513403",
-      "cleanName": "GoPlusTV+ 4 5 0 Vip ModByNF",
-      "fileName": "GoPlusTV+-4.5.0-Vip-ModByNF.apk",
-      "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/goplustv_4_5_0_vip_modbynf.png",
-      "browsyCode": "3256",
-      "shortUrl": "https://browsy.app/3256",
-      "browsyShortUrl": "https://browsy.app/3256",
-      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/GoPlusTV%2B-4.5.0-Vip-ModByNF.apk",
-      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/GoPlusTV%2B-4.5.0-Vip-ModByNF.apk",
-      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/GoPlusTV%2B-4.5.0-Vip-ModByNF.apk",
+      "id": "872490724",
+      "cleanName": "GoPlusTV+ 4 7 0 Vip ModByNF",
+      "fileName": "GoPlusTV+-4.7.0-Vip-ModByNF.apk",
+      "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/goplustv_4_7_0_vip_modbynf.png",
+      "browsyCode": "6890",
+      "shortUrl": "https://browsy.app/6890",
+      "browsyShortUrl": "https://browsy.app/6890",
+      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/GoPlusTV%2B-4.7.0-Vip-ModByNF.apk",
+      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/GoPlusTV%2B-4.7.0-Vip-ModByNF.apk",
+      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/GoPlusTV%2B-4.7.0-Vip-ModByNF.apk",
       "size": 48671863,
       "sizeFormatted": "46.4 MB",
       "status": "active",
-      "createdAt": "2026-12-07T12:42:05Z",
+      "createdAt": "2026-12-13T01:15:05Z",
       "aiDescription": "Plataforma de canales de televisión en vivo con amplia programación de entretenimiento, cine y eventos en directo con señal estable.",
       "category": "📺 TV en Vivo",
       "author": "ModByNF"
@@ -461,7 +480,7 @@
       "status": "active",
       "createdAt": "2026-12-06T16:54:31Z",
       "aiDescription": "En esta aplicación podrás ver tus películas y series de anime favoritas sin perderte de ningún estreno",
-      "category": "🎬 Películas y Series",
+      "category": "⛩️ Anime",
       "author": "Oficial"
     },
     {
@@ -561,6 +580,25 @@
       "status": "active",
       "createdAt": "2026-12-02T22:59:04Z",
       "aiDescription": "Magma V3 por Oficial: Aplicación prémium de tv en vivo optimizada para Android TV con navegación ágil mediante control remoto y reproducción fluida.",
+      "category": "📺 TV en Vivo",
+      "author": "Oficial"
+    },
+    {
+      "id": "872653461",
+      "cleanName": "MiHogarTV2 3",
+      "fileName": "MiHogarTV2-3.apk",
+      "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/mihogartv2_3.png",
+      "browsyCode": "8138",
+      "shortUrl": "https://browsy.app/8138",
+      "browsyShortUrl": "https://browsy.app/8138",
+      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/MiHogarTV2-3.apk",
+      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/MiHogarTV2-3.apk",
+      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/MiHogarTV2-3.apk",
+      "size": 62609504,
+      "sizeFormatted": "59.7 MB",
+      "status": "active",
+      "createdAt": "2026-12-13T02:12:56Z",
+      "aiDescription": "MiHogarTV2 3 por Oficial: Aplicación prémium de tv en vivo optimizada para Android TV con navegación ágil mediante control remoto y reproducción fluida.",
       "category": "📺 TV en Vivo",
       "author": "Oficial"
     },
@@ -891,7 +929,7 @@
       "id": "753517643",
       "fileName": "Tsuzuku.v4.1.4.Android.TV.apk",
       "cleanName": "Tsuzuku TV (Anime)",
-      "category": "🎬 Películas y Series",
+      "category": "⛩️ Anime",
       "author": "Tsuzuku Team",
       "aiDescription": "Aplicación dedicada a series y películas de anime japonés con catálogo actualizado y subtítulos en español.",
       "browsyCode": "3893",
@@ -953,6 +991,25 @@
       "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Watched.apk"
     },
     {
+      "id": "872645068",
+      "cleanName": "WiwyXuper",
+      "fileName": "WiwyXuper.apk",
+      "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/wiwyxuper.png",
+      "browsyCode": "6512",
+      "shortUrl": "https://browsy.app/6512",
+      "browsyShortUrl": "https://browsy.app/6512",
+      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/WiwyXuper.apk",
+      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/WiwyXuper.apk",
+      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/WiwyXuper.apk",
+      "size": 75930181,
+      "sizeFormatted": "72.4 MB",
+      "status": "active",
+      "createdAt": "2026-12-13T02:09:35Z",
+      "aiDescription": "Televisión en directo y entretenimiento con amplia selección de canales nacionales e internacionales y servidor dedicado.",
+      "category": "📺 TV en Vivo",
+      "author": "Xuper Dev"
+    },
+    {
       "id": "745656986",
       "fileName": "Wolf.Launcher.0.1.9.apk",
       "cleanName": "Wolf Launcher TV",
@@ -1012,6 +1069,25 @@
       "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/XTREMETV.apk",
       "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/xtremetv.png",
       "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/XTREMETV.apk"
+    },
+    {
+      "id": "872643892",
+      "cleanName": "Xuper Hydra 520 TvBox",
+      "fileName": "Xuper-Hydra-520-TvBox.apk",
+      "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/xuper_hydra_520_tvbox.png",
+      "browsyCode": "2431",
+      "shortUrl": "https://browsy.app/2431",
+      "browsyShortUrl": "https://browsy.app/2431",
+      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Xuper-Hydra-520-TvBox.apk",
+      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Xuper-Hydra-520-TvBox.apk",
+      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Xuper-Hydra-520-TvBox.apk",
+      "size": 35930093,
+      "sizeFormatted": "34.3 MB",
+      "status": "active",
+      "createdAt": "2026-12-13T02:09:05Z",
+      "aiDescription": "Televisión en directo y entretenimiento con amplia selección de canales nacionales e internacionales y servidor dedicado.",
+      "category": "📺 TV en Vivo",
+      "author": "Xuper Dev"
     },
     {
       "id": "759665730",
@@ -1110,6 +1186,25 @@
       "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/XuperTv-NF-v4.35.1-ModByNF.apk",
       "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/xupertv_nf_v4_35_1_modbynf.png",
       "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/XuperTv-NF-v4.35.1-ModByNF.apk"
+    },
+    {
+      "id": "872646327",
+      "cleanName": "Xuper Tv GM v2 3",
+      "fileName": "Xuper_Tv_GM_v2.3.apk",
+      "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/xuper_tv_gm_v2_3.png",
+      "browsyCode": "9147",
+      "shortUrl": "https://browsy.app/9147",
+      "browsyShortUrl": "https://browsy.app/9147",
+      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Xuper_Tv_GM_v2.3.apk",
+      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Xuper_Tv_GM_v2.3.apk",
+      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Xuper_Tv_GM_v2.3.apk",
+      "size": 29617622,
+      "sizeFormatted": "28.2 MB",
+      "status": "active",
+      "createdAt": "2026-12-13T02:10:07Z",
+      "aiDescription": "Televisión en directo y entretenimiento con amplia selección de canales nacionales e internacionales y servidor dedicado.",
+      "category": "📺 TV en Vivo",
+      "author": "Xuper Dev"
     }
   ]
 }
