@@ -597,5 +597,12 @@
     "versionName": "4.99.20",
     "versionCode": "49920",
     "iconAsset": "icons/xuper_kade_4_99_20.png"
+  },
+  "Telelatino_GM_LOCAL.apk": {
+    "cleanName": "Telelatino GM LOCAL",
+    "packageName": "com.gm.telelatino",
+    "versionName": "5.46.8",
+    "versionCode": "54608",
+    "iconAsset": "icons/telelatino_gm_local.png"
   }
 }
