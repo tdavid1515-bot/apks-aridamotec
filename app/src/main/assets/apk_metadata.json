@@ -604,5 +604,12 @@
     "versionName": "5.46.8",
     "versionCode": "54608",
     "iconAsset": "icons/telelatino_gm_local.png"
+  },
+  "ATV.LAUNCHER.Version.0.1.44-pro.apk": {
+    "cleanName": "ATV LAUNCHER Version 0 1 44 pro",
+    "packageName": "ca.dstudio.atvlauncher.pro",
+    "versionName": "0.1.44-pro",
+    "versionCode": "30004134",
+    "iconAsset": "icons/atv_launcher_version_0_1_44_pro.png"
   }
 }
