@@ -611,5 +611,19 @@
     "versionName": "0.1.44-pro",
     "versionCode": "30004134",
     "iconAsset": "icons/atv_launcher_version_0_1_44_pro.png"
+  },
+  "StellaTv_MOD.apk": {
+    "cleanName": "StellaTv MOD",
+    "packageName": "com.android.app.stella.tv",
+    "versionName": "26.9.6",
+    "versionCode": "80916",
+    "iconAsset": "icons/stellatv_mod.png"
+  },
+  "XuperTV_GM_v3.apk": {
+    "cleanName": "XuperTV GM v3",
+    "packageName": "com.gm.xuper",
+    "versionName": "5.2.0",
+    "versionCode": "50200",
+    "iconAsset": "icons/xupertv_gm_v3.png"
   }
 }
