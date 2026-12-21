@@ -625,5 +625,12 @@
     "versionName": "5.2.0",
     "versionCode": "50200",
     "iconAsset": "icons/xupertv_gm_v3.png"
+  },
+  "XuperTv-NF-v4.35.2+Epic+-ModByNF.apk": {
+    "cleanName": "XuperTv NF v4 35 2+Epic+ ModByNF",
+    "packageName": "com.android.mgstvN0F4C3",
+    "versionName": "4.35.2",
+    "versionCode": "51700",
+    "iconAsset": "icons/xupertv_nf_v4_35_2_epic_modbynf.png"
   }
 }

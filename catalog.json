@@ -1,7 +1,7 @@
 {
   "success": true,
-  "count": 60,
-  "total": 60,
+  "count": 61,
+  "total": 61,
   "catalog": [
     {
       "id": "862211379",
@@ -1167,6 +1167,25 @@
       "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/XuperTv-NF-v4.35.1-ModByNF.apk"
     },
     {
+      "id": "917488077",
+      "cleanName": "XuperTv NF v4 35 2+Epic+ ModByNF",
+      "fileName": "XuperTv-NF-v4.35.2+Epic+-ModByNF.apk",
+      "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/xupertv_nf_v4_35_2_epic_modbynf.png",
+      "browsyCode": "4751",
+      "shortUrl": "https://browsy.app/4751",
+      "browsyShortUrl": "https://browsy.app/4751",
+      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/XuperTv-NF-v4.35.2%2BEpic%2B-ModByNF.apk",
+      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/XuperTv-NF-v4.35.2%2BEpic%2B-ModByNF.apk",
+      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/XuperTv-NF-v4.35.2%2BEpic%2B-ModByNF.apk",
+      "size": 40685184,
+      "sizeFormatted": "38.8 MB",
+      "status": "active",
+      "createdAt": "2026-12-21T19:21:06Z",
+      "aiDescription": "Plataforma prémium de televisión en vivo y eventos deportivos internacionales en alta definición, con transmisión fluida de fútbol, ligas mundiales y canales en directo optimizada para Android TV.",
+      "category": "⚽ Deportes",
+      "author": "ModByNF"
+    },
+    {
       "id": "915668102",
       "cleanName": "XuperTV GM v3",
       "fileName": "XuperTV_GM_v3.apk",
@@ -1181,7 +1200,7 @@
       "sizeFormatted": "29.1 MB",
       "status": "active",
       "createdAt": "2026-12-21T12:06:02Z",
-      "aiDescription": "Televisión en directo y entretenimiento con amplia selección de canales nacionales e internacionales y servidor dedicado.",
+      "aiDescription": "Con esta aplicación podrás acceder a televisión en directo, señales exclusivas y entretenimiento con servidor integrado.",
       "category": "📺 TV en Vivo",
       "author": "Xuper Dev"
     },
