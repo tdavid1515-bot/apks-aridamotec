@@ -632,5 +632,19 @@
     "versionName": "4.35.2",
     "versionCode": "51700",
     "iconAsset": "icons/xupertv_nf_v4_35_2_epic_modbynf.png"
+  },
+  "Patch.NF-All-ModByNF-Vip.apk": {
+    "cleanName": "Patch NF All ModByNF Vip",
+    "packageName": "com.ModByNF.Patch404",
+    "versionName": "4.0.4",
+    "versionCode": "40004",
+    "iconAsset": "icons/patch_nf_all_modbynf_vip.png"
+  },
+  "XuperTV_GM_v3.1.apk": {
+    "cleanName": "XuperTV GM v3 1",
+    "packageName": "com.gm.xuper",
+    "versionName": "5.2.0",
+    "versionCode": "50200",
+    "iconAsset": "icons/xupertv_gm_v3_1.png"
   }
 }
