@@ -1,7 +1,7 @@
 {
   "success": true,
-  "count": 61,
-  "total": 61,
+  "count": 60,
+  "total": 60,
   "catalog": [
     {
       "id": "862211379",
@@ -826,25 +826,6 @@
       "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Sportz.X.VERSION.3.2.apk"
     },
     {
-      "id": "915669160",
-      "cleanName": "StellaTv MOD",
-      "fileName": "StellaTv_MOD.apk",
-      "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/stellatv_mod.png",
-      "browsyCode": "8165",
-      "shortUrl": "https://browsy.app/8165",
-      "browsyShortUrl": "https://browsy.app/8165",
-      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/StellaTv_MOD.apk",
-      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/StellaTv_MOD.apk",
-      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/StellaTv_MOD.apk",
-      "size": 62443116,
-      "sizeFormatted": "59.6 MB",
-      "status": "active",
-      "createdAt": "2026-12-21T12:06:17Z",
-      "aiDescription": "StellaTv MOD por Oficial: Aplicación prémium de tv en vivo optimizada para Android TV con navegación ágil mediante control remoto y reproducción fluida.",
-      "category": "📺 TV en Vivo",
-      "author": "Oficial"
-    },
-    {
       "id": "745645628",
       "fileName": "Surfshark.apk",
       "cleanName": "Surfshark VPN",
@@ -1030,7 +1011,7 @@
       "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/X-plore.v4.53.05.Premium.apk"
     },
     {
-      "id": "846050684",
+      "id": "919164155",
       "fileName": "XTREMETV.apk",
       "cleanName": "XTREMETV (IPTV)",
       "category": "📺 TV en Vivo",
@@ -1039,8 +1020,8 @@
       "browsyCode": "6603",
       "browsyShortUrl": "https://browsy.app/6603",
       "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/XTREMETV.apk",
-      "size": 5815633,
-      "sizeFormatted": "5.5 MB",
+      "size": 5825613,
+      "sizeFormatted": "5.6 MB",
       "createdAt": "2026-11-16T05:11:11Z",
       "updatedAt": "2026-11-16T05:11:17Z",
       "status": "active",
@@ -1181,8 +1162,8 @@
       "sizeFormatted": "38.8 MB",
       "status": "active",
       "createdAt": "2026-12-21T19:21:06Z",
-      "aiDescription": "Plataforma prémium de televisión en vivo y eventos deportivos internacionales en alta definición, con transmisión fluida de fútbol, ligas mundiales y canales en directo optimizada para Android TV.",
-      "category": "⚽ Deportes",
+      "aiDescription": "Con esta aplicación podrás acceder a televisión en directo, señales exclusivas y entretenimiento con servidor integrado.",
+      "category": "📺 TV en Vivo",
       "author": "ModByNF"
     },
     {
