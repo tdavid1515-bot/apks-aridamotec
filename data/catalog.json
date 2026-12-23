@@ -1,7 +1,7 @@
 {
   "success": true,
-  "count": 63,
-  "total": 63,
+  "count": 64,
+  "total": 64,
   "catalog": [
     {
       "id": "862211379",
@@ -164,25 +164,23 @@
       "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Button.Mapper.v4.15.Premium.apk"
     },
     {
-      "id": "757478245",
-      "cleanName": "Cinehax 18 8 Vip ModByNF",
-      "fileName": "Cinehax-18.8.-Vip-ModByNF.apk",
-      "browsyCode": "4905",
-      "shortUrl": "https://browsy.app/4905",
-      "browsyShortUrl": "https://browsy.app/4905",
-      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Cinehax-18.8.-Vip-ModByNF.apk",
-      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Cinehax-18.8.-Vip-ModByNF.apk",
-      "editKey": "wv4tM4nwMFCC",
-      "manageUrl": "https://browsy.app/manage?code=4905&key=wv4tM4nwMFCC",
-      "size": 60398947,
-      "sizeFormatted": "57.6 MB",
+      "id": "928874880",
+      "cleanName": "Cinehax 19 1 VIP ModByNF",
+      "fileName": "Cinehax-19.1-VIP-ModByNF.apk",
+      "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/cinehax_19_1_vip_modbynf.png",
+      "browsyCode": "9349",
+      "shortUrl": "https://browsy.app/9349",
+      "browsyShortUrl": "https://browsy.app/9349",
+      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Cinehax-19.1-VIP-ModByNF.apk",
+      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Cinehax-19.1-VIP-ModByNF.apk",
+      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Cinehax-19.1-VIP-ModByNF.apk",
+      "size": 66676561,
+      "sizeFormatted": "63.6 MB",
       "status": "active",
-      "createdAt": "2026-11-17T03:33:25Z",
+      "createdAt": "2026-12-23T15:41:57Z",
       "aiDescription": "Catálogo bajo demanda de películas de estreno, cine taquillero y series completas sin cortes publicitarios.",
       "category": "🎬 Películas y Series",
-      "author": "ModByNF",
-      "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/cinehax_18_8_vip_modbynf.png",
-      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Cinehax-18.8.-Vip-ModByNF.apk"
+      "author": "ModByNF"
     },
     {
       "id": "841758988",
@@ -561,6 +559,25 @@
       "aiDescription": "MiHogarTV2 3 por Oficial: Aplicación prémium de tv en vivo optimizada para Android TV con navegación ágil mediante control remoto y reproducción fluida.",
       "category": "📺 TV en Vivo",
       "author": "Oficial"
+    },
+    {
+      "id": "928283316",
+      "cleanName": "Modocine 19 1 VIP ModByNF",
+      "fileName": "Modocine-19.1-VIP-ModByNF.apk",
+      "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/modocine_19_1_vip_modbynf.png",
+      "browsyCode": "5264",
+      "shortUrl": "https://browsy.app/5264",
+      "browsyShortUrl": "https://browsy.app/5264",
+      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Modocine-19.1-VIP-ModByNF.apk",
+      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Modocine-19.1-VIP-ModByNF.apk",
+      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Modocine-19.1-VIP-ModByNF.apk",
+      "size": 67770320,
+      "sizeFormatted": "64.6 MB",
+      "status": "active",
+      "createdAt": "2026-12-23T13:45:40Z",
+      "aiDescription": "Modocine 19 1 VIP ModByNF (v19.1) por ModByNF: Aplicación prémium de películas y series optimizada para Android TV con navegación ágil mediante control remoto y reproducción fluida.",
+      "category": "🎬 Películas y Series",
+      "author": "ModByNF"
     },
     {
       "id": "810411519",

@@ -660,5 +660,19 @@
     "versionName": "1.0.1",
     "versionCode": "101",
     "iconAsset": "icons/xuper_android_peruano_1_0_1.png"
+  },
+  "Cinehax-19.1-VIP-ModByNF.apk": {
+    "cleanName": "Cinehax 19 1 VIP ModByNF",
+    "packageName": "com.cinehax",
+    "versionName": "19.1",
+    "versionCode": "1",
+    "iconAsset": "icons/cinehax_19_1_vip_modbynf.png"
+  },
+  "Modocine-19.1-VIP-ModByNF.apk": {
+    "cleanName": "Modocine 19 1 VIP ModByNF",
+    "packageName": "com.modocine",
+    "versionName": "19.1",
+    "versionCode": "1",
+    "iconAsset": "icons/modocine_19_1_vip_modbynf.png"
   }
 }
