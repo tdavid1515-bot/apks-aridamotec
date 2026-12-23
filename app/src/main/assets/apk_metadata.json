@@ -646,5 +646,19 @@
     "versionName": "5.2.0",
     "versionCode": "50200",
     "iconAsset": "icons/xupertv_gm_v3_1.png"
+  },
+  "Telelatino_GM_v2.0.apk": {
+    "cleanName": "Telelatino GM v2 0",
+    "packageName": "com.gm.telelatino",
+    "versionName": "5.46.8",
+    "versionCode": "54608",
+    "iconAsset": "icons/telelatino_gm_v2_0.png"
+  },
+  "Xuper.Android.Peruano_1.0.1.apk": {
+    "cleanName": "Xuper Android Peruano 1 0 1",
+    "packageName": "androidperuano.modvip",
+    "versionName": "1.0.1",
+    "versionCode": "101",
+    "iconAsset": "icons/xuper_android_peruano_1_0_1.png"
   }
 }

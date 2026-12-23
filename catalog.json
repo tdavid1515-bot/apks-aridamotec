@@ -1,7 +1,7 @@
 {
   "success": true,
-  "count": 61,
-  "total": 61,
+  "count": 63,
+  "total": 63,
   "catalog": [
     {
       "id": "862211379",
@@ -81,7 +81,7 @@
       "author": "Oficial"
     },
     {
-      "id": "872644583",
+      "id": "925363431",
       "cleanName": "BettixPlay",
       "fileName": "BettixPlay.apk",
       "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/bettixplay.png",
@@ -91,8 +91,8 @@
       "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/BettixPlay.apk",
       "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/BettixPlay.apk",
       "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/BettixPlay.apk",
-      "size": 17440663,
-      "sizeFormatted": "16.6 MB",
+      "size": 34136531,
+      "sizeFormatted": "32.6 MB",
       "status": "active",
       "createdAt": "2026-12-13T02:09:25Z",
       "aiDescription": "BettixPlay por Oficial: Aplicación prémium de tv en vivo optimizada para Android TV con navegación ágil mediante control remoto y reproducción fluida.",
@@ -678,8 +678,8 @@
       "sizeFormatted": "22.3 MB",
       "status": "active",
       "createdAt": "2026-12-22T22:42:15Z",
-      "aiDescription": "Patch NF All ModByNF Vip por ModByNF: Aplicación prémium de tv en vivo optimizada para Android TV con navegación ágil mediante control remoto y reproducción fluida.",
-      "category": "📺 TV en Vivo",
+      "aiDescription": "Herramienta de optimización que renueva la identidad de tu dispositivo para resolver y anular bloqueos de inicio de sesión en aplicaciones Xuper.",
+      "category": "🛠️ Utilitarios",
       "author": "ModByNF"
     },
     {
@@ -880,6 +880,25 @@
       "status": "active",
       "createdAt": "2026-12-15T22:48:23Z",
       "aiDescription": "Telelatino GM LOCAL por Oficial: Aplicación prémium de tv en vivo optimizada para Android TV con navegación ágil mediante control remoto y reproducción fluida.",
+      "category": "📺 TV en Vivo",
+      "author": "Oficial"
+    },
+    {
+      "id": "925238352",
+      "cleanName": "Telelatino GM v2 0",
+      "fileName": "Telelatino_GM_v2.0.apk",
+      "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/telelatino_gm_v2_0.png",
+      "browsyCode": "1419",
+      "shortUrl": "https://browsy.app/1419",
+      "browsyShortUrl": "https://browsy.app/1419",
+      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Telelatino_GM_v2.0.apk",
+      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Telelatino_GM_v2.0.apk",
+      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Telelatino_GM_v2.0.apk",
+      "size": 34666446,
+      "sizeFormatted": "33.1 MB",
+      "status": "active",
+      "createdAt": "2026-12-23T02:21:40Z",
+      "aiDescription": "Telelatino GM v2 0 (v2.0) por Oficial: Aplicación prémium de tv en vivo optimizada para Android TV con navegación ágil mediante control remoto y reproducción fluida.",
       "category": "📺 TV en Vivo",
       "author": "Oficial"
     },
@@ -1090,6 +1109,25 @@
       "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Xuper-Tv-NF-4.99.20-ModByNF.apk"
     },
     {
+      "id": "925250678",
+      "cleanName": "Xuper Android Peruano 1 0 1",
+      "fileName": "Xuper.Android.Peruano_1.0.1.apk",
+      "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/xuper_android_peruano_1_0_1.png",
+      "browsyCode": "3555",
+      "shortUrl": "https://browsy.app/3555",
+      "browsyShortUrl": "https://browsy.app/3555",
+      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Xuper.Android.Peruano_1.0.1.apk",
+      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Xuper.Android.Peruano_1.0.1.apk",
+      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Xuper.Android.Peruano_1.0.1.apk",
+      "size": 66406999,
+      "sizeFormatted": "63.3 MB",
+      "status": "active",
+      "createdAt": "2026-12-23T02:24:36Z",
+      "aiDescription": "Televisión en directo y entretenimiento con amplia selección de canales nacionales e internacionales y servidor dedicado.",
+      "category": "📺 TV en Vivo",
+      "author": "Xuper Dev"
+    },
+    {
       "id": "800816146",
       "cleanName": "Xuper x1x v4 99 3",
       "fileName": "Xuper.x1x.v4.99.3.apk",
@@ -1200,7 +1238,7 @@
       "sizeFormatted": "29.1 MB",
       "status": "active",
       "createdAt": "2026-12-22T22:34:02Z",
-      "aiDescription": "Televisión en directo y entretenimiento con amplia selección de canales nacionales e internacionales y servidor dedicado.",
+      "aiDescription": "Con esta aplicación podrás acceder a televisión en directo, señales exclusivas y entretenimiento con servidor integrado.",
       "category": "📺 TV en Vivo",
       "author": "Xuper Dev"
     },
