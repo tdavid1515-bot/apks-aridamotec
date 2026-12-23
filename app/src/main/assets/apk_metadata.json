@@ -674,5 +674,12 @@
     "versionName": "19.1",
     "versionCode": "1",
     "iconAsset": "icons/modocine_19_1_vip_modbynf.png"
+  },
+  "Telelatino_GM_v2.2.apk": {
+    "cleanName": "Telelatino GM v2 2",
+    "packageName": "com.gm.telelatino",
+    "versionName": "5.46.8",
+    "versionCode": "54608",
+    "iconAsset": "icons/telelatino_gm_v2_2.png"
   }
 }
