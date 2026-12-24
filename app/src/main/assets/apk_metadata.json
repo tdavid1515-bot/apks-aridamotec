@@ -688,5 +688,12 @@
     "versionName": "5.0",
     "versionCode": "43404",
     "iconAsset": "icons/xuper_emg_tv_v1_0.png"
+  },
+  "XUPPER.SOLIDARIO.apk.apk": {
+    "cleanName": "XUPPER SOLIDARIO apk",
+    "packageName": "com.solidario.fczy",
+    "versionName": "4.34.4",
+    "versionCode": "43404",
+    "iconAsset": "icons/xupper_solidario_apk.png"
   }
 }

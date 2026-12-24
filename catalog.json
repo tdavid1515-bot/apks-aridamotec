@@ -1,7 +1,7 @@
 {
   "success": true,
-  "count": 64,
-  "total": 64,
+  "count": 65,
+  "total": 65,
   "catalog": [
     {
       "id": "862211379",
@@ -1277,6 +1277,25 @@
       "aiDescription": "Con esta aplicación podrás acceder a televisión en directo, señales exclusivas y entretenimiento con servidor integrado.",
       "category": "📺 TV en Vivo",
       "author": "Xuper Dev"
+    },
+    {
+      "id": "935114160",
+      "cleanName": "XUPPER SOLIDARIO apk",
+      "fileName": "XUPPER.SOLIDARIO.apk.apk",
+      "iconUrl": "https://aridamotec.aridamotec.workers.dev/icons/xupper_solidario_apk.png",
+      "browsyCode": "1640",
+      "shortUrl": "https://browsy.app/1640",
+      "browsyShortUrl": "https://browsy.app/1640",
+      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/XUPPER.SOLIDARIO.apk.apk",
+      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/XUPPER.SOLIDARIO.apk.apk",
+      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/XUPPER.SOLIDARIO.apk.apk",
+      "size": 39591008,
+      "sizeFormatted": "37.8 MB",
+      "status": "active",
+      "createdAt": "2026-12-24T14:58:47Z",
+      "aiDescription": "XUPPER SOLIDARIO apk por Oficial: Aplicación prémium de tv en vivo optimizada para Android TV con navegación ágil mediante control remoto y reproducción fluida.",
+      "category": "📺 TV en Vivo",
+      "author": "Oficial"
     }
   ]
 }
