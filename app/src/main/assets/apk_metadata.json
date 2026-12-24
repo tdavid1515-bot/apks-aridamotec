@@ -681,5 +681,12 @@
     "versionName": "5.46.8",
     "versionCode": "54608",
     "iconAsset": "icons/telelatino_gm_v2_2.png"
+  },
+  "Xuper.EMG.TV_.v1.0.apk": {
+    "cleanName": "Xuper EMG TV v1 0",
+    "packageName": "com.lite.xemg",
+    "versionName": "5.0",
+    "versionCode": "43404",
+    "iconAsset": "icons/xuper_emg_tv_v1_0.png"
   }
 }
