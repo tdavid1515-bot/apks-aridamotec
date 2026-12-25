@@ -716,5 +716,12 @@
     "versionName": "1.15.6",
     "versionCode": "11506",
     "iconAsset": "icons/youcine_gm_v1_0.png"
+  },
+  "Youcine_GM_v1.1.apk": {
+    "cleanName": "Youcine GM v1 1",
+    "packageName": "com.gm.youcine",
+    "versionName": "1.15.6",
+    "versionCode": "11506",
+    "iconAsset": "icons/youcine_gm_v1_1.png"
   }
 }
