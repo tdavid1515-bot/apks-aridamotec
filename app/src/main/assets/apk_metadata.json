@@ -695,5 +695,26 @@
     "versionName": "4.34.4",
     "versionCode": "43404",
     "iconAsset": "icons/xupper_solidario_apk.png"
+  },
+  "Telelatino_GM_v2.3.apk": {
+    "cleanName": "Telelatino GM v2 3",
+    "packageName": "com.gm.telelatino",
+    "versionName": "5.46.8",
+    "versionCode": "54608",
+    "iconAsset": "icons/telelatino_gm_v2_3.png"
+  },
+  "XuperTV_GM_v3.2.apk": {
+    "cleanName": "XuperTV GM v3 2",
+    "packageName": "com.gm.xuper",
+    "versionName": "5.2.0",
+    "versionCode": "50200",
+    "iconAsset": "icons/xupertv_gm_v3_2.png"
+  },
+  "Youcine_GM_v1.0.apk": {
+    "cleanName": "Youcine GM v1 0",
+    "packageName": "com.gm.youcine",
+    "versionName": "1.15.6",
+    "versionCode": "11506",
+    "iconAsset": "icons/youcine_gm_v1_0.png"
   }
 }
