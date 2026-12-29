@@ -723,5 +723,12 @@
     "versionName": "1.15.6",
     "versionCode": "11506",
     "iconAsset": "icons/youcine_gm_v1_1.png"
+  },
+  "GoPlusTV+-4.8.0-Vip-ModByNF.apk": {
+    "cleanName": "GoPlusTV+ 4 8 0 Vip ModByNF",
+    "packageName": "com.golite.gnulatvModNF",
+    "versionName": "4.8.0.Plus",
+    "versionCode": "48",
+    "iconAsset": "icons/goplustv_4_8_0_vip_modbynf.png"
   }
 }
