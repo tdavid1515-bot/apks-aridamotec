@@ -730,5 +730,306 @@
     "versionName": "4.8.0.Plus",
     "versionCode": "48",
     "iconAsset": "icons/goplustv_4_8_0_vip_modbynf.png"
+  },
+  "AK47Sports.apk": {
+    "cleanName": "AK47Sports",
+    "packageName": "app.aksports.live",
+    "versionName": "1.7",
+    "versionCode": "8",
+    "iconAsset": "icons/ak47sports.png"
+  },
+  "Bixplus.apk": {
+    "cleanName": "Bixplus",
+    "packageName": "com.bixmax.x1x",
+    "versionName": "1.48",
+    "versionCode": "20008",
+    "iconAsset": "icons/bixplus.png"
+  },
+  "Cinehax_ModByNF.apk": {
+    "cleanName": "Cinehax ModByNF",
+    "packageName": "com.cinehax",
+    "versionName": "19.1",
+    "versionCode": "1",
+    "iconAsset": "icons/cinehax_modbynf.png"
+  },
+  "CrexiFyTv.apk": {
+    "cleanName": "CrexiFyTv",
+    "packageName": "com.crexify.tv",
+    "versionName": "4.5",
+    "versionCode": "12",
+    "iconAsset": "icons/crexifytv.png"
+  },
+  "CricZTv.apk": {
+    "cleanName": "CricZTv",
+    "packageName": "com.pro.cricztv",
+    "versionName": "7.4",
+    "versionCode": "11",
+    "iconAsset": "icons/cricztv.png"
+  },
+  "Downloader.apk": {
+    "cleanName": "Downloader",
+    "packageName": "com.esaba.downloader",
+    "versionName": "1.5.0-ForGoogleAndroidDevices",
+    "versionCode": "58",
+    "iconAsset": "icons/downloader.png"
+  },
+  "Downloader_Smartago.apk": {
+    "cleanName": "Downloader Smartago",
+    "packageName": "com.downloader.tv.installer.xapk",
+    "versionName": "2.26.10.03",
+    "versionCode": "53",
+    "iconAsset": "icons/downloader_smartago.png"
+  },
+  "EloTv.apk": {
+    "cleanName": "EloTv",
+    "packageName": "com.aridamotec.dramastv",
+    "versionName": "1.3.1",
+    "versionCode": "7",
+    "iconAsset": "icons/elotv.png"
+  },
+  "EpicTV+.apk": {
+    "cleanName": "Epic+ TV",
+    "packageName": "com.streamapp.mirror.tele",
+    "versionName": "7.37 tele",
+    "versionCode": "189",
+    "iconAsset": "icons/epictv.png"
+  },
+  "GeeSports.apk": {
+    "cleanName": "GeeSports",
+    "packageName": "com.live.geesports",
+    "versionName": "3.9",
+    "versionCode": "12",
+    "iconAsset": "icons/geesports.png"
+  },
+  "GoPlusTV_ModByNF.apk": {
+    "cleanName": "GoPlusTV ModByNF",
+    "packageName": "com.golite.gnulatvModNF",
+    "versionName": "4.8.0.Plus",
+    "versionCode": "48",
+    "iconAsset": "icons/goplustv_modbynf.png"
+  },
+  "LTScores.apk": {
+    "cleanName": "LTScores",
+    "packageName": "com.app.player.latin_events",
+    "versionName": "1.0",
+    "versionCode": "1",
+    "iconAsset": "icons/ltscores.png"
+  },
+  "Magma.apk": {
+    "cleanName": "Magma",
+    "packageName": "com.magmaplayer",
+    "versionName": "1.0.9",
+    "versionCode": "10",
+    "iconAsset": "icons/magma.png"
+  },
+  "Modocine_ModByNF.apk": {
+    "cleanName": "Modocine ModByNF",
+    "packageName": "com.modocine",
+    "versionName": "19.1",
+    "versionCode": "1",
+    "iconAsset": "icons/modocine_modbynf.png"
+  },
+  "MoviePlus_AP.apk": {
+    "cleanName": "MoviePlus AP",
+    "packageName": "com.movieplus",
+    "versionName": "17.5",
+    "versionCode": "90363",
+    "iconAsset": "icons/movieplus_ap.png"
+  },
+  "MoviePlus_FCZ.apk": {
+    "cleanName": "MoviePlus FCZ",
+    "packageName": "com.fczx.movp",
+    "versionName": "17.5",
+    "versionCode": "90363",
+    "iconAsset": "icons/movieplus_fcz.png"
+  },
+  "MXLIptv.apk": {
+    "cleanName": "MXLIptv",
+    "packageName": "tv.mxliptv.app",
+    "versionName": "3.2.5-tvbox",
+    "versionCode": "134",
+    "iconAsset": "icons/mxliptv.png"
+  },
+  "MXLMovies.apk": {
+    "cleanName": "MXLMovies",
+    "packageName": "tv.mxlmovies.app",
+    "versionName": "3.1.2-tvbox",
+    "versionCode": "65",
+    "iconAsset": "icons/mxlmovies.png"
+  },
+  "PLayer_Pro.apk": {
+    "cleanName": "PLayer Pro",
+    "packageName": "live.playerpro",
+    "versionName": "4.0.7",
+    "versionCode": "8",
+    "iconAsset": "icons/player_pro.png"
+  },
+  "RetroJuegos.apk": {
+    "cleanName": "RetroJuegos",
+    "packageName": "com.example.retrojuegos",
+    "versionName": "1.0",
+    "versionCode": "5",
+    "iconAsset": "icons/retrojuegos.png"
+  },
+  "SKTech.apk": {
+    "cleanName": "SKTech",
+    "packageName": "com.live.sktechtv",
+    "versionName": "2.8",
+    "versionCode": "18",
+    "iconAsset": "icons/sktech.png"
+  },
+  "SmartTube.apk": {
+    "cleanName": "SmartTube",
+    "packageName": "org.smarttube.beta",
+    "versionName": "32.80",
+    "versionCode": "2470",
+    "iconAsset": "icons/smarttube.png"
+  },
+  "SporTv.apk": {
+    "cleanName": "SporTv",
+    "packageName": "com.puertasport.tv.tvnativo",
+    "versionName": "3.9",
+    "versionCode": "39",
+    "iconAsset": "icons/sportv.png"
+  },
+  "Sportz.apk": {
+    "cleanName": "Sportz",
+    "packageName": "com.sportzx.live",
+    "versionName": "3.2",
+    "versionCode": "18",
+    "iconAsset": "icons/sportz.png"
+  },
+  "Telelatino_GM.apk": {
+    "cleanName": "Telelatino GM",
+    "packageName": "com.gm.telelatino",
+    "versionName": "5.46.8",
+    "versionCode": "54608",
+    "iconAsset": "icons/telelatino_gm.png"
+  },
+  "TizenTube.apk": {
+    "cleanName": "TizenTube",
+    "packageName": "io.gh.reisxd.tizentube.cobalt",
+    "versionName": "2.0.3",
+    "versionCode": "203",
+    "iconAsset": "icons/tizentube.png"
+  },
+  "Tsuzuku.apk": {
+    "cleanName": "Tsuzuku",
+    "packageName": "com.syha01.tsuzukutv",
+    "versionName": "4.1.4",
+    "versionCode": "30",
+    "iconAsset": "icons/tsuzuku.png"
+  },
+  "Wireguard.apk": {
+    "cleanName": "Wireguard",
+    "packageName": "com.wireguard.android",
+    "versionName": "1.0.20260315",
+    "versionCode": "519",
+    "iconAsset": "icons/wireguard.png"
+  },
+  "XuperTv-Epic+_ModByNF.apk": {
+    "cleanName": "XuperTv Epic+ ModByNF",
+    "packageName": "com.android.mgstvN0F4C3",
+    "versionName": "4.35.2",
+    "versionCode": "51700",
+    "iconAsset": "icons/xupertv_epic_modbynf.png"
+  },
+  "XuperTv2_Hydra.apk": {
+    "cleanName": "XuperTv2 Hydra",
+    "packageName": "com.netxxus.hydra",
+    "versionName": "5.2.0",
+    "versionCode": "50200",
+    "iconAsset": "icons/xupertv2_hydra.png"
+  },
+  "XuperTv2_ModByNF.apk": {
+    "cleanName": "XuperTv2 ModByNF",
+    "packageName": "com.android.mgstvNF404",
+    "versionName": "4.99.20",
+    "versionCode": "49920",
+    "iconAsset": "icons/xupertv2_modbynf.png"
+  },
+  "XuperTv_AP.apk": {
+    "cleanName": "XuperTv AP",
+    "packageName": "androidperuano.modvip",
+    "versionName": "1.0.1",
+    "versionCode": "101",
+    "iconAsset": "icons/xupertv_ap.png"
+  },
+  "XuperTv_EMG.apk": {
+    "cleanName": "XuperTv EMG",
+    "packageName": "com.lite.xemg",
+    "versionName": "5.0",
+    "versionCode": "43404",
+    "iconAsset": "icons/xupertv_emg.png"
+  },
+  "XuperTv_FCZ.apk": {
+    "cleanName": "XuperTv FCZ",
+    "packageName": "com.fczx.xuper",
+    "versionName": "5.2.0",
+    "versionCode": "50200",
+    "iconAsset": "icons/xupertv_fcz.png"
+  },
+  "XuperTV_GM.apk": {
+    "cleanName": "XuperTV GM",
+    "packageName": "com.gm.xuper",
+    "versionName": "5.2.0",
+    "versionCode": "50200",
+    "iconAsset": "icons/xupertv_gm.png"
+  },
+  "XuperTv_Hydra.apk": {
+    "cleanName": "XuperTv Hydra",
+    "packageName": "com.xuper.netxxus",
+    "versionName": "4.99.20",
+    "versionCode": "49920",
+    "iconAsset": "icons/xupertv_hydra.png"
+  },
+  "XuperTv_KADE.apk": {
+    "cleanName": "XuperTv KADE",
+    "packageName": "com.kade.xuper",
+    "versionName": "4.99.20",
+    "versionCode": "49920",
+    "iconAsset": "icons/xupertv_kade.png"
+  },
+  "XuperTv_MiHogarTV.apk": {
+    "cleanName": "XuperTv MiHogarTV",
+    "packageName": "com.android.mgstxNF",
+    "versionName": "4.35.1",
+    "versionCode": "43501",
+    "iconAsset": "icons/xupertv_mihogartv.png"
+  },
+  "XuperTv_ModByNF.apk": {
+    "cleanName": "XuperTv ModByNF",
+    "packageName": "com.android.mgstxNF",
+    "versionName": "4.35.1",
+    "versionCode": "43501",
+    "iconAsset": "icons/xupertv_modbynf.png"
+  },
+  "XuperTv_Solidario.apk.apk": {
+    "cleanName": "XuperTv Solidario apk",
+    "packageName": "com.solidario.fczy",
+    "versionName": "4.34.4",
+    "versionCode": "43404",
+    "iconAsset": "icons/xupertv_solidario_apk.png"
+  },
+  "XuperTv_WiwyXuper.apk": {
+    "cleanName": "XuperTv WiwyXuper",
+    "packageName": "com.xuper.wiwyxuper",
+    "versionName": "4.35.84",
+    "versionCode": "43935",
+    "iconAsset": "icons/xupertv_wiwyxuper.png"
+  },
+  "XuperTv_X1X.apk": {
+    "cleanName": "XuperTv X1X",
+    "packageName": "com.xutv.x1x",
+    "versionName": "4.99.3",
+    "versionCode": "49903",
+    "iconAsset": "icons/xupertv_x1x.png"
+  },
+  "Youcine_GM.apk": {
+    "cleanName": "Youcine GM",
+    "packageName": "com.gm.youcine",
+    "versionName": "1.15.6",
+    "versionCode": "11506",
+    "iconAsset": "icons/youcine_gm.png"
   }
 }
