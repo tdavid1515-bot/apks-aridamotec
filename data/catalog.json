@@ -183,7 +183,7 @@
       "author": "ModByNF"
     },
     {
-      "id": "841758988",
+      "id": "969088780",
       "fileName": "ClipBox.apk",
       "cleanName": "ClipBox (Cine & Series)",
       "category": "🎬 Películas y Series",
@@ -192,8 +192,8 @@
       "browsyCode": "9594",
       "browsyShortUrl": "https://browsy.app/9594",
       "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/clipbox.apk",
-      "size": 35770014,
-      "sizeFormatted": "34.1 MB",
+      "size": 39220565,
+      "sizeFormatted": "37.4 MB",
       "createdAt": "2026-11-13T23:53:32Z",
       "updatedAt": "2026-11-13T23:53:41Z",
       "status": "active",
@@ -965,7 +965,7 @@
       "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/tvQuickActions.Pro.v3.7.0.Modded.apk"
     },
     {
-      "id": "760444352",
+      "id": "969089546",
       "fileName": "Watched.apk",
       "cleanName": "Watched Media Player",
       "category": "🎬 Películas y Series",
@@ -973,18 +973,18 @@
       "aiDescription": "Reproductor multimedia universal para cargar paquetes de contenidos y disfrutar de cine y series en streaming.",
       "browsyCode": "6015",
       "browsyShortUrl": "https://browsy.app/6015",
-      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Watched.apk",
-      "size": 3163906,
-      "sizeFormatted": "3 MB",
+      "directDownloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/watched.apk",
+      "size": 4094449,
+      "sizeFormatted": "3.9 MB",
       "createdAt": "2026-11-16T05:04:23Z",
       "updatedAt": "2026-11-16T05:04:25Z",
       "status": "active",
       "shortUrl": "https://browsy.app/6015",
       "editKey": "z6HQ2KCpjNZR",
       "manageUrl": "https://browsy.app/manage?code=6015&key=z6HQ2KCpjNZR",
-      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Watched.apk",
+      "directUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/watched.apk",
       "iconUrl": "https://aridamotec-cdn.aridamotec.workers.dev/icons/watched.png",
-      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/Watched.apk"
+      "downloadUrl": "https://aridamotec-edge.aridamotec.workers.dev/apk/watched.apk"
     },
     {
       "id": "872645068",
