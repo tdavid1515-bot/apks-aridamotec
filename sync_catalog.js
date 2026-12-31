@@ -145,36 +145,43 @@ function isGenericDescription(d) {
 }
 
 async function requestBrowsyCode(directUrl) {
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 6000);
-    const res = await fetch('https://browsy.app/api/shorten', {
-      method: 'POST',
-      signal: controller.signal,
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json, text/plain, */*',
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Origin': 'https://browsy.app',
-        'Referer': 'https://browsy.app/'
-      },
-      body: JSON.stringify({ url: directUrl })
-    });
-    clearTimeout(timeoutId);
+  const backoffs = [2500, 5000];
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      const res = await fetch('https://browsy.app/api/shorten', {
+        method: 'POST',
+        signal: controller.signal,
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json, text/plain, */*',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+          'Origin': 'https://browsy.app',
+          'Referer': 'https://browsy.app/'
+        },
+        body: JSON.stringify({ url: directUrl })
+      });
+      clearTimeout(timeoutId);
 
-    if (res.status === 200 || res.status === 201) {
-      const data = await res.json();
-      if (data && data.ok && data.code) {
-        return {
-          code: String(data.code),
-          shortUrl: data.shortUrl || ('https://browsy.app/' + data.code),
-          editKey: data.editKey || '',
-          manageUrl: data.manageUrl || ''
-        };
+      if (res.status === 200 || res.status === 201) {
+        const data = await res.json();
+        if (data && data.ok && data.code) {
+          return {
+            code: String(data.code),
+            shortUrl: data.shortUrl || ('https://browsy.app/' + data.code),
+            editKey: data.editKey || '',
+            manageUrl: data.manageUrl || ''
+          };
+        }
       }
+      console.warn(`Aviso Browsy API (intento ${attempt}/3, HTTP ${res.status}) para ${directUrl}`);
+    } catch (err) {
+      console.error(`Error llamando a Browsy API (intento ${attempt}/3):`, err.message);
     }
-  } catch (err) {
-    console.error('Error llamando a Browsy API:', err.message);
+    if (attempt <= backoffs.length) {
+      await sleep(backoffs[attempt - 1]);
+    }
   }
   return null;
 }
@@ -288,7 +295,7 @@ async function runSync() {
   const updatedCatalog = [];
 
   const CDN_HOST = 'https://aridamotec-edge.aridamotec.workers.dev';
-  const STATIC_HOST = 'https://aridamotec.aridamotec.workers.dev';
+  const STATIC_HOST = 'https://aridamotec-edge.aridamotec.workers.dev';
 
   for (const asset of apkAssets) {
     const fnLower = asset.name.toLowerCase();
@@ -349,7 +356,7 @@ async function runSync() {
       if (browsy) codesGenerated++;
       newItemsCount++;
 
-      await sleep(1000); // Pausa prudente para la API de Browsy
+      await sleep(2500); // Pausa prudente para evitar límite de ráfaga en Browsy API
     }
   }
 

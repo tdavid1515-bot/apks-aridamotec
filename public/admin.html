@@ -2602,11 +2602,23 @@
       const icon = document.getElementById('syncIconText');
       if (btn && !silent) btn.disabled = true;
       if (icon && !silent) icon.innerHTML = '<span class="spinner"></span>';
-      if (!silent) showToast('🔍 Escaneando CDN de ARIDAMOTEC en vivo...');
+      if (!silent) showToast('🔍 Sincronizando Releases y generando códigos Browsy...');
 
       try {
+        // 0. Disparar sincronización inmediata en GAS (Google Sheets + códigos Browsy) antes de leer el CDN
+        if (!silent && typeof savedPwd !== 'undefined' && savedPwd) {
+          try {
+            await fetch(GAS_URL + '?action=sync&pwd=' + encodeURIComponent(savedPwd) + '&_t=' + Date.now(), { cache: 'no-store' });
+          } catch (eGasSync) {
+            console.warn('Aviso: timeout o error en sincronización inmediata GAS:', eGasSync);
+          }
+        }
+
         // 1. Consultar a través del Cloudflare Worker enmascarado (sin exponer GitHub)
         const cdnBase = 'https://aridamotec-edge.aridamotec.workers.dev';
+        if (!silent) {
+          fetch('https://aridamotec-cdn.aridamotec.workers.dev/catalog?fresh=1&_t=' + Date.now(), { cache: 'no-store' }).catch(() => {});
+        }
         const ghUrl = cdnBase + '/releases';
         let liveAssets = [];
         try {
@@ -2632,7 +2644,7 @@
         // 2. Consultar el archivo catalog.json a través del CDN
         let remoteCatalog = [];
         try {
-          const catRes = await fetch(cdnBase + '/catalog?t=' + Date.now()).catch(() => fetch('catalog.json?t=' + Date.now()));
+          const catRes = await fetch(cdnBase + '/catalog?fresh=1&_t=' + Date.now(), { cache: 'no-store' }).catch(() => fetch('catalog.json?t=' + Date.now()));
           if (catRes.ok) {
             const catJson = await catRes.json();
             remoteCatalog = catJson.catalog || [];

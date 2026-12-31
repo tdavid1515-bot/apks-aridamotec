@@ -1119,17 +1119,7 @@ function getAuthorizedEmail() {
     if (custom && custom.trim() !== '') return custom.trim();
   } catch (e) {}
 
-  try {
-    const userEmail = Session.getEffectiveUser().getEmail();
-    if (userEmail && userEmail.trim() !== '') return userEmail.trim();
-  } catch (e) {}
-
-  try {
-    const ownerEmail = DriveApp.getRootFolder().getOwner().getEmail();
-    if (ownerEmail && ownerEmail.trim() !== '') return ownerEmail.trim();
-  } catch (e) {}
-
-  return 'administrador@aridamotec.com';
+  return 'aridamotec@gmail.com';
 }
 
 function maskEmail(email) {
@@ -1143,6 +1133,15 @@ function maskEmail(email) {
   const prefix = user.substring(0, Math.min(2, Math.floor(user.length / 2)));
   const suffix = user.slice(-1);
   return prefix + '*****' + suffix + '@' + domain;
+}
+
+function autorizarEnvioCorreos() {
+  const props = PropertiesService.getScriptProperties();
+  props.deleteProperty('RECOVERY_LAST_REQ');
+  props.deleteProperty('RECOVERY_DAILY_' + new Date().toISOString().slice(0, 10));
+  const email = getAuthorizedEmail();
+  MailApp.sendEmail(email, '✅ [ARIDAMOTEC] Envío de correos autorizado', 'El envío de códigos de recuperación hacia ' + email + ' quedó activo correctamente.');
+  return 'OK enviado a ' + email;
 }
 
 // ================= RECUPERACIÓN SEGURA DE CONTRASEÑA =================
@@ -1212,6 +1211,7 @@ function requestPasswordRecovery() {
   `;
 
   let sent = false;
+  let lastErr = '';
   try {
     MailApp.sendEmail({
       to: email,
@@ -1220,17 +1220,19 @@ function requestPasswordRecovery() {
     });
     sent = true;
   } catch (e1) {
+    lastErr = String(e1);
     Logger.log('MailApp falló, probando GmailApp: ' + e1);
     try {
       GmailApp.sendEmail(email, subject, 'Tu código de verificación es: ' + otp, { htmlBody: htmlBody });
       sent = true;
     } catch (e2) {
+      lastErr += ' | ' + String(e2);
       Logger.log('GmailApp falló: ' + e2);
     }
   }
 
   if (!sent) {
-    return { success: false, error: 'No se pudo enviar el correo de verificación. Verifica los permisos de tu cuenta de Google.' };
+    return { success: false, error: 'No se pudo enviar el correo a ' + maskEmail(email) + ': ' + lastErr };
   }
 
   return {
