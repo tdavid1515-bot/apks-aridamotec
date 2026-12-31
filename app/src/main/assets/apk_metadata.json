@@ -1045,5 +1045,19 @@
     "versionName": "5.46.8",
     "versionCode": "54608",
     "iconAsset": "icons/telelatino_modbynf.png"
+  },
+  "AptoideTv.apk": {
+    "cleanName": "AptoideTv",
+    "packageName": "cm.aptoidetv.pt",
+    "versionName": "5.1.3",
+    "versionCode": "542",
+    "iconAsset": "icons/aptoidetv.png"
+  },
+  "XuperTv_Solidario.apk": {
+    "cleanName": "XuperTv Solidario",
+    "packageName": "com.solidario.fczy",
+    "versionName": "4.34.4",
+    "versionCode": "43404",
+    "iconAsset": "icons/xupertv_solidario.png"
   }
 }
